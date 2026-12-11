@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全国 本屋めぐりMAP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<style>
+/*
+  VOICE: 本屋めぐりの手帖。やさしく、絵本のような地図
+  IDEA: 旅先で広げる手描きの本屋マップ
+  PICTURE: Google Maps本体をクリーム色の絵本調に塗り替え、本の形のピンを立てる
+  COLOUR and TYPE: クリーム #F4EEDF／水色 #A9D3DB／若草 #CFE3B4／ピンは朱 #E07A4F、墨線 #2E2B26。Zen Maru Gothic
+  LAYOUT: 左に店リスト、右に地図。600px以下は地図が上、リストが下
+*/
+:root{--bg:#F4EEDF;--paper:#FFFBF2;--ink:#2E2B26;--sub:#6B6357;--pin:#E07A4F;--btn:#B4472A;--line:#2E2B26}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 'Zen Maru Gothic',sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.app{display:grid;grid-template-columns:360px minmax(0,1fr);height:100vh}
+.side{display:flex;flex-direction:column;border-right:2px solid var(--line);background:var(--paper);overflow:hidden}
+.head{padding:18px 18px 12px;display:flex;flex-direction:column;gap:10px;border-bottom:2px dashed #D9CDB4}
+h1{margin:0;font-size:24px;line-height:1.2}
+.count{font-size:13px;color:var(--sub)}
+.search{width:100%;height:44px;border:2px solid var(--line);border-radius:22px;padding:0 16px;font:16px 'Zen Maru Gothic',sans-serif;background:#fff;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:34px;padding:0 12px;border:2px solid var(--line);border-radius:17px;background:var(--paper);font:700 13px 'Zen Maru Gothic',sans-serif;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.toggle{display:flex;align-items:center;gap:6px;font-size:13px}
+.list{list-style:none;margin:0;padding:6px 10px 16px;overflow-y:auto;flex:1}
+.item{display:flex;gap:10px;align-items:flex-start;padding:10px 8px;border-radius:12px;cursor:pointer}
+.item:hover,.item:focus-visible{background:#F4EEDF;outline:none}
+.item .no{flex:none;width:28px;height:28px;border-radius:50%;background:var(--pin);border:2px solid var(--line);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
+.item.done .no{background:#8A8174}
+.item .nm{font-weight:700}
+.item .ar{font-size:12px;color:var(--sub)}
+.mapwrap{position:relative}
+#map{position:absolute;inset:0;background:var(--bg)}
+.notice{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center}
+.notice div{max-width:460px;background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:20px;box-shadow:4px 4px 0 var(--line)}
+.status{position:absolute;left:16px;bottom:16px;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:8px 12px;font-size:12px;max-width:320px}
+.status:empty{display:none}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tools button{min-height:34px;padding:0 12px;border:2px solid var(--line);border-radius:17px;background:var(--paper);font:13px 'Zen Maru Gothic',sans-serif;color:var(--ink);cursor:pointer}
+/* 地図の吹き出し */
+.iw{font-family:'Zen Maru Gothic',sans-serif;color:var(--ink);max-width:240px;display:flex;flex-direction:column;gap:6px;padding:2px}
+.iw .ar{font-size:12px;color:var(--sub)}
+.iw .nm{font-size:17px;font-weight:700;line-height:1.3}
+.iw .tp{font-size:12px;display:inline-block;border:1.5px solid var(--line);border-radius:10px;padding:0 8px;align-self:flex-start}
+.iw .ft{font-size:13px;line-height:1.5}
+.iw .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.iw a.go{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:18px;background:var(--btn);color:#fff;font-weight:700;font-size:13px;text-decoration:none}
+.iw a.sub{font-size:12px;color:var(--btn)}
+.iw label{display:flex;align-items:center;gap:6px;font-size:13px}
+@media(max-width:700px){.app{grid-template-columns:1fr;grid-template-rows:55vh minmax(0,1fr)}.side{order:2;border-right:0;border-top:2px solid var(--line)}.mapwrap{order:1}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="head">
+      <h1>全国 本屋めぐりMAP</h1>
+      <div class="count" id="count">独立系書店 100店</div>
+      <input class="search" id="q" type="search" placeholder="店名・地域で探す" aria-label="店名・地域で探す">
+      <div class="chips" id="chips"></div>
+      <label class="toggle"><input type="checkbox" id="hideDone"> 訪問済を隠す</label>
+      <div class="tools"><button id="exportBtn" type="button">座標データをコピー</button></div>
+    </div>
+    <ul class="list" id="list"></ul>
+  </aside>
+  <main class="mapwrap">
+    <div id="map"></div>
+    <div class="notice" id="notice" hidden><div>
+      <h2 style="margin:0 0 8px;font-size:18px">APIキーを設定してください</h2>
+      <p style="margin:0;font-size:14px">このファイルの先頭近くにある <code>GOOGLE_MAPS_API_KEY</code> に、Google CloudのAPIキーを入れると地図が表示されます。リストは今のままでも使えます。</p>
+    </div></div>
+    <div class="status" id="status"></div>
+  </main>
+</div>
+
+<script>
+{
+// ===== 設定 =====
+// Google Cloudで「Maps JavaScript API」と「Places API (New)」を有効にしたキーを入れてください。
+// キーには「HTTPリファラー制限」で tokyobranding.org/* を必ず設定してください。
+const GOOGLE_MAPS_API_KEY = "";
+
+// 一度取得した座標をここに貼り付けると、以後は検索せずに表示します（「座標データをコピー」で得た内容）。
+const SAVED_COORDS = {};
+
+// ===== 店データ（No, 店名, 地方, 都道府県, エリア, 業態, 特徴） =====
+const SHOPS = [
+[1,"Seesaw Books","北海道","北海道","札幌市北区（北18条駅すぐ）","新刊・古書","クラウドファンディングで開業。店推しの200冊コーナーが目印"],
+[2,"いわた書店","北海道","北海道","砂川市","町の新刊書店","店主が客ごとに本を選ぶ「一万円選書」で全国区"],
+[3,"書肆吉成","北海道","北海道","札幌市","古書","詩・文学・美術に強い札幌の古書店"],
+[4,"八戸ブックセンター","東北","青森県","八戸市中心街","新刊（公営）","市が運営する本屋。読書会ルームや展示があり「本のまち八戸」の拠点"],
+[5,"まわりみち文庫","東北","青森県","弘前市","新刊・古書","弘前の小さな本屋。地元ゆかりの本も"],
+[6,"BOOKNERD","東北","岩手県","盛岡市","新刊・古書・ZINE","選書の鋭さで知られ、自社出版も手がける"],
+[7,"火星の庭","東北","宮城県","仙台市青葉区","ブックカフェ・古書","仙台の本好きの拠点。一箱古本市の発信地"],
+[8,"曲線","東北","宮城県","仙台市","新刊・ZINE・写真集","アート・写真・リトルプレス中心のセレクト"],
+[9,"郁文堂書店","東北","山形県","山形市七日町","本屋・ギャラリー","老舗書店を再生した本と文化のスペース"],
+[10,"古書ふみくら","東北","福島県","郡山市","古書","震災を越えて続く福島の古本屋"],
+[11,"PEOPLE BOOKSTORE","関東","茨城県","つくば市","新刊・古書・ZINE","つくばの独立書店。イベントや出版活動も"],
+[12,"REBEL BOOKS","関東","群馬県","高崎市","新刊・古書","高崎の独立書店。トークイベント多数"],
+[13,"本屋lighthouse","関東","千葉県","千葉市（幕張）","新刊","社会・人文書に強い小さな本屋"],
+[14,"ポルベニールブックストア","関東","神奈川県","鎌倉市","新刊・古書","食・暮らし・旅の本が充実。葉山からも近い"],
+[15,"たらば書房","関東","神奈川県","鎌倉市（鎌倉駅前）","町の新刊書店","鎌倉の老舗。棚づくりに定評"],
+[16,"本屋・生活綴方","関東","神奈川県","横浜市港北区（妙蓮寺）","新刊・ZINE","店番は地域の人。リソグラフ印刷機でZINEづくりも"],
+[17,"石堂書店","関東","神奈川県","横浜市港北区（妙蓮寺）","町の新刊書店","生活綴方を生んだ町の本屋。「まちの本屋」再生の好例"],
+[18,"春光堂書店","関東","山梨県","甲府市","町の新刊書店","甲府の老舗。店主の選書とイベントで人が集まる"],
+[19,"本屋 Title","東京","東京都","杉並区（荻窪）","新刊・カフェ・ギャラリー","独立書店の代表格。2階ギャラリーとカフェ併設"],
+[20,"本屋B&B","東京","東京都","世田谷区（下北沢 BONUS TRACK）","新刊・ビール","毎日トークイベント。ビールを飲みながら本選び"],
+[21,"SPBS","東京","東京都","渋谷区（神山町）","新刊・雑貨・編集","本屋と編集部が同居する奥渋の書店"],
+[22,"双子のライオン堂","東京","東京都","港区（赤坂）","新刊・古書","「100年残る本と本屋」を掲げる。選書人の棚と読書会"],
+[23,"往来堂書店","東京","東京都","文京区（千駄木）","町の新刊書店","文脈棚の元祖とされる谷根千の本屋"],
+[24,"古書ほうろう","東京","東京都","文京区（千駄木）","古書","谷根千の古本屋。音楽・文学が厚い"],
+[25,"Readin' Writin' BOOK STORE","東京","東京都","台東区（田原町）","新刊","元新聞記者の店主。倉庫を改装した広い空間"],
+[26,"百年","東京","東京都","武蔵野市（吉祥寺）","古書・新刊","吉祥寺の名物古本屋。ギャラリー併設"],
+[27,"葉々社","東京","東京都","大田区（雪谷大塚）","新刊・出版","出版も行う町の本屋。文芸・エッセイが充実"],
+[28,"twililight","東京","東京都","世田谷区（三軒茶屋）","新刊・カフェ・ギャラリー","古い建物の最上階。出版も手がける"],
+[29,"CITYLIGHT BOOK","東京","東京都","渋谷区（代々木上原 CABO Uehara）","新刊","日記など「記録」がテーマの隠れ家書店"],
+[30,"森岡書店","東京","東京都","中央区（銀座）","一冊だけ売る本屋","1冊の本だけを売り、展示と合わせて紹介する"],
+[31,"東京堂書店 神田神保町店","東京","東京都","千代田区（神保町）","新刊（中規模・独立）","人文・文芸の目利き棚。著者イベントも多い"],
+[32,"ほんまる 神保町","東京","東京都","千代田区（神保町）","シェア型書店","今村翔吾さんが手がける棚貸し書店"],
+[33,"BOOKSHOP TRAVELLER","東京","東京都","世田谷区（下北沢）","棚貸し書店","本屋ライター和氣正幸さんの店。全国の独立書店情報が集まる"],
+[34,"ブックギャラリー ポポタム","東京","東京都","豊島区（目白）","絵本・ZINE・ギャラリー","絵本とアートのギャラリー書店"],
+[35,"よもぎBOOKS","東京","東京都","杉並区（西荻窪）","新刊・児童書","子どもの本とジェンダー・社会の本"],
+[36,"小鳥書房","東京","東京都","国立市（谷保 ダイヤ街）","新刊・出版","商店街の小さな出版社兼本屋"],
+[37,"マルジナリア書店","東京","東京都","府中市（分倍河原）","新刊・カフェ","出版社よはく舎の書店。フェミニズム関連が充実"],
+[38,"SNOW SHOVELING","東京","東京都","世田谷区（駒沢）","新刊・古書・洋書","マンションの一室の隠れ家書店"],
+[39,"COW BOOKS","東京","東京都","目黒区（中目黒）","古書","松浦弥太郎さんが始めた古書店"],
+[40,"誠光社","関西","京都府","京都市上京区（河原町丸太町）","新刊・古書・出版","恵文社元店長の堀部篤史さんの店。直取引の先駆け"],
+[41,"恵文社 一乗寺店","関西","京都府","京都市左京区（一乗寺）","新刊・雑貨・ギャラリー","世界の美しい本屋に選ばれた京都の名店"],
+[42,"ホホホ座 浄土寺店","関西","京都府","京都市左京区（浄土寺）","新刊・古書・雑貨","旧ガケ書房の流れをくむ本屋＋α"],
+[43,"古書善行堂","関西","京都府","京都市左京区（銀閣寺近く）","古書","店主・山本善行さんの文学古書"],
+[44,"マヤルカ古書店","関西","京都府","京都市上京区（西陣）","古書・雑貨","西陣の町家にある古本と雑貨の店"],
+[45,"100000t アローントコ","関西","京都府","京都市中京区","古書・レコード","アート・音楽・サブカルの古書"],
+[46,"Calo Bookshop and Cafe","関西","大阪府","大阪市西区（肥後橋）","新刊・カフェ・ギャラリー","アート書・図録・ZINE。2004年開業"],
+[47,"toi books","関西","大阪府","大阪市中央区（南船場）","新刊","「生きるということ」など独自テーマの棚"],
+[48,"本は人生のおやつです!!","関西","大阪府","大阪市北区（堂島）","新刊・古書・雑貨","店主・坂上友紀さんの名物店"],
+[49,"葉ね文庫","関西","大阪府","大阪市北区（中崎町）","詩歌専門","短歌・俳句・詩の本屋"],
+[50,"blackbird books","関西","大阪府","豊中市（緑地公園）","新刊・古書","住宅街の本屋。写真・文芸のセレクト"],
+[51,"FOLK old book store","関西","大阪府","大阪市中央区（北浜）","古書・新刊","イベントや出版も手がける北浜の本屋"],
+[52,"隆祥館書店","関西","大阪府","大阪市中央区（谷町六丁目）","町の新刊書店","「作家と読者の集い」を続ける老舗"],
+[53,"長谷川書店","関西","大阪府","三島郡島本町（水無瀬駅前）","町の新刊書店","駅前の町の本屋。棚の奥深さで本好きに人気"],
+[54,"1003","関西","兵庫県","神戸市中央区（元町）","新刊・古書","ビルの一室の本屋。文芸・暮らしの本"],
+[55,"トンカ書店","関西","兵庫県","神戸市中央区（元町）","古書・雑貨","昭和レトロな古本と雑貨"],
+[56,"古書 うみねこ堂書林","関西","兵庫県","神戸市中央区（元町）","古書","神戸・元町の古本屋。元町は本屋巡りの好エリア"],
+[57,"とほん","関西","奈良県","大和郡山市","新刊・古書・雑貨","城下町の小さな本屋。金魚の町"],
+[58,"半月舎","関西","滋賀県","彦根市","古書・新刊","彦根の古本屋。ZINE・リトルプレスも"],
+[59,"本屋プラグ","関西","和歌山県","和歌山市","新刊","和歌山の独立書店。イベントも"],
+[60,"北書店","中部","新潟県","新潟市中央区","新刊","新潟の独立書店の草分け。トークイベントも"],
+[61,"BOOKS f3","中部","新潟県","新潟市","新刊・洋書","美術書・写真集・デザイン書のセレクト"],
+[62,"ひらすま書房","中部","富山県","富山市","古書","民家を活かした古本屋"],
+[63,"オヨヨ書林 せせらぎ通り店","中部","石川県","金沢市（せせらぎ通り）","古書","金沢の古本屋巡りの定番"],
+[64,"石引パブリック","中部","石川県","金沢市（石引）","新刊・古書・出版","本屋兼出版、地域の文化拠点"],
+[65,"栞日","中部","長野県","松本市","新刊・ZINE・カフェ","松本駅近くのブックカフェ。ZINEとリトルプレスが充実"],
+[66,"ch.books","中部","長野県","長野市（善光寺門前）","新刊・古書","門前町のリノベ建物に入る本屋"],
+[67,"BOOKS & CAFE NABO","中部","長野県","上田市","古書・カフェ","バリューブックス運営のブックカフェ"],
+[68,"古書 徒然舎","中部","岐阜県","岐阜市","古書","岐阜の古本屋。古本市の企画も"],
+[69,"BOOKS AND PRINTS","中部","静岡県","浜松市","新刊・古書・印刷物","浜松の独立書店。アート・デザイン系"],
+[70,"ON READING","中部","愛知県","名古屋市千種区（東山公園）","新刊・ZINE・ギャラリー","リトルプレスや国内外の珍しい本、出版も"],
+[71,"シマウマ書房","中部","愛知県","名古屋市千種区（本山）","古書","名古屋の古本屋。人文・文学"],
+[72,"BookGallery トムの庭","中部","愛知県","名古屋市","絵本","欧米の絵本中心。展覧会も"],
+[73,"メリーゴーランド","中部","三重県","四日市市","児童書","子どもの本専門店の老舗。京都店もあり"],
+[74,"古本屋ぽらん","中部","三重県","伊勢市（河崎）","古書","築200年超の廻漕問屋を改装。伊勢関連の郷土本"],
+[75,"汽水空港","中国","鳥取県","東伯郡湯梨浜町","新刊・古書","東郷池のほとり、セルフビルドの本屋"],
+[76,"artos Book Store","中国","島根県","松江市","新刊・雑貨","松江の独立書店。暮らしとデザインの本"],
+[77,"451BOOKS","中国","岡山県","岡山市","新刊・古書","岡山の本好きが集う店"],
+[78,"スロウな本屋","中国","岡山県","岡山市","新刊・絵本","古民家の本屋。絵本と暮らしの本、ワークショップ"],
+[79,"READAN DEAT","中国","広島県","広島市中区","新刊・古書・器","本と器の店。展示も"],
+[80,"ウィー東城店","中国","広島県","庄原市（東城町）","複合型の町の書店","美容室や化粧品も扱う「何でも屋」書店として有名"],
+[81,"弐拾dB","中国","広島県","尾道市","古書","深夜営業の古本屋。尾道散策と合わせて"],
+[82,"紙片","中国","広島県","尾道市","新刊・ZINE","尾道の小さな本屋"],
+[83,"ロバの本屋","中国","山口県","長門市","新刊・古書","長門の町の本屋"],
+[84,"本屋ルヌガンガ","四国","香川県","高松市","新刊","高松の独立書店。人文・文芸と読書会"],
+[85,"なタ書","四国","香川県","高松市","古書（予約制）","予約制の古本屋。店主との会話も魅力"],
+[86,"うずまき舎","四国","高知県","香美市","新刊・古書・絵本","山あいの小さな本屋。絵本と暮らしの本"],
+[87,"ブックスキューブリック けやき通り店","九州・沖縄","福岡県","福岡市中央区","新刊","福岡の独立書店の代表格。ブックオカの中心"],
+[88,"ブックスキューブリック 箱崎店","九州・沖縄","福岡県","福岡市東区（箱崎）","新刊・カフェ・パン","カフェとパン工房を併設"],
+[89,"本のあるところ ajiro","九州・沖縄","福岡県","福岡市中央区（天神）","新刊・出版","書肆侃侃房の本屋。短歌・詩・文芸"],
+[90,"cuwano.Books Café Space","九州・沖縄","福岡県","朝倉市","新刊・カフェ","朝倉の地域の本屋・カフェ"],
+[91,"ひとやすみ書店","九州・沖縄","長崎県","長崎市","古書・新刊","長崎の町歩きの途中に寄れる本屋"],
+[92,"長崎書店","九州・沖縄","熊本県","熊本市（上通）","新刊（老舗）","明治創業の老舗独立書店。ギャラリー併設"],
+[93,"橙書店","九州・沖縄","熊本県","熊本市","新刊・カフェ","文芸誌「アルテリ」を発行する本屋"],
+[94,"カモシカ書店","九州・沖縄","大分県","大分市","古書・新刊・カフェ","大分の本好きが集うブックカフェ"],
+[95,"古書 つばめ文庫","九州・沖縄","鹿児島県","鹿児島市","古書","鹿児島の古本屋。郷土本"],
+[96,"市場の古本屋ウララ","九州・沖縄","沖縄県","那覇市（牧志公設市場前）","古書","日本一狭いと言われる古本屋。沖縄本が中心"],
+[97,"TABINEKO BOOKS","九州・沖縄","沖縄県","沖縄市","新刊","旅・猫・食の本と沖縄の出版社の本"],
+[98,"ちはや書房","九州・沖縄","沖縄県","那覇市（若狭）","古書","沖縄本や文学、水木しげるに強い古書店"],
+[99,"言事堂","九州・沖縄","沖縄県","那覇市","古書","沖縄の美術・文化の古書"],
+[100,"子どもの本の店 アルム","九州・沖縄","沖縄県","沖縄市（安慶田）","児童書","1982年開店。絵本と紙芝居が豊富"]
+];
+
+const REGIONS = ["すべて","北海道","東北","関東","東京","中部","関西","中国","四国","九州・沖縄"];
+
+// Google Mapsを絵本調にする配色
+const STYLE = [
+  {elementType:"geometry",stylers:[{color:"#F4EEDF"}]},
+  {elementType:"labels.text.fill",stylers:[{color:"#5A5247"}]},
+  {elementType:"labels.text.stroke",stylers:[{color:"#FFFBF2"},{weight:3}]},
+  {featureType:"administrative",elementType:"geometry.stroke",stylers:[{color:"#B9AC93"},{weight:1.2}]},
+  {featureType:"landscape.natural",elementType:"geometry",stylers:[{color:"#EFE6D0"}]},
+  {featureType:"poi",stylers:[{visibility:"off"}]},
+  {featureType:"poi.park",stylers:[{visibility:"on"}]},
+  {featureType:"poi.park",elementType:"geometry",stylers:[{color:"#CFE3B4"}]},
+  {featureType:"poi.park",elementType:"labels.text.fill",stylers:[{color:"#6E8F57"}]},
+  {featureType:"road",elementType:"geometry.fill",stylers:[{color:"#FFFFFF"}]},
+  {featureType:"road",elementType:"geometry.stroke",stylers:[{color:"#E2D6BC"}]},
+  {featureType:"road.highway",elementType:"geometry.fill",stylers:[{color:"#FBE3C8"}]},
+  {featureType:"road.highway",elementType:"geometry.stroke",stylers:[{color:"#E0B98F"}]},
+  {featureType:"road",elementType:"labels.icon",stylers:[{visibility:"off"}]},
+  {featureType:"transit.line",elementType:"geometry",stylers:[{color:"#9A9080"}]},
+  {featureType:"transit.station",elementType:"labels.text.fill",stylers:[{color:"#7C7365"}]},
+  {featureType:"water",elementType:"geometry",stylers:[{color:"#A9D3DB"}]},
+  {featureType:"water",elementType:"labels.text.fill",stylers:[{color:"#4F7F88"}]}
+];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+let visited = store.get("bsm-visited", {});
+let coords = Object.assign({}, store.get("bsm-coords", {}), SAVED_COORDS);
+let region = "すべて", query = "", hideDone = false;
+let map = null, info = null;
+const markers = {};
+
+const $ = id => document.getElementById(id);
+const statusEl = $("status");
+
+function matches(s){
+  if (region !== "すべて" && s[2] !== region) return false;
+  if (hideDone && visited[s[0]]) return false;
+  if (query){ const t = (s[1]+s[3]+s[4]+s[5]+s[6]).toLowerCase(); if (!t.includes(query)) return false; }
+  return true;
+}
+
+function renderChips(){
+  $("chips").innerHTML = REGIONS.map(r => `<button type="button" class="chip" data-r="${esc(r)}" aria-pressed="${r===region}">${esc(r)}</button>`).join("");
+}
+
+function renderList(){
+  const shown = SHOPS.filter(matches);
+  const done = SHOPS.filter(s => visited[s[0]]).length;
+  $("count").textContent = `表示 ${shown.length}店 ／ 全${SHOPS.length}店 ・ 訪問済 ${done}店`;
+  $("list").innerHTML = shown.map(s => `<li class="item${visited[s[0]]?" done":""}" tabindex="0" data-id="${s[0]}">
+    <span class="no">${s[0]}</span><span><span class="nm">${esc(s[1])}</span><br><span class="ar">${esc(s[3])} ${esc(s[4])}・${esc(s[5])}</span></span></li>`).join("");
+  for (const s of SHOPS){ const m = markers[s[0]]; if (m) m.setVisible(matches(s)); }
+}
+
+function pinIcon(done){
+  const fill = done ? "#8A8174" : "#E07A4F";
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="40" height="52" viewBox="0 0 40 52"><path d="M20 50C20 50 4 32 4 19a16 16 0 0 1 32 0c0 13-16 31-16 31z" fill="${fill}" stroke="#2E2B26" stroke-width="2.5"/><rect x="11" y="11" width="18" height="14" rx="2" fill="#FFF8EA" stroke="#2E2B26" stroke-width="2"/><line x1="20" y1="11" x2="20" y2="25" stroke="#2E2B26" stroke-width="2"/></svg>`;
+  return { url: "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg), scaledSize: new google.maps.Size(34, 44), anchor: new google.maps.Point(17, 43) };
+}
+
+function infoHtml(s){
+  const c = coords[s[0]] || {};
+  const q = encodeURIComponent(`${s[1]} ${s[3]} ${s[4]}`);
+  const open = c.uri ? c.uri : `https://www.google.com/maps/search/?api=1&query=${q}`;
+  const dest = c.lat ? `${c.lat},${c.lng}` : q;
+  return `<div class="iw"><div class="ar">${esc(s[3])} ${esc(s[4])}</div>
+    <div class="nm">${esc(s[1])}</div><span class="tp">${esc(s[5])}</span>
+    <div class="ft">${esc(s[6])}</div>
+    <div class="row"><a class="go" href="https://www.google.com/maps/dir/?api=1&destination=${esc(dest)}" target="_blank" rel="noopener">ルートを見る</a>
+    <a class="sub" href="${esc(open)}" target="_blank" rel="noopener">Googleマップで開く</a></div>
+    <label><input type="checkbox" data-visit="${s[0]}" ${visited[s[0]]?"checked":""}> 訪問済</label>
+    <div class="ar">営業日・時間は訪問前に各店のSNS等でご確認ください</div></div>`;
+}
+
+function addMarker(s){
+  const c = coords[s[0]];
+  if (!c || !map || markers[s[0]]) return;
+  const m = new google.maps.Marker({ position: { lat: c.lat, lng: c.lng }, map, title: s[1], icon: pinIcon(visited[s[0]]) });
+  m.addListener("click", () => openShop(s[0]));
+  m.setVisible(matches(s));
+  markers[s[0]] = m;
+}
+
+function openShop(id){
+  const s = SHOPS.find(x => x[0] === id); if (!s) return;
+  const m = markers[id];
+  if (!map || !m){
+    const q = encodeURIComponent(`${s[1]} ${s[3]} ${s[4]}`);
+    statusEl.textContent = `${s[1]}：地図の位置がまだありません。`;
+    return;
+  }
+  map.panTo(m.getPosition());
+  if (map.getZoom() < 13) map.setZoom(14);
+  info.setContent(infoHtml(s));
+  info.open({ map, anchor: m });
+}
+
+async function geocodeAll(){
+  const { Place } = await google.maps.importLibrary("places");
+  const todo = SHOPS.filter(s => !coords[s[0]]);
+  let n = 0, miss = [];
+  for (const s of todo){
+    n++;
+    statusEl.textContent = `お店の位置を調べています… ${n} / ${todo.length}（初回のみ）`;
+    try {
+      const { places } = await Place.searchByText({
+        textQuery: `${s[1]} 本屋 ${s[3]} ${s[4]}`,
+        fields: ["location", "googleMapsURI"],
+        language: "ja", region: "jp", maxResultCount: 1
+      });
+      if (places && places[0] && places[0].location){
+        const p = places[0];
+        coords[s[0]] = { lat: +p.location.lat().toFixed(6), lng: +p.location.lng().toFixed(6), uri: p.googleMapsURI || "" };
+        store.set("bsm-coords", coords);
+        addMarker(s);
+      } else miss.push(s[1]);
+    } catch(e){ miss.push(s[1]); }
+    await new Promise(r => setTimeout(r, 150));
+  }
+  statusEl.textContent = miss.length ? `位置が見つからなかった店：${miss.join("、")}` : "";
+}
+
+window.initBookshopMap = function(){
+  $("notice").hidden = true;
+  map = new google.maps.Map($("map"), {
+    center: { lat: 36.2, lng: 137.5 }, zoom: 5, styles: STYLE,
+    mapTypeControl: false, streetViewControl: false, fullscreenControl: false,
+    clickableIcons: false, gestureHandling: "greedy"
+  });
+  info = new google.maps.InfoWindow({ maxWidth: 260 });
+  for (const s of SHOPS) addMarker(s);
+  geocodeAll();
+};
+
+// ---- イベント ----
+$("chips").addEventListener("click", e => {
+  const b = e.target.closest("[data-r]"); if (!b) return;
+  region = b.dataset.r; renderChips(); renderList();
+});
+$("q").addEventListener("input", e => { query = e.target.value.trim().toLowerCase(); renderList(); });
+$("hideDone").addEventListener("change", e => { hideDone = e.target.checked; renderList(); });
+$("list").addEventListener("click", e => { const li = e.target.closest("[data-id]"); if (li) openShop(+li.dataset.id); });
+$("list").addEventListener("keydown", e => { if (e.key === "Enter"){ const li = e.target.closest("[data-id]"); if (li) openShop(+li.dataset.id); } });
+document.addEventListener("change", e => {
+  const id = e.target.dataset && e.target.dataset.visit; if (!id) return;
+  visited[id] = e.target.checked; if (!e.target.checked) delete visited[id];
+  store.set("bsm-visited", visited);
+  if (markers[id]) markers[id].setIcon(pinIcon(!!visited[id]));
+  renderList();
+});
+$("exportBtn").addEventListener("click", async () => {
+  const text = JSON.stringify(coords);
+  try { await navigator.clipboard.writeText(text); statusEl.textContent = "座標データをコピーしました。ファイルの SAVED_COORDS に貼り付けると次回から検索不要になります。"; }
+  catch(e){ statusEl.textContent = "コピーできませんでした。"; }
+});
+
+renderChips(); renderList();
+
+if (GOOGLE_MAPS_API_KEY){
+  const sc = document.createElement("script");
+  sc.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(GOOGLE_MAPS_API_KEY)}&language=ja&region=JP&v=weekly&loading=async&callback=initBookshopMap`;
+  sc.async = true;
+  sc.onerror = () => { statusEl.textContent = "Google Mapsを読み込めませんでした。APIキーと制限設定を確認してください。"; };
+  document.head.appendChild(sc);
+} else {
+  $("notice").hidden = false;
+}
+}
+</script>
+</body>
+</html>
