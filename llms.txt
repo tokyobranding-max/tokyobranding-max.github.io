@@ -1,0 +1,10 @@
+# tokyobranding.org
+
+> 東京ブランディング大学校／パーソナルベンチャーキャピタル合同会社（代表 チカイケ秀夫）のサイト。ブランディング、原体験ドリブン、AI導入支援に関するページを公開しています。
+
+## ページ
+- [原体験ドリブン](https://tokyobranding.org/): 記憶の深海で、宝物を探す旅
+- [ゆとりAI](https://tokyobranding.org/yutori-ai/): 部署単位のAI導入・内製化支援（詳細: https://tokyobranding.org/yutori-ai/llms.txt）
+- [全国 本屋めぐりMAP](https://tokyobranding.org/bookshop-map/)
+- [窯変ラボ](https://tokyobranding.org/yohen-lab/)
+- [墨煙 Sumi Kemuri](https://tokyobranding.org/sumi-kemuri/)
