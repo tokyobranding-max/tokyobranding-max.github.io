@@ -54,6 +54,8 @@ h1{margin:0;font-size:24px;line-height:1.2}
 .iw .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .iw a.go{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:18px;background:var(--btn);color:#fff;font-weight:700;font-size:13px;text-decoration:none}
 .iw a.sub{font-size:12px;color:var(--btn)}
+.iw a.nt{display:block;margin:4px 0 8px;font-size:13px;font-weight:700;color:var(--btn)}
+.item .nb{display:inline-block;margin-left:6px;padding:1px 6px;border:1.5px solid currentColor;border-radius:8px;font-size:10px;font-weight:700;color:var(--btn);vertical-align:2px}
 .iw label{display:flex;align-items:center;gap:6px;font-size:13px}
 @media(max-width:700px){.app{grid-template-columns:1fr;grid-template-rows:55vh minmax(0,1fr)}.side{order:2;border-right:0;border-top:2px solid var(--line)}.mapwrap{order:1}}
 </style>
@@ -63,7 +65,7 @@ h1{margin:0;font-size:24px;line-height:1.2}
   <aside class="side">
     <div class="head">
       <h1>全国 本屋めぐりMAP</h1>
-      <div class="count" id="count">独立系書店 100店</div>
+      <div class="count" id="count">独立系書店 102店</div>
       <input class="search" id="q" type="search" placeholder="店名・地域で探す" aria-label="店名・地域で探す">
       <div class="chips" id="chips"></div>
       <label class="toggle"><input type="checkbox" id="hideDone"> 訪問済を隠す</label>
@@ -106,7 +108,7 @@ const SHOPS = [
 [11,"PEOPLE BOOKSTORE","関東","茨城県","つくば市","新刊・古書・ZINE","つくばの独立書店。イベントや出版活動も"],
 [12,"REBEL BOOKS","関東","群馬県","高崎市","新刊・古書","高崎の独立書店。トークイベント多数"],
 [13,"本屋lighthouse","関東","千葉県","千葉市（幕張）","新刊","社会・人文書に強い小さな本屋"],
-[14,"ポルベニールブックストア","関東","神奈川県","鎌倉市","新刊・古書","食・暮らし・旅の本が充実。葉山からも近い"],
+[14,"ポルベニールブックストア","関東","神奈川県","鎌倉市","新刊・古書","2026年8月31日に閉店しました"],
 [15,"たらば書房","関東","神奈川県","鎌倉市（鎌倉駅前）","町の新刊書店","鎌倉の老舗。棚づくりに定評"],
 [16,"本屋・生活綴方","関東","神奈川県","横浜市港北区（妙蓮寺）","新刊・ZINE","店番は地域の人。リソグラフ印刷機でZINEづくりも"],
 [17,"石堂書店","関東","神奈川県","横浜市港北区（妙蓮寺）","町の新刊書店","生活綴方を生んだ町の本屋。「まちの本屋」再生の好例"],
@@ -125,7 +127,7 @@ const SHOPS = [
 [30,"森岡書店","東京","東京都","中央区（銀座）","一冊だけ売る本屋","1冊の本だけを売り、展示と合わせて紹介する"],
 [31,"東京堂書店 神田神保町店","東京","東京都","千代田区（神保町）","新刊（中規模・独立）","人文・文芸の目利き棚。著者イベントも多い"],
 [32,"ほんまる 神保町","東京","東京都","千代田区（神保町）","シェア型書店","今村翔吾さんが手がける棚貸し書店"],
-[33,"BOOKSHOP TRAVELLER","東京","東京都","世田谷区（下北沢）","棚貸し書店","本屋ライター和氣正幸さんの店。全国の独立書店情報が集まる"],
+[33,"BOOKSHOP TRAVELLER","東京","東京都","世田谷区（祖師ヶ谷大蔵）","棚貸し書店","本屋ライター和氣正幸さんの店。全国の独立書店情報が集まる"],
 [34,"ブックギャラリー ポポタム","東京","東京都","豊島区（目白）","絵本・ZINE・ギャラリー","絵本とアートのギャラリー書店"],
 [35,"よもぎBOOKS","東京","東京都","杉並区（西荻窪）","新刊・児童書","子どもの本とジェンダー・社会の本"],
 [36,"小鳥書房","東京","東京都","国立市（谷保 ダイヤ街）","新刊・出版","商店街の小さな出版社兼本屋"],
@@ -139,7 +141,7 @@ const SHOPS = [
 [44,"マヤルカ古書店","関西","京都府","京都市上京区（西陣）","古書・雑貨","西陣の町家にある古本と雑貨の店"],
 [45,"100000t アローントコ","関西","京都府","京都市中京区","古書・レコード","アート・音楽・サブカルの古書"],
 [46,"Calo Bookshop and Cafe","関西","大阪府","大阪市西区（肥後橋）","新刊・カフェ・ギャラリー","アート書・図録・ZINE。2004年開業"],
-[47,"toi books","関西","大阪府","大阪市中央区（南船場）","新刊","「生きるということ」など独自テーマの棚"],
+[47,"toi books","関西","大阪府","大阪市東住吉区（駒川）","新刊","「生きるということ」など独自テーマの棚"],
 [48,"本は人生のおやつです!!","関西","大阪府","大阪市北区（堂島）","新刊・古書・雑貨","店主・坂上友紀さんの名物店"],
 [49,"葉ね文庫","関西","大阪府","大阪市北区（中崎町）","詩歌専門","短歌・俳句・詩の本屋"],
 [50,"blackbird books","関西","大阪府","豊中市（緑地公園）","新刊・古書","住宅街の本屋。写真・文芸のセレクト"],
@@ -179,7 +181,7 @@ const SHOPS = [
 [84,"本屋ルヌガンガ","四国","香川県","高松市","新刊","高松の独立書店。人文・文芸と読書会"],
 [85,"なタ書","四国","香川県","高松市","古書（予約制）","予約制の古本屋。店主との会話も魅力"],
 [86,"うずまき舎","四国","高知県","香美市","新刊・古書・絵本","山あいの小さな本屋。絵本と暮らしの本"],
-[87,"ブックスキューブリック けやき通り店","九州・沖縄","福岡県","福岡市中央区","新刊","福岡の独立書店の代表格。ブックオカの中心"],
+[87,"ブックスキューブリック けやき通り店","九州・沖縄","福岡県","福岡市中央区","新刊","閉店しました（箱崎店は営業中）"],
 [88,"ブックスキューブリック 箱崎店","九州・沖縄","福岡県","福岡市東区（箱崎）","新刊・カフェ・パン","カフェとパン工房を併設"],
 [89,"本のあるところ ajiro","九州・沖縄","福岡県","福岡市中央区（天神）","新刊・出版","書肆侃侃房の本屋。短歌・詩・文芸"],
 [90,"cuwano.Books Café Space","九州・沖縄","福岡県","朝倉市","新刊・カフェ","朝倉の地域の本屋・カフェ"],
@@ -192,8 +194,19 @@ const SHOPS = [
 [97,"TABINEKO BOOKS","九州・沖縄","沖縄県","沖縄市","新刊","旅・猫・食の本と沖縄の出版社の本"],
 [98,"ちはや書房","九州・沖縄","沖縄県","那覇市（若狭）","古書","沖縄本や文学、水木しげるに強い古書店"],
 [99,"言事堂","九州・沖縄","沖縄県","那覇市","古書","沖縄の美術・文化の古書"],
-[100,"子どもの本の店 アルム","九州・沖縄","沖縄県","沖縄市（安慶田）","児童書","1982年開店。絵本と紙芝居が豊富"]
+[100,"子どもの本の店 アルム","九州・沖縄","沖縄県","沖縄市（安慶田）","児童書","1982年開店。絵本と紙芝居が豊富"],
+[101,"本に没頭できるカフェ GoodRack","東京","東京都","新宿区（高田馬場）","ブックカフェ","本に没頭するためのカフェ。営業日は公式Instagramで確認"],
+[102,"Little Summer Books","関東","神奈川県","三浦郡葉山町（一色）","本屋","葉山の小さな本屋。営業日は公式Instagramで確認"]
 ];
+
+// ===== note連載「小さな町本屋めぐり」の記事（店No → [回, 記事キー]） =====
+const NOTE_URL = "https://note.com/chikaike/n/";
+const NOTES = {
+  101:[1,"na54b3bc6b2c4"], 16:[2,"nd19bb2ae3aac"], 17:[2,"nd19bb2ae3aac"], 102:[3,"n9f840b78bef6"],
+  20:[4,"n58e433950a71"], 30:[5,"n3235fb17e558"], 32:[6,"n466827c4bb5c"], 33:[6,"n466827c4bb5c"],
+  40:[7,"ne377b56351c4"], 41:[7,"ne377b56351c4"], 46:[8,"ncc3947db788f"], 47:[8,"ncc3947db788f"],
+  2:[9,"n22e5a8dc4587"], 75:[10,"ne15876e4cd46"], 80:[11,"n692700600a1a"], 88:[12,"n24f8db51c95b"], 96:[12,"n24f8db51c95b"]
+};
 
 const REGIONS = ["すべて","北海道","東北","関東","東京","中部","関西","中国","四国","九州・沖縄"];
 
@@ -249,7 +262,7 @@ function renderList(){
   const done = SHOPS.filter(s => visited[s[0]]).length;
   $("count").textContent = `表示 ${shown.length}店 ／ 全${SHOPS.length}店 ・ 訪問済 ${done}店`;
   $("list").innerHTML = shown.map(s => `<li class="item${visited[s[0]]?" done":""}" tabindex="0" data-id="${s[0]}">
-    <span class="no">${s[0]}</span><span><span class="nm">${esc(s[1])}</span><br><span class="ar">${esc(s[3])} ${esc(s[4])}・${esc(s[5])}</span></span></li>`).join("");
+    <span class="no">${s[0]}</span><span><span class="nm">${esc(s[1])}</span>${NOTES[s[0]]?`<span class="nb">note 第${NOTES[s[0]][0]}回</span>`:""}<br><span class="ar">${esc(s[3])} ${esc(s[4])}・${esc(s[5])}</span></span></li>`).join("");
   for (const s of SHOPS){ const m = markers[s[0]]; if (m) m.setVisible(matches(s)); }
 }
 
@@ -267,6 +280,7 @@ function infoHtml(s){
   return `<div class="iw"><div class="ar">${esc(s[3])} ${esc(s[4])}</div>
     <div class="nm">${esc(s[1])}</div><span class="tp">${esc(s[5])}</span>
     <div class="ft">${esc(s[6])}</div>
+    ${NOTES[s[0]]?`<a class="nt" href="${NOTE_URL}${NOTES[s[0]][1]}" target="_blank" rel="noopener">noteで読む（小さな町本屋めぐり 第${NOTES[s[0]][0]}回）</a>`:""}
     <div class="row"><a class="go" href="https://www.google.com/maps/dir/?api=1&destination=${esc(dest)}" target="_blank" rel="noopener">ルートを見る</a>
     <a class="sub" href="${esc(open)}" target="_blank" rel="noopener">Googleマップで開く</a></div>
     <label><input type="checkbox" data-visit="${s[0]}" ${visited[s[0]]?"checked":""}> 訪問済</label>
