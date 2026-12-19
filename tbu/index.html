@@ -310,26 +310,43 @@ body.open #hb{color:#111}
 </style>
 
 <style>
-.cbo{margin:40px 0 0}
-.cbo{overflow-x:auto}
-.cbo-in{position:relative;min-width:640px;aspect-ratio:1000/520;background-color:var(--ink);background-image:linear-gradient(color-mix(in srgb,var(--bg) 55%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--bg) 55%,transparent) 1px,transparent 1px);background-size:4% 7.7%;border:1px solid var(--bg)}
-.cbo svg{position:absolute;inset:0;width:100%;height:100%}
+.cbo{margin:40px 0 0;overflow-x:auto}
+.cbo-in{position:relative;min-width:680px;aspect-ratio:1000/560;background-color:var(--ink);background-image:linear-gradient(color-mix(in srgb,var(--bg) 45%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--bg) 45%,transparent) 1px,transparent 1px);background-size:4% 7.14%;border:1px solid var(--bg)}
+.cbo svg{position:absolute;inset:0;width:100%;height:100%;z-index:1}
 .cbo .ln{fill:none;stroke:var(--lime);stroke-width:3;stroke-dasharray:400;stroke-dashoffset:400;transition:stroke-dashoffset 1.2s ease .9s}
+.cbo .dn{stroke:var(--bg);stroke-width:2}
 .cbo .dash{stroke:var(--bg);stroke-dasharray:8 8;stroke-dashoffset:0;opacity:0;transition:opacity .6s 1.8s}
 .cbo.in .ln{stroke-dashoffset:0}.cbo.in .dash{opacity:.8}
 .cbo .dot{fill:var(--lime);opacity:0;transition:opacity .4s 2s}.cbo.in .dot{opacity:1}
 .cbo .zone{position:absolute;left:2%;top:4%;color:var(--bg);opacity:.7}
-.cbo .frame{position:absolute;left:24%;top:4%;right:2%;bottom:4%;border:2px dashed var(--bg)}
+.cbo .frame{position:absolute;left:23%;top:3%;right:2%;bottom:3%;border:2px dashed var(--bg)}
 .cbo .frame span{position:absolute;right:10px;top:8px;color:var(--bg)}
-.cbo .bx{position:absolute;background:var(--ink);border:2px solid var(--bg);color:var(--bg);padding:8px 10px;display:flex;flex-direction:column;gap:2px;line-height:1.35}
+.cbo .lay{position:absolute;margin:0;color:var(--lime);font-size:11px}
+.cbo .lay-h{left:24.5%;top:4.5%}
+.cbo .lay-a{left:24.5%;top:69.5%}
+.cbo .bx{position:absolute;background:var(--ink);border:2px solid var(--bg);color:var(--bg);padding:8px 10px;display:flex;flex-direction:column;gap:2px;line-height:1.35;z-index:2}
 .cbo .bx b{font-size:clamp(13px,1.5vw,17px)}.cbo .bx small{font-size:12px;opacity:.75}
-.cbo .cboX{background:var(--lime);color:#111;border-color:var(--lime);translate:-150% 0;transition:translate 1.1s cubic-bezier(.2,.7,.2,1) .2s;z-index:2}
+.cbo .cboX{background:var(--lime);color:#111;border-color:var(--lime);translate:-150% 0;transition:translate 1.1s cubic-bezier(.2,.7,.2,1) .2s;z-index:3}
 .cbo.in .cboX{translate:0 0;animation:float 3.6s ease-in-out 1.6s infinite}
 @keyframes float{50%{translate:0 -5px}}
-.cbo .ai{background:repeating-conic-gradient(var(--bg) 0 25%,var(--ink) 0 50%) 0 0/10px 10px;animation:cdrift 5s linear infinite}
-.cbo .ai b,.cbo .ai span{background:var(--ink);align-self:flex-start;padding:0 4px}
-.cbo .next{border-style:dashed;justify-content:center}
-.cbo figcaption{font-size:15px;margin-top:14px;max-width:40em}
+.cbo .next{border-style:dashed;justify-content:center;padding:4px 8px}
+.cbo .val{position:absolute;left:74%;top:9%;width:22%;height:58%;border:2px solid var(--lime);padding:8px 10px;display:flex;flex-direction:column;z-index:2;background:var(--ink)}
+.cbo .val p{color:var(--lime);margin:0 0 6px;font-size:11px}
+.cbo .vbars{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;align-items:end}
+.cbo .vb{height:100%;position:relative;display:flex;align-items:flex-end;justify-content:center}
+.cbo .vf{position:absolute;left:0;right:0;bottom:0;background:var(--lime);height:15%;transition:height 1s}
+.cbo.in .vf{animation:rise 12s ease-in-out calc(var(--i) * .25s) infinite}
+@keyframes rise{0%{height:15%}70%,92%{height:calc(70% + var(--i) * 6%)}100%{height:15%}}
+.cbo .vb em{position:relative;writing-mode:vertical-rl;font-style:normal;font-size:12px;font-weight:700;color:#111;padding-bottom:6px;mix-blend-mode:normal}
+.cbo .aib{position:absolute;left:24.5%;right:3.5%;top:74%;bottom:5%;border:2px solid var(--bg);background:repeating-conic-gradient(color-mix(in srgb,var(--bg) 22%,transparent) 0 25%,transparent 0 50%) 0 0/10px 10px;overflow:hidden;z-index:2}
+.cbo .lvl{position:absolute;left:0;right:0;bottom:0;height:0;background:color-mix(in srgb,var(--lime) 30%,transparent);border-top:2px solid var(--lime)}
+.cbo.in .lvl{animation:fill 12s ease-in-out infinite}
+@keyframes fill{0%{height:8%}85%,92%{height:96%}100%{height:8%}}
+.cbo .chips{position:absolute;inset:6px;display:flex;flex-wrap:wrap-reverse;align-content:flex-start;gap:5px}
+.cbo .chips i{font-style:normal;font-size:11px;font-weight:700;background:var(--bg);color:var(--ink);padding:3px 7px;opacity:0}
+.cbo.in .chips i{animation:drop 12s ease-out calc(var(--i) * .75s) infinite}
+@keyframes drop{0%{opacity:0;translate:0 -60px}5%{opacity:1;translate:0 0}80%{opacity:1;translate:0 0}88%,100%{opacity:0;translate:0 0}}
+.cbo figcaption{font-size:15px;margin-top:14px;max-width:44em}
 </style>
 <style>
 .case{margin-top:56px;border:2px solid var(--lime);padding:clamp(20px,3vw,36px);position:relative}
@@ -393,31 +410,38 @@ body.open #hb{color:#111}
 <h2 data-r>社外CBOとして社内に入り、<br>3段階で伴走します。</h2>
 <p class="body" data-r>対象は、年商3〜10億円・従業員10〜30名ほどの会社の代表と役員の方。「30人の壁」を越える組織づくりを、ブランドから支えます。各段階でハンズオンで社内に入り、AI化まで伴走します。</p>
 <p class="body" data-r style="border-left:6px solid var(--lime);padding-left:14px">起業前後のスタートアップ向けのプランや講座もあります。ご希望の方は<a href="#contact">お問い合わせ</a>ください。</p>
-<figure class="cbo" data-r id="cbofig" aria-label="社外CBOの関わり方の図。社外にいるCBOが会社の中に入り、CEOのビジョンをMVVや判断の基準という言葉にし、幹部・現場とAIの仕組みに落とし込み、最後は社内の次世代CBOに手渡す">
+<figure class="cbo" data-r id="cbofig" aria-label="社外CBOの関わり方の図。社外CBOが会社に入り、CEOや幹部・現場のノウハウが下の層のAIにどんどん溜まっていき、そのぶん上の層で人にしかできない価値が上がっていく">
 <div class="cbo-in">
-<svg viewBox="0 0 1000 520" aria-hidden="true">
-<path class="ln" id="p1" d="M390 165 V270"/>
-<path class="ln" id="p2" d="M480 100 H560"/>
-<path class="ln" id="p3" d="M480 340 H560"/>
-<path class="ln" id="p4" d="M740 100 H800 V200"/>
-<path class="ln" id="p5" d="M740 340 H800 V280"/>
-<path class="ln dash" id="p6" d="M390 411 V442 H560"/>
-<circle r="7" class="dot"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
-<circle r="7" class="dot"><animateMotion dur="2.6s" begin=".9s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle>
-<circle r="7" class="dot"><animateMotion dur="3.2s" begin=".4s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></circle>
-<circle r="7" class="dot"><animateMotion dur="3.2s" begin="1.6s" repeatCount="indefinite"><mpath href="#p5"/></animateMotion></circle>
-<circle r="7" class="dot"><animateMotion dur="4s" begin="2s" repeatCount="indefinite"><mpath href="#p6"/></animateMotion></circle>
+<svg viewBox="0 0 1000 560" aria-hidden="true">
+<path class="ln" id="q1" d="M390 160 V202"/>
+<path class="ln" id="q2" d="M480 255 H520"/>
+<path class="ln dn" id="q3" d="M300 160 H262 V414"/>
+<path class="ln dn" id="q4" d="M610 160 V414"/>
+<path class="ln dn" id="q5" d="M610 300 V414" style="opacity:0"/>
+<path class="ln dn" id="q6" d="M690 300 V414"/>
+<path class="ln up" id="q7" d="M860 414 V372"/>
+<path class="ln dash" id="q8" d="M390 312 V350 H300"/>
+<circle r="7" class="dot"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#q3"/></animateMotion></circle>
+<circle r="7" class="dot"><animateMotion dur="1.8s" begin=".6s" repeatCount="indefinite"><mpath href="#q4"/></animateMotion></circle>
+<circle r="7" class="dot"><animateMotion dur="1.6s" begin="1.1s" repeatCount="indefinite"><mpath href="#q6"/></animateMotion></circle>
+<circle r="7" class="dot"><animateMotion dur="1.4s" begin=".3s" repeatCount="indefinite"><mpath href="#q7"/></animateMotion></circle>
 </svg>
 <span class="zone out en">OUTSIDE 社外</span>
 <div class="frame"><span class="en">INSIDE 社内（クライアント企業）</span></div>
-<div class="bx" style="left:30%;top:13%;width:18%;height:19%"><span class="en">CEO</span><b>代表・役員</b><small>頭の中のビジョン</small></div>
-<div class="bx cboX" style="left:30%;top:52%;width:18%;height:27%"><span class="en">EXTERNAL CBO</span><b>社外CBO</b><small>ハンズオンで社内に入る</small></div>
-<div class="bx" style="left:56%;top:10%;width:18%;height:19%"><span class="en">WORDS</span><b>MVV・判断の基準</b><small>言葉にして共有する</small></div>
-<div class="bx" style="left:56%;top:56%;width:18%;height:19%"><span class="en">TEAM</span><b>幹部・現場</b><small>同じ言葉で動く</small></div>
-<div class="bx ai" style="left:76%;top:38%;width:20%;height:16%"><span class="en">AI</span><b>AIの仕組み</b></div>
-<div class="bx next" style="left:56%;top:79%;width:18%;height:12%"><b>次世代CBO（社内）</b></div>
+<p class="lay lay-h en">HUMAN — 人にしかできない仕事</p>
+<div class="bx" style="left:30%;top:9%;width:18%;height:19.5%"><span class="en">CEO</span><b>代表・役員</b><small>ビジョンと決断</small></div>
+<div class="bx" style="left:52%;top:9%;width:18%;height:19.5%"><span class="en">WORDS</span><b>MVV・判断の基準</b><small>人が決めて、言葉にする</small></div>
+<div class="bx cboX" style="left:30%;top:36%;width:18%;height:19.5%"><span class="en">EXTERNAL CBO</span><b>社外CBO</b><small>ハンズオンで社内に入る</small></div>
+<div class="bx" style="left:52%;top:36%;width:18%;height:17.5%"><span class="en">TEAM</span><b>幹部・現場</b><small>同じ言葉で動く</small></div>
+<div class="bx next" style="left:24.5%;top:58.5%;width:13%;height:8%"><b>次世代CBO</b></div>
+<div class="val">
+<p class="en">VALUE ↑ 人にしかできない価値</p>
+<div class="vbars"><div class="vb" style="--i:0"><span class="vf"></span><em>「なぜ」を問う</em></div><div class="vb" style="--i:1"><span class="vf"></span><em>意味を見つける</em></div><div class="vb" style="--i:2"><span class="vf"></span><em>関係をつくる</em></div><div class="vb" style="--i:3"><span class="vf"></span><em>決める</em></div></div>
 </div>
-<figcaption>社外から入り、CEOの頭の中を言葉にして、現場とAIの仕組みに落とし込む。最後は社内の次世代CBOに手渡します。</figcaption>
+<p class="lay lay-a en">↓ ノウハウが溜まる　　　　AI — 社内のナレッジ基盤</p>
+<div class="aib"><span class="lvl"></span><div class="chips"><i style="--i:0">MVV</i><i style="--i:1">判断の基準</i><i style="--i:2">事例</i><i style="--i:3">議事録</i><i style="--i:4">提案書</i><i style="--i:5">FAQ</i><i style="--i:6">研修資料</i><i style="--i:7">採用基準</i><i style="--i:8">評価の型</i><i style="--i:9">顧客の声</i><i style="--i:10">手順書</i><i style="--i:11">ブランド資産</i></div></div>
+</div>
+<figcaption>社外CBOが社内に入り、ノウハウをどんどん下のAIに溜めていく。AIが仕事を引き受けるほど、上の層では人にしかできない価値が上がっていく。最後は社内の次世代CBOに手渡します。</figcaption>
 </figure>
 <div class="stairs" data-r id="stairs">
 <div style="--h:40%"><p class="en">STEP 1 — 3 MONTHS</p><h3>グランドデザイン</h3><p>CEOの頭の中を整理し、見える形にする</p></div>
