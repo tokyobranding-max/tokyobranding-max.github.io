@@ -349,19 +349,19 @@ body.open #hb{color:#111}
 <style>
 .proc{margin-top:56px;border:2px solid var(--bg);padding:clamp(16px,2.4vw,28px)}
 .proc-hd{display:flex;justify-content:space-between;gap:16px;margin-bottom:16px}
-.proc-body{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px;align-items:start}
+.proc-body{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:28px;align-items:start}
 .gantt{position:relative;font-size:12px}
-.gq,.gm,.lane{display:grid;grid-template-columns:96px repeat(9,minmax(0,1fr))}
+.gq,.gm,.lane{display:grid;grid-template-columns:96px repeat(12,minmax(0,1fr))}
 .gq span{border-bottom:2px solid var(--bg);padding:2px 6px;font:700 12px Inter,'Noto Sans JP',sans-serif}
 .gm span{padding:4px 6px;opacity:.6;font-size:11px;border-left:1px solid color-mix(in srgb,var(--bg) 25%,transparent)}
 .gm span:first-child{border:0}
 .lane{position:relative;height:38px;border-top:1px solid color-mix(in srgb,var(--bg) 20%,transparent);background-image:linear-gradient(90deg,transparent 95px,color-mix(in srgb,var(--bg) 12%,transparent) 96px);}
 .lane>b{font-size:11px;font-weight:700;align-self:center;opacity:.8;line-height:1.2}
-.bar{position:absolute;top:6px;height:26px;left:calc(96px + (100% - 96px) * var(--s) / 9);width:calc((100% - 96px) * (var(--e) - var(--s)) / 9 - 3px);background:var(--bg);color:var(--ink);font-size:11px;font-weight:700;padding:0 6px;display:flex;align-items:center;white-space:nowrap;overflow:hidden;transform-origin:left;transform:scaleX(0);opacity:0;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .3s}
+.bar{position:absolute;top:6px;height:26px;left:calc(96px + (100% - 96px) * var(--s) / 12);width:calc((100% - 96px) * (var(--e) - var(--s)) / 12 - 3px);background:var(--bg);color:var(--ink);font-size:11px;font-weight:700;padding:0 6px;display:flex;align-items:center;white-space:nowrap;overflow:hidden;transform-origin:left;transform:scaleX(0);opacity:0;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .3s}
 .bar.on{transform:none;opacity:1}
 .bar.now{background:var(--lime);color:#111}
 .bar.mk{background:var(--lime);color:#111;justify-content:center}
-.phd{position:absolute;top:0;bottom:0;width:2px;background:var(--lime);left:calc(96px + (100% - 96px) * var(--p,0) / 9);transition:left .9s cubic-bezier(.2,.7,.2,1)}
+.phd{position:absolute;top:0;bottom:0;width:2px;background:var(--lime);left:calc(96px + (100% - 96px) * var(--p,0) / 12);transition:left .9s cubic-bezier(.2,.7,.2,1)}
 .phd::before{content:"";position:absolute;top:-4px;left:-5px;width:12px;height:12px;background:var(--lime)}
 .cap h4{font-size:clamp(20px,2vw,26px);margin:0 0 10px;line-height:1.35}
 .cap p{font-size:15px}
@@ -380,7 +380,7 @@ body.open #hb{color:#111}
 .dots button[aria-current=true]{background:var(--lime);border-color:var(--lime)}
 .pbar{flex:1 1 160px;height:4px;background:color-mix(in srgb,var(--bg) 25%,transparent)}
 .pbar i{display:block;height:100%;width:0;background:var(--lime)}
-@media(max-width:900px){.proc-body{grid-template-columns:1fr}.gantt{overflow-x:auto}.gq,.gm,.lane{min-width:620px}}
+@media(max-width:900px){.proc-body{grid-template-columns:1fr}.gantt{overflow-x:auto}.gq,.gm,.lane{min-width:780px}}
 </style>
 <section class="sec biz" id="business">
 <div class="d lime grow" data-r style="right:0;top:0;width:12%;height:38%"></div>
@@ -423,12 +423,12 @@ body.open #hb{color:#111}
 <div style="--h:68%"><p class="en">STEP 2 — 6 MONTHS</p><h3>MVVをつくる</h3><p>会社の存在理由と、判断の基準を言葉にする</p></div>
 <div style="--h:100%" class="top3"><p class="en">STEP 3 — 12 MONTHS</p><h3>ブランドを根づかせる</h3><p>インナー／アウターブランディングで、事業そのものをブランドにする</p></div>
 </div>
-<div class="proc" id="proc" aria-label="CIコーポレートの進め方を9ヶ月の流れで再生する図">
-<div class="proc-hd"><p class="en" style="color:var(--lime)">PROCESS — CI コーポレート｜9ヶ月の進め方</p><span class="en" id="pstep">STEP 0 / 8</span></div>
+<div class="proc" id="proc" aria-label="CIコーポレートの進め方を12ヶ月の流れで再生する図">
+<div class="proc-hd"><p class="en" style="color:var(--lime)">PROCESS — CI コーポレート｜12ヶ月の進め方</p><span class="en" id="pstep">STEP 0 / 8</span></div>
 <div class="proc-body">
 <div class="gantt" id="gantt">
-<div class="gq"><span style="grid-column:2/5">1Q　1–3月</span><span style="grid-column:5/8">2Q　4–6月</span><span style="grid-column:8/11">3Q　7–9月</span></div>
-<div class="gm"><span></span><span>1ヶ月</span><span>2ヶ月</span><span>3ヶ月</span><span>4ヶ月</span><span>5ヶ月</span><span>6ヶ月</span><span>7ヶ月</span><span>8ヶ月</span><span>9ヶ月</span></div>
+<div class="gq"><span style="grid-column:2/5">1Q　1–3月</span><span style="grid-column:5/8">2Q　4–6月</span><span style="grid-column:8/11">3Q　7–9月</span><span style="grid-column:11/14">4Q　10–12月</span></div>
+<div class="gm"><span></span><span>1ヶ月</span><span>2ヶ月</span><span>3ヶ月</span><span>4ヶ月</span><span>5ヶ月</span><span>6ヶ月</span><span>7ヶ月</span><span>8ヶ月</span><span>9ヶ月</span><span>10ヶ月</span><span>11ヶ月</span><span>12ヶ月</span></div>
 <div class="lanes" id="lanes"></div>
 <i class="phd" id="phead"></i>
 </div>
@@ -624,8 +624,8 @@ setInterval(()=>{const ns=$$('.no').filter(n=>{const r=n.getBoundingClientRect()
 
 /* CI process player */
 {
-const L=['プロジェクト','MI 思想','VI ビジュアル','インナー','HR・PR','採用・評価','アウター','発表・反映'];
-const B=[[1,0,1,'ヒアリング',1],[1,1,2,'方向性の検討・言語化',2],[1,2,3,'バリュー／制度',3],[2,2,3,'VIの統一',3],[0,2,4,'新CIプロジェクト',3],[3,2,6,'インナーブランディング',4],[4,2,3,'HR 体験と成長の仕組み',4],[4,3,4,'PR 関係者の定義',4],[0,4,6,'新VIプロジェクト',5],[2,3,6,'新CI＞VI構築＞各種制作',5],[6,3,6,'外部向けコミュニケーションの準備',5],[5,2,4.5,'採用ブランディング',6],[5,4.5,6,'評価制度',6],[7,6,6.35,'7/1',7],[7,6.4,9,'制作物差し替え・制度反映',7],[6,6,9,'アウター・ブランディング開始',7]];
+const L=['プロジェクト','MI 思想','VI ビジュアル','インナー','HR・PR','採用・評価','アウター','発表・反映','ブランド','仕組み・体制','AI化'];
+const B=[[1,0,1,'ヒアリング',1],[1,1,2,'方向性の検討・言語化',2],[1,2,3,'バリュー／制度',3],[2,2,3,'VIの統一',3],[0,2,4,'新CIプロジェクト',3],[3,2,6,'インナーブランディング',4],[4,2,3,'HR 体験と成長の仕組み',4],[4,3,4,'PR 関係者の定義',4],[0,4,6,'新VIプロジェクト',5],[2,3,6,'新CI＞VI構築＞各種制作',5],[6,3,6,'外部向けコミュニケーションの準備',5],[5,2,4.5,'採用ブランディング',6],[5,4.5,6,'評価制度',6],[7,6,6.35,'7/1',7],[7,6.4,9,'制作物差し替え・制度反映',7],[6,6,9,'アウター・ブランディング開始',7],[8,9,12,'③ブランドの検討（新規・既存）',8],[9,9,12,'仕組み／体制化',8],[10,9,12,'AI化',8]];
 const S=[
 ['なぜ進めるのか','入口の期待値と、実際の体験にギャップがある。そのまま外に出ると、ネガティブな印象が広がってしまう。',0,'<div class="flow3"><div>入口　期待値</div><div class="dk">問題　ギャップがある状態</div><div>出口　ネガティブなまま外に出てしまう</div></div>'],
 ['1ヶ月目　ヒアリング','CEO・経営陣・現場から、創業者の思いと今の課題を聞きとる。',.5,''],
@@ -635,7 +635,8 @@ const S=[
 ['4〜6ヶ月目　新VIプロジェクト','新しいCIからVIを構築し、各種制作物をつくる。ビジョン・ミッションの変更で変わる点を確認し、外部向けコミュニケーションを準備する。',4.5,''],
 ['採用ブランディングと評価制度','目指す人物像と「らしさ」を定義し、カルチャーに合う人が集まる仕組みにする。',4.5,'<div class="ratio"><i class="lime" style="width:80%">文化に合う人 80%</i><i style="width:20%">10%｜10%</i></div>'],
 ['7月1日　全体発表','制作物を差し替え、制度に反映し、アウター・ブランディングを始める。',6.2,''],
-['ゴール　経営からサービスまでの一貫性','サービス・事業戦略・経営が一本につながり、認知と体験が一致した状態で外に出ていく。',9,'<div class="flow3"><div>サービス</div><div>事業戦略</div><div class="dk">経営　一貫性</div></div>']
+['10〜12ヶ月目　ブランドの検討、仕組み化、AI化','新規・既存のブランドを検討し、ここまでの取り組みを社内の仕組みと体制にする。あわせてAI化を進め、社員がファンになり、誇りになる会社へ。',10.5,'<div class="flow3"><div class="dk">ファンになる・誇りになる</div><div>to B　企業・社員・市場・課題</div></div>'],
+['ゴール　経営からサービスまでの一貫性','サービス・事業戦略・経営が一本につながり、認知と体験が一致した状態で外に出ていく。',12,'<div class="flow3"><div>サービス</div><div>事業戦略</div><div class="dk">経営　一貫性</div></div>']
 ];
 const lanes=$('#lanes');
 lanes.innerHTML=L.map((n,i)=>`<div class="lane" data-l="${i}"><b>${n}</b></div>`).join('');
