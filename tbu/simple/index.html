@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>東京ブランディング大学校</title>
+<meta name="claude:search" content="東京ブランディング大学校の公式サイトのプロトタイプ。「なぜ」から始めるブランディングの考え方、代表の思い、講座一覧、法人向けプログラム、説明会日程、お問い合わせまでを1ページで見られます。生成りと黒にライムを差した、スイス風のグリッドデザインの学校サイトです。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F2F2EF,#141413);--bg2:light-dark(#E6E6E1,#1E1E1C);--ink:light-dark(#111,#EDEDE8);--sub:light-dark(#55554F,#A8A8A0);--line:light-dark(#111,#EDEDE8);--lime:#D9FF3F;--on-lime:#111}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 'Noto Sans JP',Inter,sans-serif;overflow-x:clip}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+h1,h2,h3,p{margin:0}a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 24px}
+.en{font-family:Inter,sans-serif;font-weight:700;font-size:13px;letter-spacing:.04em}
+.serif{font-family:'Noto Serif JP',serif}
+.sec{border-top:2px solid var(--line);padding:88px 0}
+.sec h2{font-size:clamp(28px,4vw,44px);line-height:1.3;font-weight:900}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;background:var(--ink);color:var(--bg);font-weight:700;font-size:15px;text-decoration:none;border:2px solid var(--ink)}
+.btn.l{background:var(--lime);color:var(--on-lime);border-color:var(--lime)}.btn.o{background:none;color:var(--ink)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.check{background:repeating-conic-gradient(var(--ink) 0 25%,transparent 0 50%) 0 0/12px 12px}
+.stripe{background:repeating-linear-gradient(-45deg,var(--ink) 0 3px,transparent 3px 14px)}
+.grid{background-image:linear-gradient(var(--ink) 1px,transparent 1px),linear-gradient(90deg,var(--ink) 1px,transparent 1px);background-size:20px 20px}
+.lime{background:var(--lime);color:var(--on-lime)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hd{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:2px solid var(--line)}
+.hd .w{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo img{display:block;width:40px;height:40px}
+.lg{filter:none}.lgf{filter:invert(1)}
+:root[data-theme=dark] .lg{filter:invert(1)}:root[data-theme=dark] .lgf{filter:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lg{filter:invert(1)}:root:not([data-theme=light]) .lgf{filter:none}}
+.logo b{font:700 13px/1.25 Inter,'Noto Sans JP',sans-serif;letter-spacing:.04em}
+.nav{display:flex;gap:22px;align-items:center}
+.nav a{font:700 13px Inter,sans-serif;text-decoration:none;letter-spacing:.04em}
+.nav a:hover{text-decoration:underline;text-underline-offset:6px}
+#menu{display:none;background:none;border:2px solid var(--ink);color:var(--ink);height:44px;padding:0 14px;font:700 13px Inter,sans-serif}
+@media(max-width:900px){#menu{display:block}.nav{display:none;position:absolute;left:0;right:0;top:68px;background:var(--bg);flex-direction:column;align-items:stretch;gap:0;border-bottom:2px solid var(--line)}.nav.open{display:flex}.nav a{padding:16px 24px;border-top:1px solid var(--line)}.hd .cta{display:none}}
+</style>
+<header class="hd">
+<div class="w">
+<a class="logo" href="#top"><img class="lg" src="logo.png" alt="東京ブランディング大学校のロゴ" width="40" height="40"><b>TOKYO BRANDING.<br>大学校</b></a>
+<nav class="nav" id="nav">
+<a href="#why">WHY</a><a href="#message">MESSAGE</a><a href="#brand">BRAND</a><a href="#programs">PROGRAMS</a><a href="#business">FOR BUSINESS</a><a href="#contact">CONTACT</a>
+</nav>
+<div style="display:flex;gap:10px"><a class="btn l cta" href="#session">説明会・体験会</a><button id="menu" aria-expanded="false" aria-controls="nav">MENU</button></div>
+</div>
+</header>
+
+<style>
+.hero .w{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center;padding-top:64px;padding-bottom:80px}
+.hero h1{font-size:clamp(40px,6.4vw,84px);line-height:1.12;font-weight:900;letter-spacing:-.01em}
+.hero .lead{font-size:17px;max-width:30em;margin:28px 0 36px}
+.art{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:clamp(48px,5.4vw,80px);border:2px solid var(--line)}
+.art div{border:1px solid var(--line)}
+.art .I{grid-column:3/5;grid-row:1/7;background:var(--ink);display:flex;align-items:flex-end;justify-content:center;color:var(--lime);font:700 clamp(80px,12vw,160px)/1 Inter,sans-serif;padding-bottom:12px}
+.art .q{display:flex;align-items:center;justify-content:center;font-weight:900;font-size:clamp(18px,2.2vw,28px)}
+@media(max-width:860px){.hero .w{grid-template-columns:1fr}.art{grid-auto-rows:48px}}
+</style>
+<section class="hero" id="top">
+<div class="w">
+<div>
+<p class="en" style="margin-bottom:20px">FROM QUESTION TO BRANDING</p>
+<h1>「なぜ」から<br>ブランディング<br>し続ける。</h1>
+<p class="lead serif">東京ブランディング大学校は、ひとりの原体験から、会社のブランド、そして続いていく事業までを、一緒に問い、一緒につくる学校です。</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn l" href="#session">説明会に申し込む</a><a class="btn o" href="#business">法人の方へ</a></div>
+</div>
+<div class="art" aria-label="中心に大きなIの字を置いた幾何学パターンのグラフィック" role="img">
+<div class="check" style="grid-column:1/3;grid-row:1/3;opacity:.55"></div>
+<div class="I">I</div>
+<div class="lime q" style="grid-column:5/7;grid-row:1/3">なぜ？</div>
+<div class="stripe" style="grid-column:1/3;grid-row:3/5"></div>
+<div class="grid" style="grid-column:5/7;grid-row:3/5;opacity:.35"></div>
+<div class="lime" style="grid-column:1/2;grid-row:5/7"></div>
+<div style="grid-column:2/3;grid-row:5/7"></div>
+<div class="check" style="grid-column:5/7;grid-row:5/6;opacity:.3"></div>
+<div class="q" style="grid-column:5/7;grid-row:6/7;font-size:15px;font-family:Inter,sans-serif">IDENTITY</div>
+</div>
+</div>
+</section>
+
+<style>
+.why .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}
+.state{font-size:clamp(22px,2.6vw,30px);line-height:1.7;font-weight:700;margin:28px 0 24px}
+.nest{position:relative;aspect-ratio:1;max-width:520px;width:100%}
+.nest div{position:absolute;border:2px solid var(--line);padding:10px 12px}
+.layers{border-top:4px solid var(--line)}
+.layers li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:16px 12px;border-bottom:1px solid var(--line);list-style:none}
+.layers b{font:700 26px/1.2 Inter,sans-serif}
+@media(max-width:860px){.why .w{grid-template-columns:1fr}}
+</style>
+<section class="sec why" id="why">
+<div class="w">
+<div>
+<p class="en">WHY</p>
+<p class="state">わたしたちは「なぜ」を問い続けて『本質』を見つめ、100年後も続く価値を守り続ける存在です。</p>
+<p class="serif" style="max-width:32em">ブランディングは、ロゴや広告から始まるものではありません。いちばん内側にある「なぜ」から始まり、個人、会社、ブランド、サービスへと外側に広がっていきます。</p>
+<ul class="layers" style="padding:0;margin:32px 0 0">
+<li class="lime"><b>PI</b><div><strong>個人・CEO</strong><br>自分の「なぜ」と原体験を知る</div></li>
+<li><b>CI</b><div><strong>法人</strong><br>会社の存在理由をMVVにする</div></li>
+<li><b>BI</b><div><strong>ブランド</strong><br>選ばれる理由を言葉と形にする</div></li>
+<li><b>SI</b><div><strong>サービス</strong><br>体験として、お客さまに届ける</div></li>
+</ul>
+</div>
+<div class="nest" role="img" aria-label="内側からPI、CI、BI、SIと4つの四角が入れ子になった図">
+<div class="en" style="inset:0">SI サービス</div>
+<div class="en" style="inset:11%;background:var(--bg2)">BI ブランド</div>
+<div class="en" style="inset:22%;background:light-dark(#CFCFC8,#2A2A27)">CI 法人</div>
+<div class="en lime" style="inset:33%;display:flex;flex-direction:column;justify-content:space-between">PI 個人・CEO<span style="font-size:clamp(40px,7vw,88px);line-height:1;align-self:center">I</span><span></span></div>
+</div>
+</div>
+</section>
+
+<style>
+.msg .w{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px}
+.port{aspect-ratio:4/5;border:2px solid var(--line);display:flex;align-items:flex-end;padding:20px;max-width:380px}
+.msg .body p{font-size:17px;margin-bottom:1.4em;max-width:34em}
+.kf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--line);border-bottom:2px solid var(--line);margin-top:20px;max-width:420px}
+.kf div{padding:12px 8px 12px 0;display:flex;flex-direction:column;gap:2px}
+.kf b{font:700 28px/1.1 Inter,sans-serif}.kf small{font-size:13px;margin-left:2px}
+.kf span{font-size:12px;color:var(--sub);line-height:1.5}
+@media(max-width:860px){.msg .w{grid-template-columns:1fr}}
+</style>
+<section class="sec msg" id="message">
+<div class="w">
+<div>
+<p class="en">MESSAGE</p>
+<h2 style="margin:16px 0 32px">代表の思い</h2>
+<img class="port" src="chikaike.jpg" alt="代表のチカイケ秀夫の写真" style="padding:0;width:100%;height:auto;object-fit:cover;display:block">
+<p style="margin-top:20px"><strong style="font-size:20px">チカイケ秀夫</strong><br><span style="color:var(--sub);font-size:14px">パーソナルベンチャーキャピタル合同会社 CEO／社外CBO（最高ブランディング責任者）</span></p>
+<div class="kf">
+<div><b>100<small>社以上</small></b><span>累計のブランディング支援</span></div>
+<div><b>10–15<small>社</small></b><span>社外CBOとして関わる会社</span></div>
+<div><b>3<small>万</small></b><span>noteのフォロワー（2025年5月）</span></div>
+</div>
+<p style="font-size:14px;line-height:1.9;margin-top:16px">20代のWebデザイナーから始まり、ディレクターを経て、一部上場IT企業グループで複数のベンチャー立ち上げに携わる。上場企業の理念策定や代表直下のプロジェクトマネジメントを経験したのち、スタートアップに特化したブランディングで独立。スタートアップから200億円規模の企業まで、ブランディングを担当してきた。</p>
+<p style="font-size:14px;line-height:1.9;margin-top:12px">著書『原体験ドリブン』（光文社, 2020）。CBO育成講座・原体験ドリブン認定ファシリテーター養成講座 主宰。一般社団法人 日本ブランド経営者学会 理事長、NPO手打ち職人集団むげん 理事長。高校生のための起業家育成講座NES メンター。</p>
+</div>
+<div class="body serif">
+<p style="font-size:clamp(22px,2.4vw,28px);font-weight:500;line-height:1.6">AIが答えを出してくれる時代だからこそ、<br>「なぜ」を問える人が、事業の価値をつくると思っています。</p>
+<p>これまで多くの起業家や経営者の隣で、社外CBOとしてブランドづくりに関わってきました。うまくいく会社には、例外なく、代表自身の原体験から生まれた「なぜ」がありました。</p>
+<p>資料づくりや情報整理は、これからAIがどんどん担っていきます。そのぶん人は、問いを立て、意味を見つけ、人と関係をつくり、決めることに時間を使える。ブランディングは、その時間の使い方そのものです。</p>
+<p>東京ブランディング大学校は、その力を外から借りるのではなく、ひとりひとりの中に、そして会社の中に残していく場所です。一緒に、100年後も続く価値をつくりましょう。</p>
+<p class="en" style="font-size:12px;color:var(--sub);font-family:'Noto Sans JP'">※文章は仮の原稿です</p>
+</div>
+</div>
+</section>
+
+<style>
+.trk .w{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
+.trk ul{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.trk li{border:1px solid var(--line);padding:6px 12px;font-size:14px}
+@media(max-width:760px){.trk .w{grid-template-columns:1fr}}
+</style>
+<section class="sec trk" id="track" style="padding:64px 0">
+<div class="w">
+<div><p class="en">CLIENTS</p><h3 style="font-size:24px;margin-top:10px">主な支援実績</h3>
+<ul><li>株式会社うるる</li><li>akippa株式会社</li><li>株式会社高木ビル</li><li>ののじ株式会社</li><li>IGOホールディングス株式会社</li><li>Coto Coto Inc.</li><li>株式会社CAMON.TOKYO</li><li>株式会社Growther</li><li>株式会社Rokin’ Pool</li><li>株式会社プロペラ</li><li>株式会社リベラルエンジニアズ</li><li>Culture Generation Japan</li><li>スマートブックス株式会社</li><li>株式会社プロフィットメイカーズ</li></ul>
+<p style="font-size:13px;color:var(--sub);margin-top:12px">ほか、累計100社以上</p></div>
+<div><p class="en">WORKSHOPS</p><h3 style="font-size:24px;margin-top:10px">原体験ドリブン ワークショップの実施先</h3>
+<ul><li>福島県白河市役所</li><li>千葉県印西市 市民活動支援センター</li><li>学校法人 神山学園</li><li>フラットチャンネル（日立社内コミュニティ）</li><li>ハッピーテラス株式会社</li><li>株式会社EXPACT（社員研修）</li><li>TOMOL PROJECT（静岡）</li></ul>
+<p style="font-size:13px;color:var(--sub);margin-top:12px">など</p></div>
+</div>
+</section>
+
+<style>
+.ess{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid var(--line);margin-top:40px}
+.ess>div{padding:32px 28px;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.ess>div:first-child{border-left:0}
+.ess h3{font-size:clamp(22px,2.4vw,30px);font-weight:900}
+.ilogo{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:40px;align-items:center;margin-top:56px}
+.ilogo .mark{aspect-ratio:1;border:2px solid var(--line);display:flex;align-items:center;justify-content:center}
+@media(max-width:760px){.ess{grid-template-columns:1fr}.ess>div{border-left:0;border-top:2px solid var(--line)}.ess>div:first-child{border-top:0}.ilogo{grid-template-columns:1fr}.ilogo .mark{max-width:200px}}
+</style>
+<section class="sec" id="brand">
+<div class="w">
+<p class="en">BRAND ESSENCE</p>
+<h2 style="margin-top:16px">わたしたちが大切にしていること</h2>
+<div class="ess">
+<div><h3>全肯定</h3><p>どんな原体験も、どんな問いも、まず受けとめるところから始めます。</p></div>
+<div class="lime"><h3>全員が対等</h3><p>経営者も学生も、講師も受講生も、同じテーブルで問いを出し合います。</p></div>
+<div><h3>「なぜ」を問い続ける</h3><p>答えを急がず、本質にたどり着くまで「なぜ」を重ねます。</p></div>
+</div>
+<div class="ilogo">
+<div class="mark"><img class="lg" src="logo.png" alt="東京ブランディング大学校のロゴ" style="width:80%;height:auto"></div>
+<div><h3 style="font-size:24px;margin-bottom:12px">ロゴの中心にある「I」</h3><p class="serif" style="max-width:34em">「I」は、自分自身であり、IDENTITYであり、個と社会をつなぐ一本の線です。ブランディングは、いつもこの「I」から始まります。</p></div>
+</div>
+</div>
+</section>
+
+<style>
+.ai2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:2px solid var(--line);margin-top:40px}
+.ai2>div{padding:32px}
+.ai2>div+div{border-left:2px solid var(--line)}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+.chips span{border:1px solid currentColor;padding:10px 14px;font-size:15px}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.flow div{border:2px solid var(--line);padding:18px 20px}
+@media(max-width:760px){.ai2,.flow{grid-template-columns:1fr}.ai2>div+div{border-left:0;border-top:2px solid var(--line)}}
+</style>
+<section class="sec" id="ai">
+<div class="w">
+<p class="en">AI × HUMAN</p>
+<h2 style="margin-top:16px">AIに任せる事は任せて、<br>人にしかできない価値で企業価値を上げる。</h2>
+<div class="ai2">
+<div><p class="en" style="color:var(--sub)">AI</p><h3 style="font-size:26px">AIに任せること</h3><div class="chips"><span>情報整理</span><span>資料づくり</span><span>発信の下書き</span><span>定型の分析</span></div><p style="color:var(--sub);font-size:14px">ハンズオンで社内に仕組みとして入れます</p></div>
+<div class="lime"><p class="en">HUMAN</p><h3 style="font-size:26px">人にしかできないこと</h3><div class="chips"><span>「なぜ」を問う</span><span>意味を見つける</span><span>人との関係をつくる</span><span>決める</span></div><p style="font-size:14px">AIで空いた時間を、ここに使います</p></div>
+</div>
+<div class="flow">
+<div><p class="en">STEP 1 学ぶ</p><p>内製化の学習プログラムで、AIの使い方と人にしかできない仕事を身につける</p></div>
+<div><p class="en">STEP 2 溜める</p><p>MVV・判断の基準・事例を社内に残し、AIからも引き出せる形にする</p></div>
+<div style="background:var(--ink);color:var(--bg)"><p class="en" style="color:var(--lime)">STEP 3 成果</p><p>付加価値（粗利・単価）と企業価値が上がる</p></div>
+</div>
+</div>
+</section>
+
+<style>
+.prog{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin-top:40px;border-top:4px solid var(--line)}
+.card{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;padding:40px 0;border-bottom:1px solid var(--line)}
+.card h3{font-size:clamp(24px,2.6vw,32px);font-weight:900;margin:10px 0 12px}
+.tag{display:inline-block;padding:4px 10px;font:700 12px Inter,'Noto Sans JP',sans-serif;border:1px solid var(--line)}
+dl.spec{display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px 16px;margin:20px 0;font-size:15px}
+dl.spec dt{color:var(--sub);font-size:13px}dl.spec dd{margin:0}
+.tl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:3px solid var(--line);margin-top:8px}
+.tl div{padding:14px 8px 0 0;position:relative;font-size:13px;line-height:1.5}
+.tl div::before{content:"";position:absolute;top:-10px;left:0;width:14px;height:14px;border-radius:50%;border:3px solid var(--line);background:var(--bg)}
+.tl .r::before{background:var(--ink)}
+.tl b{display:block;font:700 20px/1.2 Inter,sans-serif;margin-bottom:4px}
+@media(max-width:860px){.card{grid-template-columns:1fr}.tl{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:24px}}
+</style>
+<section class="sec" id="programs">
+<div class="w">
+<p class="en">PROGRAMS</p>
+<h2 style="margin-top:16px">講座一覧</h2>
+<div class="prog">
+<div class="card">
+<div>
+<span class="tag lime" style="border-color:var(--lime)">募集中・0期</span> <span class="tag">2027.04 – 2027.09</span>
+<h3>6ヶ月コース</h3>
+<p class="serif">個人のWHYから、法人格・ブランド・体験・続くSNSまでを、6ヶ月で積み上げます。今後の法人向け1年コースに向けた、トライアル的な位置づけの期です。</p>
+<dl class="spec"><dt>日程</dt><dd>2027年4月〜9月・全6回（毎月第3土曜日）</dd><dt>形式</dt><dd>リアル3回＋オンライン3回・グループワーク</dd><dt>受講料</dt><dd>0期のみ 10万円（通常30万円）・入学金なし（通常10万円）</dd><dt>定員</dt><dd>10名（申込締切 2027年3月26日）</dd><dt>修了後</dt><dd>毎月の定例会（月5,000円相当）込み</dd></dl>
+<a class="btn l" href="#session">説明会に申し込む</a>
+</div>
+<div>
+<p class="en" style="margin-bottom:18px">SCHEDULE</p>
+<div class="tl" id="tl"></div>
+<p style="font-size:13px;color:var(--sub);margin-top:20px">● リアル 9:00–16:00　○ オンライン 9:00–12:00　7月は合宿になる場合があります</p>
+</div>
+</div>
+<div class="card">
+<div>
+<span class="tag">単発講座</span>
+<h3>CBO育成講座</h3>
+<p class="serif">個人格から法人化してみる。PI・CI・BI・SIの4つのレイヤーとMVVで、事業の背骨をつくります。</p>
+<dl class="spec"><dt>形式</dt><dd>3時間 × 3回</dd><dt>日程・料金</dt><dd>次回の日程は説明会でご案内します</dd></dl>
+</div>
+<figure style="margin:0"><img src="map.png" alt="個人が法人化する戦略の見取り図。名前と手段がばらばらな個人から、法人化して理念・市場・事業・サービスに整理する流れを示した図" style="width:100%;height:auto;display:block;border:2px solid var(--line);background:#fff"><figcaption style="font-size:13px;color:var(--sub);margin-top:10px">講座で使う「個人が法人化する戦略」の見取り図</figcaption></figure>
+</div>
+<div class="card">
+<div>
+<span class="tag">養成講座</span>
+<h3>原体験ドリブン 認定ファシリテーター養成講座</h3>
+<p class="serif">自分の原体験を知り、人の原体験を引き出せるファシリテーターになる講座です。</p>
+<dl class="spec"><dt>形式</dt><dd>オンライン全3回（計9時間）・少人数制</dd><dt>日程・料金</dt><dd>次回の日程は説明会でご案内します</dd></dl>
+</div>
+<div class="check" style="min-height:180px;opacity:.35"></div>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+.biz{background:var(--ink);color:var(--bg);border-top:0}
+.biz .sub{color:light-dark(#BDBDB5,#55554F)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;margin-top:48px}
+.steps>div{border:2px solid var(--bg);padding:24px;display:flex;flex-direction:column;gap:10px}
+.steps>div+div{border-left:0}
+.path{display:flex;flex-direction:column;gap:12px;margin-top:40px}
+.path div{border:2px solid var(--bg);padding:18px 24px;display:grid;grid-template-columns:7em minmax(0,1fr);gap:16px;align-self:center;width:100%}
+@media(max-width:760px){.steps{grid-template-columns:1fr}.steps>div{min-height:0!important}.steps>div+div{border-left:2px solid var(--bg);border-top:0}.path div{grid-template-columns:1fr;width:100%!important}}
+</style>
+<section class="sec biz" id="business">
+<div class="w">
+<p class="en" style="color:var(--lime)">FOR BUSINESS</p>
+<h2 style="margin-top:16px">社外CBOとして社内に入り、<br>3段階で伴走します。</h2>
+<p class="sub serif" style="margin-top:20px;max-width:36em">対象は、年商3〜10億円・従業員10〜30名ほどの会社の代表と役員の方。「30人の壁」を越える組織づくりを、ブランドから支えます。</p>
+<div class="steps">
+<div style="min-height:220px"><p class="en sub">STEP 1 — 3 MONTHS</p><h3 style="font-size:22px">グランドデザイン</h3><p class="sub">CEOの頭の中を整理し、見える形にする</p></div>
+<div style="min-height:290px;background:light-dark(#2A2A27,#D8D8D2);color:light-dark(#EDEDE8,#111)"><p class="en">STEP 2 — 6 MONTHS</p><h3 style="font-size:22px">MVVをつくる</h3><p>会社の存在理由と、判断の基準を言葉にする</p></div>
+<div class="lime" style="min-height:360px;border-color:var(--lime)"><p class="en">STEP 3 — 12 MONTHS</p><h3 style="font-size:22px">ブランドを根づかせる</h3><p>インナー／アウターブランディングで、事業そのものをブランドにする</p></div>
+</div>
+<p class="sub" style="margin-top:16px;font-size:14px">各段階でハンズオンで社内に入り、AI化まで伴走します。社内の担い手を育てる「法人向けCBO育成プログラム」もご用意しています。</p>
+<h3 style="font-size:24px;margin-top:64px">はじめ方</h3>
+<div class="path">
+<div style="width:100%"><span class="en" style="color:var(--lime)">01 入口</span><span><strong>無料体験会</strong>　経営者・役員の方が、ブランディングとAI活用を体験する</span></div>
+<div style="width:86%"><span class="en" style="color:var(--lime)">02 体験</span><span><strong>CBO育成講座・通年コース</strong>　自社のWHYからブランドまでを、手を動かして学ぶ</span></div>
+<div class="lime" style="width:72%;border-color:var(--lime)"><span class="en">03 定着</span><span><strong>企業向けCBO伴走・AI導入・組織への展開</strong>　社内に仕組みと人を残す</span></div>
+</div>
+<div style="margin-top:40px"><a class="btn l" href="#contact">法人向けの相談をする</a></div>
+</div>
+</section>
+
+<style>
+.dates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid var(--line);margin:40px 0 24px}
+.dates>div{padding:28px;display:flex;flex-direction:column;gap:6px}
+.dates>div+div{border-left:2px solid var(--line)}
+.dates b{font:700 clamp(36px,5vw,56px)/1 Inter,sans-serif}
+@media(max-width:760px){.dates{grid-template-columns:1fr}.dates>div+div{border-left:0;border-top:2px solid var(--line)}}
+</style>
+<section class="sec" id="session">
+<div class="w">
+<p class="en">INFORMATION SESSION</p>
+<h2 style="margin-top:16px">迷ったら、まずは説明会へ</h2>
+<p class="serif" style="margin-top:16px">Zoom・無料・90分。6ヶ月コース（0期）の内容と、東京ブランディング大学校の考え方をお話しします。</p>
+<div class="dates" id="dates"></div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+<a class="btn l" href="https://peatix.com/event/5320202">Peatixで申し込む</a>
+<span style="font-size:14px;color:var(--sub)">6ヶ月コース（0期）の申込締切は2027年3月26日です</span>
+</div>
+<p style="margin-top:24px;font-size:15px">ご自身だけでなく、「この人に合いそう」という方がいれば、ぜひご紹介ください。</p>
+</div>
+</section>
+
+<style>
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;padding:20px 0;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:44px}
+.faq summary::after{content:"+";font:700 22px/1 Inter,sans-serif}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding:0 0 22px;max-width:40em}
+</style>
+<section class="sec faq" id="faq">
+<div class="w">
+<p class="en">FAQ</p>
+<h2 style="margin:16px 0 24px">よくある質問</h2>
+<div style="border-top:4px solid var(--line)" id="faqs"></div>
+</div>
+</section>
+
+<style>
+.ct .w{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px}
+form{display:grid;gap:18px}
+label{display:grid;gap:6px;font-size:14px;font-weight:700}
+input,select,textarea{font:16px 'Noto Sans JP',sans-serif;padding:12px 14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px}
+.ok{display:none;padding:16px 18px;border:2px solid var(--line)}
+@media(max-width:860px){.ct .w{grid-template-columns:1fr}}
+</style>
+<section class="sec ct" id="contact">
+<div class="w">
+<div>
+<p class="en">CONTACT</p>
+<h2 style="margin:16px 0 20px">お問い合わせ</h2>
+<p class="serif">講座のこと、法人向けのご相談、取材や講演のご依頼など、お気軽にご連絡ください。</p>
+<div class="lime" style="padding:24px;margin-top:32px">
+<p class="en">JOIN US</p>
+<h3 style="font-size:22px;margin:8px 0">出資・協業・仲間を募集しています</h3>
+<p>出資者、講座を担うファシリテーター、事務局・営業、企業研修やAI導入・教育機関での協業など、一緒に取り組んでくださる方を探しています。</p>
+</div>
+</div>
+<form id="f" novalidate>
+<label>お名前<input id="nm" name="name" autocomplete="name" required></label>
+<label>メールアドレス<input id="em" name="email" type="email" autocomplete="email" required></label>
+<label>会社名（任意）<input id="co" name="company" autocomplete="organization"></label>
+<label>ご用件<select id="kind" name="kind"><option>講座について（個人）</option><option>法人向けのご相談</option><option>出資・協業・仲間について</option><option>取材・講演のご依頼</option><option>その他</option></select></label>
+<label>内容<textarea id="msg" name="message" rows="5"></textarea></label>
+<button class="btn" type="submit" style="cursor:pointer">送信する</button>
+<p class="ok" id="ok" role="status"></p>
+</form>
+</div>
+</section>
+
+<style>
+.ft{background:var(--ink);color:var(--bg);padding:56px 0 40px}
+.ft .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px}
+.ft p{font-size:14px;line-height:1.9}
+</style>
+<footer class="ft">
+<div class="w">
+<div style="display:flex;gap:16px;align-items:center"><img class="lgf" src="logo.png" alt="東京ブランディング大学校のロゴ" width="56" height="56"><div><p style="font:700 20px/1.3 Inter,'Noto Sans JP',sans-serif">TOKYO BRANDING.大学校</p><p style="color:light-dark(#BDBDB5,#55554F);margin-top:8px">「なぜ」からブランディングし続ける。</p></div></div>
+<div><p>経営：パーソナルベンチャーキャピタル合同会社<br>企画運営：東京ブランディング大学校</p><p style="color:light-dark(#BDBDB5,#55554F);margin-top:12px;font-size:12px">このページはプロトタイプです</p></div>
+</div>
+</footer>
+
+<script>
+{
+const S=[["4/17","APR","個人のWHY",1],["5/15","MAY","法人格",0],["6/19","JUN","ブランド",0],["7/17","JUL","中間発表",1],["8/21","AUG","体験",0],["9/18","SEP","修了発表・続くSNS",1]];
+document.getElementById('tl').innerHTML=S.map(s=>`<div class="${s[3]?'r':''}"><b>${s[0]}</b>${s[2]}<br><span style="color:var(--sub);font-size:12px">${s[3]?'リアル':'オンライン'}</span></div>`).join('');
+const D=[["1/23","土曜日","10:00–11:30"],["2/18","木曜日","20:00–21:30"],["3/20","土曜日","10:00–11:30"]];
+document.getElementById('dates').innerHTML=D.map((d,i)=>`<div class="${i==0?'lime':''}"><span class="en">2027</span><b>${d[0]}</b><span>${d[1]}　${d[2]}</span><span style="font-size:13px">Zoom・無料</span></div>`).join('');
+const F=[["どんな人が受講していますか？","起業を考えている方、会社の代表や役員の方、社内で新しい事業やブランドを任された方などが参加しています。"],["オンラインだけでも参加できますか？","6ヶ月コースは、初回・中間発表・修了発表の3回をリアルで行います。ほかの3回はオンラインです。"],["法人で受講させることはできますか？","できます。通年コースへの選抜受講のほか、企業ごとに内容を合わせた法人向けプログラムもご用意しています。研修の助成金の活用も、要件を確認しながらご相談に乗ります。"],["説明会に参加したら申し込まないといけませんか？","いいえ。説明会は無料で、参加しても申し込みの義務はありません。"]];
+document.getElementById('faqs').innerHTML=F.map(q=>`<details><summary>${q[0]}</summary><p class="serif">${q[1]}</p></details>`).join('');
+const m=document.getElementById('menu'),n=document.getElementById('nav');
+m.addEventListener('click',()=>{const o=n.classList.toggle('open');m.setAttribute('aria-expanded',o);m.textContent=o?'CLOSE':'MENU'});
+n.addEventListener('click',e=>{if(e.target.tagName==='A'){n.classList.remove('open');m.setAttribute('aria-expanded',false);m.textContent='MENU'}});
+const f=document.getElementById('f'),ok=document.getElementById('ok');
+f.addEventListener('submit',e=>{e.preventDefault();const nm=document.getElementById('nm').value.trim(),em=document.getElementById('em').value.trim();ok.style.display='block';if(!nm||!/.+@.+\..+/.test(em)){ok.textContent='お名前とメールアドレスを入力してください。';return}ok.textContent=`${nm.replace(/[<>&]/g,'')}さん、ありがとうございます。このページはプロトタイプのため、内容は送信されていません。`;f.reset()});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
