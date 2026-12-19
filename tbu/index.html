@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>東京ブランディング大学校（デザイン版）</title>
+<meta name="claude:search" content="東京ブランディング大学校の公式サイトのデザイン版プロトタイプ。チェッカー、方眼、斜線、ライムの帯が重なるスイス風コラージュのレイアウトで、スクロールに合わせて図形が動き、数字がカウントアップします。学校の考え方、代表の思い、講座、法人向けプログラム、説明会日程、お問い合わせを1ページで見られます。">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F2F2EF,#141413);--ink:light-dark(#111,#EDEDE8);--sub:light-dark(#55554F,#A8A8A0);--num:light-dark(#C9C9C4,#3A3A37);--lime:#D9FF3F}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 'Noto Sans JP',Inter,sans-serif;overflow-x:clip}
+html{scroll-padding-top:20px}h1,h2,h3,p{margin:0}a{color:inherit}
+.en{font:700 12px/1.4 Inter,sans-serif;letter-spacing:.03em}
+.check{background:repeating-conic-gradient(var(--ink) 0 25%,transparent 0 50%) 0 0/10px 10px}
+.gridp{background-image:linear-gradient(var(--ink) 1px,transparent 1px),linear-gradient(90deg,var(--ink) 1px,transparent 1px);background-size:12px 12px}
+.stripe{background:repeating-linear-gradient(-45deg,var(--ink) 0 14px,transparent 14px 34px);background-size:200% 200%;animation:slide 6s linear infinite}
+@keyframes slide{to{background-position:48px 0}}
+.lime{background:var(--lime);color:#111}.blk{background:var(--ink)}
+[data-r]{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+[data-r].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}[data-r]{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,3vw,40px);pointer-events:none}
+.top>*{pointer-events:auto}
+.top{mix-blend-mode:difference;color:#fff}.top .brand img{filter:invert(1)!important}#hb{color:#fff!important}
+body.open .top{mix-blend-mode:normal;color:#111}body.open .top .brand img{filter:none!important}body.open #hb{color:#111!important}
+.brand{display:flex;gap:12px;align-items:center;text-decoration:none}
+.brand img{width:40px;height:40px}
+.lg{filter:none}:root[data-theme=dark] .lg{filter:invert(1)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lg{filter:invert(1)}}
+#hb{width:48px;height:48px;border:0;background:none;position:relative;cursor:pointer;color:var(--ink)}
+#hb i{position:absolute;left:10px;right:10px;height:3px;background:currentColor;transition:transform .35s,top .35s,opacity .2s}
+#hb i:nth-child(1){top:15px}#hb i:nth-child(2){top:23px;opacity:0}#hb i:nth-child(3){top:31px}
+body.open #hb i:nth-child(1){top:23px;transform:rotate(45deg)}body.open #hb i:nth-child(3){top:23px;transform:rotate(-45deg)}
+#hb:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.menu{position:fixed;inset:0;z-index:15;background:var(--lime);color:#111;display:grid;place-content:center;gap:4px;clip-path:circle(0 at calc(100% - 48px) 42px);transition:clip-path .6s cubic-bezier(.7,0,.2,1)}
+body.open .menu{clip-path:circle(150% at calc(100% - 48px) 42px)}
+body.open #hb{color:#111}
+.menu a{font:900 clamp(28px,5vw,56px)/1.25 'Noto Sans JP',sans-serif;text-decoration:none;display:flex;gap:20px;align-items:baseline}
+.menu a span{font:700 14px Inter,sans-serif;width:32px}
+.menu a:hover{text-decoration:underline;text-decoration-thickness:4px}
+</style>
+<header class="top">
+<a class="brand" href="#top"><img class="lg" src="logo.png" alt="東京ブランディング大学校のロゴ" width="40" height="40"><span class="en">TOKYO BRANDING.<br>大学校</span></a>
+<button id="hb" aria-label="メニューを開く" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+</header>
+<nav class="menu" id="menu" aria-label="サイト内メニュー">
+<a href="#why"><span>01</span>なぜ</a><a href="#message"><span>02</span>代表の思い</a><a href="#brand"><span>03</span>大切にしていること</a><a href="#ai"><span>04</span>AIと人</a><a href="#programs"><span>05</span>講座</a><a href="#business"><span>06</span>法人の方へ</a><a href="#session"><span>07</span>説明会</a><a href="#contact"><span>08</span>お問い合わせ</a>
+</nav>
+
+<style>
+.hero{position:relative;min-height:100svh;padding:120px clamp(16px,3vw,40px) 64px;overflow:hidden}
+.hero .d{position:absolute}
+.hero h1{position:relative;z-index:2;font-size:clamp(44px,8vw,112px);line-height:1.08;font-weight:900;max-width:9.5em;margin-top:clamp(40px,10vh,120px)}
+.hero .lead{position:relative;z-index:2;max-width:28em;margin-top:28px;font-size:17px;background:var(--bg);padding:4px 0}
+#gp{position:absolute;right:4%;bottom:10%;width:min(36vw,440px);aspect-ratio:3/2;z-index:1;--x:50%;--y:50%;background-image:radial-gradient(circle 70px at var(--x) var(--y),var(--lime) 0 99%,transparent 100%)}
+#gp::after{content:"";position:absolute;inset:0}
+#cur{position:absolute;width:28px;height:28px;background:var(--lime);z-index:3;pointer-events:none;left:0;top:0;transform:translate(-100px,-100px);transition:transform .12s linear;mix-blend-mode:multiply}
+.cta{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;font-weight:700;text-decoration:none;background:var(--ink);color:var(--bg);margin-top:32px;position:relative;z-index:2}
+.cta.l{background:var(--lime);color:#111}
+.cta:hover{background:var(--lime);color:#111}
+.scroll{position:absolute;left:clamp(16px,3vw,40px);bottom:24px;display:flex;gap:10px;align-items:center;z-index:2}
+.scroll i{display:block;width:60px;height:2px;background:var(--ink);transform-origin:left;animation:sc 1.8s ease-in-out infinite}
+@keyframes sc{0%{transform:scaleX(0)}60%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
+@media(max-width:760px){#gp{width:70vw;right:-10vw;bottom:4%;opacity:.7}}
+</style>
+<section class="hero" id="top">
+<div class="d check px" data-s=".25" style="left:38%;top:0;width:min(30vw,380px);height:150px;opacity:.85"></div>
+<div class="d lime px" data-s=".12" style="left:30%;top:0;width:clamp(48px,6vw,90px);height:72%"></div>
+<div class="d blk px" data-s=".35" style="left:30%;top:6%;width:min(14vw,180px);height:70px"></div>
+<div class="d stripe px" data-s="-.15" style="right:0;top:18%;width:min(22vw,260px);height:min(22vw,260px)"></div>
+<div class="d lime px" data-s=".05" style="left:0;bottom:0;width:62%;height:10px"></div>
+<div id="gp" class="gridp" aria-hidden="true"></div>
+<div id="cur" aria-hidden="true"></div>
+<p class="en" style="position:relative;z-index:2;margin-top:40px"><span class="coord" data-c="35.6812° N — 139.7671° E">35.6812° N — 139.7671° E</span>　FROM QUESTION TO BRANDING</p>
+<h1 data-r>「なぜ」から<br>ブランディング<br>し続ける。</h1>
+<p class="lead" data-r>ひとりの原体験から、会社のブランド、そして続いていく事業までを、一緒に問い、一緒につくる学校です。</p>
+<div data-r style="display:flex;flex-wrap:wrap;gap:12px"><a class="cta l" href="#session">説明会に申し込む</a><a class="cta" href="#business">法人の方へ</a></div>
+<div class="scroll" aria-hidden="true"><i></i><span class="en">SCROLL</span></div>
+</section>
+
+<style>
+.sec{position:relative;padding:clamp(72px,10vw,140px) clamp(16px,3vw,40px);overflow:hidden}
+.sec .d{position:absolute;z-index:0}
+.in-w{position:relative;z-index:1;max-width:1240px;margin:0 auto}
+.rule{display:flex;flex-direction:column;gap:6px;margin-bottom:28px}
+.rule .bar{height:6px;background:var(--ink);width:100%;transform-origin:left;transform:scaleX(0);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.rule .bar::before{content:"";display:block;width:64px;height:12px;background:var(--ink)}
+.in .bar,.rule.in .bar{transform:scaleX(1)}
+.head{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:24px;align-items:start}
+.no{font:500 clamp(64px,9vw,120px)/.85 Inter,sans-serif;color:var(--num);letter-spacing:-.04em}
+.head h2{font-size:clamp(26px,3.4vw,40px);line-height:1.35;font-weight:900}
+.data{display:grid;grid-template-columns:auto auto;gap:4px 40px;font:700 12px/1.5 Inter,'Noto Sans JP',sans-serif;text-transform:uppercase;margin-top:28px;width:max-content;max-width:100%}
+.data dt,.data dd{margin:0}.data dd{font-weight:500}
+.body{max-width:34em;margin-top:20px}
+.grow{transform-origin:bottom;transform:scaleY(0);transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.grow.in{transform:none}
+.growx{transform-origin:left;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.growx.in{transform:none}
+.plus{position:absolute;z-index:1;font:500 72px/1 Inter,sans-serif;display:block}
+@media(max-width:760px){.head{grid-template-columns:1fr;gap:8px}.sec .d.hide-m{display:none}}
+</style>
+
+<section class="sec" id="why">
+<div class="d lime grow" data-r style="right:3%;top:0;width:clamp(40px,6vw,96px);height:58%"></div>
+<div class="d gridp px hide-m" data-s=".1" style="left:0;bottom:0;width:22%;height:110px"></div>
+<div class="d check px hide-m" data-s="-.12" style="right:12%;top:4%;width:180px;height:60px;opacity:.6"></div>
+<div class="in-w">
+<div class="rule" data-r><span class="en coord" data-c="35.6812° N — 139.7671° E">35.6812° N — 139.7671° E</span><span class="bar"></span></div>
+<div class="head">
+<div class="no" data-r>01</div>
+<div>
+<h2 data-r>わたしたちは「なぜ」を問い続けて『本質』を見つめ、100年後も続く価値を守り続ける存在です。</h2>
+<p class="body" data-r>ブランディングは、ロゴや広告から始まるものではありません。いちばん内側にある「なぜ」から始まり、個人、会社、ブランド、サービスへと外側に広がっていきます。</p>
+<div class="layers" data-r id="layers"></div>
+</div>
+</div>
+</div>
+</section>
+<style>
+.layers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:36px;border-top:6px solid var(--ink)}
+.layers div{padding:16px 14px 0 0;position:relative}
+.layers b{display:block;font:700 34px/1 Inter,sans-serif;margin-bottom:8px}
+.layers div::after{content:"";position:absolute;left:0;bottom:-16px;height:10px;background:var(--lime);width:0;transition:width .8s}
+.layers.in div::after{width:calc(var(--w) * 1%)}
+@media(max-width:600px){.layers{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}}
+</style>
+
+<section class="sec" id="message">
+<div class="d lime grow" data-r style="left:calc(50% - 40px);top:30%;width:38%;height:55%"></div>
+<div class="d stripe hide-m" style="left:4%;bottom:4%;width:200px;height:120px"></div>
+<span class="plus hide-m" id="plus1" style="left:6%;top:18%" aria-hidden="true">+</span>
+<div class="in-w">
+<div class="rule" data-r><span class="en coord" data-c="35.2717° N — 139.5856° E">35.2717° N — 139.5856° E</span><span class="bar"></span></div>
+<div class="head">
+<div class="no" data-r>02</div>
+<div class="msg">
+<div>
+<h2 data-r>AIが答えを出す時代だからこそ、「なぜ」を問える人が事業の価値をつくる。</h2>
+<p class="body" data-r>これまで多くの起業家や経営者の隣で、社外CBOとしてブランドづくりに関わってきました。うまくいく会社には、例外なく、代表自身の原体験から生まれた「なぜ」がありました。東京ブランディング大学校は、その力をひとりひとりの中に、そして会社の中に残していく場所です。</p>
+<p class="en" style="color:var(--sub);margin-top:10px">※文章は仮の原稿です</p>
+<dl class="data" data-r>
+<dt>累計のブランディング支援</dt><dd><span data-count="100">0</span>社以上</dd>
+<dt>社外CBOとして関わる会社</dt><dd>10–15社</dd>
+<dt>NOTEのフォロワー</dt><dd><span data-count="30000">0</span>（2025.5）</dd>
+<dt>著書</dt><dd>原体験ドリブン（光文社, 2020）</dd>
+</dl>
+</div>
+<figure data-r class="ph"><img src="chikaike.jpg" alt="代表のチカイケ秀夫の写真" width="608" height="760"><figcaption><b>チカイケ秀夫</b><br>パーソナルベンチャーキャピタル合同会社 CEO／社外CBO</figcaption></figure>
+</div>
+</div>
+</div>
+</div>
+</section>
+<style>
+.msg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:48px;align-items:start}
+.ph{margin:0;position:relative}
+.ph img{width:100%;height:auto;display:block;filter:grayscale(1) contrast(1.05);transition:filter .6s}
+.ph:hover img{filter:none}
+.ph figcaption{font-size:13px;margin-top:12px;line-height:1.6}
+@media(max-width:860px){.msg{grid-template-columns:1fr}.ph{max-width:360px}}
+</style>
+
+<section class="sec" id="brand">
+<div class="d check px hide-m" data-s=".2" style="right:0;top:0;width:34%;height:120px"></div>
+<div class="d blk px hide-m" data-s=".3" style="right:20%;top:120px;width:150px;height:70px"></div>
+<div class="d lime growx" data-r style="left:0;bottom:0;width:70%;height:10px"></div>
+<div class="in-w">
+<div class="rule" data-r><span class="en coord" data-c="BRAND ESSENCE — 3 VALUES">BRAND ESSENCE — 3 VALUES</span><span class="bar"></span></div>
+<div class="head">
+<div class="no" data-r>03</div>
+<div>
+<h2 data-r>わたしたちが大切にしていること</h2>
+<div class="vals" data-r>
+<button class="v" aria-expanded="false"><b>全肯定</b><span>どんな原体験も、どんな問いも、まず受けとめるところから始めます。</span></button>
+<button class="v" aria-expanded="false"><b>全員が対等</b><span>経営者も学生も、講師も受講生も、同じテーブルで問いを出し合います。</span></button>
+<button class="v" aria-expanded="false"><b>「なぜ」を問い続ける</b><span>答えを急がず、本質にたどり着くまで「なぜ」を重ねます。</span></button>
+</div>
+<div class="ilogo" data-r><img class="lg spin" src="logo.png" alt="東京ブランディング大学校のロゴ" width="140" height="140"><p>ロゴの中心にある「I」は、自分自身であり、IDENTITYであり、個と社会をつなぐ一本の線です。ブランディングは、いつもこの「I」から始まります。</p></div>
+</div>
+</div>
+</div>
+</section>
+<style>
+.vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:32px;border-top:6px solid var(--ink)}
+.v{all:unset;cursor:pointer;padding:20px 20px 24px 0;display:flex;flex-direction:column;gap:10px;position:relative;min-height:44px}
+.v b{font-size:clamp(22px,2.4vw,30px);font-weight:900}
+.v span{font-size:15px;opacity:.75;transition:opacity .3s}
+.v::before{content:"";position:absolute;inset:0 12px 0 -12px;background:var(--lime);z-index:-1;transform:scaleY(0);transform-origin:top;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.v:hover::before,.v[aria-expanded=true]::before{transform:none}
+.v:hover,.v[aria-expanded=true]{color:#111}
+.v:focus-visible{outline:3px solid var(--lime)}
+.ilogo{display:flex;gap:28px;align-items:center;margin-top:48px;max-width:640px}
+.ilogo img{flex:none;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.ilogo:hover img{transform:rotate(90deg)}
+@media(max-width:700px){.vals{grid-template-columns:1fr}.ilogo{flex-direction:column;align-items:flex-start}}
+</style>
+
+<section class="sec" id="ai">
+<div class="d gridp hide-m" style="left:0;bottom:6%;width:16%;height:200px"></div>
+<div class="d lime grow" data-r style="right:8%;top:0;width:clamp(40px,5vw,80px);height:45%"></div>
+<div class="in-w">
+<div class="rule" data-r><span class="en coord" data-c="AI × HUMAN — 2 ROLES">AI × HUMAN — 2 ROLES</span><span class="bar"></span></div>
+<div class="head">
+<div class="no" data-r>04</div>
+<div>
+<h2 data-r>AIに任せる事は任せて、<br>人にしかできない価値で企業価値を上げる。</h2>
+<div class="sw" data-r>
+<div class="sw-l"><p class="en">AI</p><h3>AIに任せること</h3><ul><li>情報整理</li><li>資料づくり</li><li>発信の下書き</li><li>定型の分析</li></ul></div>
+<div class="sw-r"><p class="en">HUMAN</p><h3>人にしかできないこと</h3><ul><li>「なぜ」を問う</li><li>意味を見つける</li><li>人との関係をつくる</li><li>決める</li></ul></div>
+</div>
+<div class="bal" data-r aria-label="AIと人の時間配分のスライダー">
+<label for="ratio" class="en">AIに任せる割合を動かしてみる：<span id="rv">50</span>%</label>
+<input type="range" id="ratio" min="0" max="90" value="50">
+<div class="track"><i id="ta"></i><i id="th" class="lime"></i></div>
+<p id="rm" style="font-size:15px;margin-top:10px"></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<style>
+.sw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:32px;border:2px solid var(--ink)}
+.sw>div{padding:24px 28px}
+.sw-r{background:var(--lime);color:#111}
+.sw h3{font-size:22px;margin:6px 0 12px}
+.sw ul{margin:0;padding-left:1.1em}
+.bal{margin-top:32px;max-width:620px}
+.bal input{width:100%;accent-color:#111;height:44px}
+.track{display:flex;height:28px;border:2px solid var(--ink)}
+.track i{display:block;height:100%;transition:width .3s}
+#ta{background:repeating-linear-gradient(-45deg,var(--ink) 0 3px,transparent 3px 10px)}
+@media(max-width:640px){.sw{grid-template-columns:1fr}}
+</style>
+
+<section class="sec" id="programs">
+<div class="d lime grow" data-r style="left:0;top:0;width:clamp(48px,6vw,90px);height:40%"></div>
+<div class="d stripe hide-m" style="right:0;bottom:10%;width:max(0px,calc((100vw - 1240px) / 2 - 24px));height:300px"></div>
+<span class="plus hide-m" id="plus2" style="right:12%;top:10%" aria-hidden="true">+</span>
+<div class="in-w">
+<div class="rule" data-r><span class="en coord" data-c="2027.04 — 2027.09 / 0期">2027.04 — 2027.09 / 0期</span><span class="bar"></span></div>
+<div class="head">
+<div class="no" data-r>05</div>
+<div>
+<h2 data-r>6ヶ月で、個人のWHYから<br>続くSNSまでを積み上げる。</h2>
+<p class="body" data-r>個人のWHYから、法人格・ブランド・体験・続くSNSまで。今後の法人向け1年コースに向けた、トライアル的な位置づけの期です。</p>
+<dl class="data" data-r>
+<dt>コース</dt><dd>6ヶ月コース（0期）</dd>
+<dt>定員</dt><dd><span data-count="10">0</span>名</dd>
+<dt>受講料（0期のみ）</dt><dd><span data-count="100000">0</span>円（通常300,000円）</dd>
+<dt>入学金</dt><dd>なし（通常100,000円）</dd>
+<dt>申込締切</dt><dd>2027.03.26</dd>
+</dl>
+<div class="tl" id="tl" data-r></div>
+<p class="en" style="color:var(--sub);margin-top:14px">● リアル 9:00–16:00　○ オンライン 9:00–12:00　毎月第3土曜日</p>
+<div class="others" data-r>
+<div class="oc">
+<figure class="ban"><img src="course-cbo18.jpg" alt="18期募集 日本初のCBO育成講座の告知画像。Aコース・Bコースの日程、講師チカイケ秀夫、ロケーションスポンサーLibero Engineer" width="1840" height="900"></figure>
+<p class="en">CBO育成講座 — CBO（CHIEF BRANDING OFFICER）</p><h3>日本初のCBO育成講座</h3><p>個人格から法人化してみる。PI・CI・BI・SIの4つのレイヤーとMVVで、事業の背骨をつくります。</p>
+<dl class="data">
+<dt>第18期 Aコース</dt><dd>DAY1 11.14（3H×2）／DAY2 11.28（3H×1）</dd>
+<dt>第18期 Bコース</dt><dd>DAY1 11.21（3H×2）／DAY2 12.5（3H×1）</dd>
+<dt>DAY1</dt><dd>土 9:00–16:00 オフライン＋オンライン</dd>
+<dt>DAY2</dt><dd>土 9:00–12:00 オンラインのみ</dd>
+<dt>会場協力</dt><dd>Libero Engineer</dd>
+</dl>
+<details class="mapd"><summary class="en">講座で使う見取り図を見る ＋</summary><img src="map.png" alt="個人が法人化する戦略の見取り図。名前と手段がばらばらな個人から、法人化して理念・市場・事業・サービスに整理する流れを示した図" width="1200" height="1125"></details>
+</div>
+<div class="oc">
+<figure class="ban"><img src="course-fac19.jpg" alt="原体験ドリブン認定ファシリテーター第19期の告知画像。3月の3日程、実施内容、書籍『原体験ドリブン』、講師チカイケ秀夫" width="920" height="450"></figure>
+<p class="en">原体験ドリブン 認定ファシリテーター養成講座</p><h3>人の原体験を引き出す人になる</h3><p>書籍『原体験ドリブン』をもとに、原体験ジャーニーを体験・共有し、人の原体験を引き出すファシリテーターを育てます。</p>
+<dl class="data">
+<dt>第19期（3月）</dt><dd>20（金）13:00–16:00／21（土）9:00–12:00／29（日）9:00–12:00</dd>
+<dt>形式</dt><dd>全日程オンライン</dd>
+<dt>内容</dt><dd>原体験ドリブンに必要な基本知識<br>原体験ジャーニーの体験と共有</dd>
+<dt>修了後</dt><dd>認定証を発行</dd>
+</dl>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<style>
+.tl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:4px solid var(--ink);margin-top:40px}
+.tl div{padding-top:18px;position:relative;font-size:13px;line-height:1.5}
+.tl div::before{content:"";position:absolute;top:-12px;left:0;width:20px;height:20px;border-radius:50%;border:3px solid var(--ink);background:var(--bg);transition:background .3s,transform .3s}
+.tl.in div.r::before{background:var(--ink)}
+.tl.in div::before{transform:scale(1.15)}
+.tl b{display:block;font:700 22px/1.1 Inter,sans-serif;margin-bottom:4px}
+.others{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;margin-top:64px}
+.oc{border-top:6px solid var(--ink);padding-top:16px}
+.oc h3{font-size:22px;margin:6px 0 8px}
+.oc .ban{margin:0 0 18px;overflow:hidden;border:2px solid var(--ink)}
+.oc .ban img{border:0;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.oc:hover .ban img{transform:scale(1.04)}
+.oc .data{width:auto;grid-template-columns:auto minmax(0,1fr);gap:6px 20px;text-transform:none;font-size:13px}
+.mapd{margin-top:20px;border-top:2px solid var(--ink)}
+.mapd summary{cursor:pointer;padding:12px 0;min-height:44px;list-style:none}
+.mapd img{width:100%;height:auto;display:block;border:2px solid var(--ink);background:#fff}
+.oc figure{margin:16px 0 0}.oc img{width:100%;height:auto;display:block;border:2px solid var(--ink);background:#fff}
+@media(max-width:760px){.tl{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}.others{grid-template-columns:1fr}}
+</style>
+
+<style>
+.cbo{margin:40px 0 0}
+.cbo{overflow-x:auto}
+.cbo-in{position:relative;min-width:640px;aspect-ratio:1000/520;background-color:var(--ink);background-image:linear-gradient(color-mix(in srgb,var(--bg) 55%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--bg) 55%,transparent) 1px,transparent 1px);background-size:4% 7.7%;border:1px solid var(--bg)}
+.cbo svg{position:absolute;inset:0;width:100%;height:100%}
+.cbo .ln{fill:none;stroke:var(--lime);stroke-width:3;stroke-dasharray:400;stroke-dashoffset:400;transition:stroke-dashoffset 1.2s ease .9s}
+.cbo .dash{stroke:var(--bg);stroke-dasharray:8 8;stroke-dashoffset:0;opacity:0;transition:opacity .6s 1.8s}
+.cbo.in .ln{stroke-dashoffset:0}.cbo.in .dash{opacity:.8}
+.cbo .dot{fill:var(--lime);opacity:0;transition:opacity .4s 2s}.cbo.in .dot{opacity:1}
+.cbo .zone{position:absolute;left:2%;top:4%;color:var(--bg);opacity:.7}
+.cbo .frame{position:absolute;left:24%;top:4%;right:2%;bottom:4%;border:2px dashed var(--bg)}
+.cbo .frame span{position:absolute;right:10px;top:8px;color:var(--bg)}
+.cbo .bx{position:absolute;background:var(--ink);border:2px solid var(--bg);color:var(--bg);padding:8px 10px;display:flex;flex-direction:column;gap:2px;line-height:1.35}
+.cbo .bx b{font-size:clamp(13px,1.5vw,17px)}.cbo .bx small{font-size:12px;opacity:.75}
+.cbo .cboX{background:var(--lime);color:#111;border-color:var(--lime);translate:-150% 0;transition:translate 1.1s cubic-bezier(.2,.7,.2,1) .2s;z-index:2}
+.cbo.in .cboX{translate:0 0;animation:float 3.6s ease-in-out 1.6s infinite}
+@keyframes float{50%{translate:0 -5px}}
+.cbo .ai{background:repeating-conic-gradient(var(--bg) 0 25%,var(--ink) 0 50%) 0 0/10px 10px;animation:cdrift 5s linear infinite}
+.cbo .ai b,.cbo .ai span{background:var(--ink);align-self:flex-start;padding:0 4px}
+.cbo .next{border-style:dashed;justify-content:center}
+.cbo figcaption{font-size:15px;margin-top:14px;max-width:40em}
+</style>
+<style>
+.case{margin-top:56px;border:2px solid var(--lime);padding:clamp(20px,3vw,36px);position:relative}
+.case::before{content:"";position:absolute;right:-2px;top:-2px;width:72px;height:72px;background:repeating-linear-gradient(-45deg,var(--lime) 0 6px,transparent 6px 14px);animation:slide 6s linear infinite}
+.case h3{font-size:clamp(22px,2.6vw,30px);margin:10px 0 12px}
+.case-lead{max-width:38em;font-size:15px}
+.case-tl{list-style:none;padding:0;margin:28px 0 20px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:4px solid var(--bg)}
+.case-tl li{padding:16px 16px 0 0;font-size:14px;line-height:1.6;position:relative;opacity:0;translate:0 12px;transition:opacity .6s,translate .6s}
+.case-tl li::before{content:"";position:absolute;top:-11px;left:0;width:18px;height:18px;background:var(--lime)}
+.case-tl b{display:block;font:700 20px/1.2 Inter,'Noto Sans JP',sans-serif;margin-bottom:6px;color:var(--lime)}
+.case.in .case-tl li{opacity:1;translate:0 0}
+.case.in .case-tl li:nth-child(2){transition-delay:.2s}.case.in .case-tl li:nth-child(3){transition-delay:.4s}.case.in .case-tl li:nth-child(4){transition-delay:.6s}
+.case-link{display:inline-block;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:5px;min-height:44px;padding-top:10px}
+.case-link:hover{color:var(--lime)}
+@media(max-width:760px){.case-tl{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}}
+</style>
+<style>
+.proc{margin-top:56px;border:2px solid var(--bg);padding:clamp(16px,2.4vw,28px)}
+.proc-hd{display:flex;justify-content:space-between;gap:16px;margin-bottom:16px}
+.proc-body{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px;align-items:start}
+.gantt{position:relative;font-size:12px}
+.gq,.gm,.lane{display:grid;grid-template-columns:96px repeat(9,minmax(0,1fr))}
+.gq span{border-bottom:2px solid var(--bg);padding:2px 6px;font:700 12px Inter,'Noto Sans JP',sans-serif}
+.gm span{padding:4px 6px;opacity:.6;font-size:11px;border-left:1px solid color-mix(in srgb,var(--bg) 25%,transparent)}
+.gm span:first-child{border:0}
+.lane{position:relative;height:38px;border-top:1px solid color-mix(in srgb,var(--bg) 20%,transparent);background-image:linear-gradient(90deg,transparent 95px,color-mix(in srgb,var(--bg) 12%,transparent) 96px);}
+.lane>b{font-size:11px;font-weight:700;align-self:center;opacity:.8;line-height:1.2}
+.bar{position:absolute;top:6px;height:26px;left:calc(96px + (100% - 96px) * var(--s) / 9);width:calc((100% - 96px) * (var(--e) - var(--s)) / 9 - 3px);background:var(--bg);color:var(--ink);font-size:11px;font-weight:700;padding:0 6px;display:flex;align-items:center;white-space:nowrap;overflow:hidden;transform-origin:left;transform:scaleX(0);opacity:0;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .3s}
+.bar.on{transform:none;opacity:1}
+.bar.now{background:var(--lime);color:#111}
+.bar.mk{background:var(--lime);color:#111;justify-content:center}
+.phd{position:absolute;top:0;bottom:0;width:2px;background:var(--lime);left:calc(96px + (100% - 96px) * var(--p,0) / 9);transition:left .9s cubic-bezier(.2,.7,.2,1)}
+.phd::before{content:"";position:absolute;top:-4px;left:-5px;width:12px;height:12px;background:var(--lime)}
+.cap h4{font-size:clamp(20px,2vw,26px);margin:0 0 10px;line-height:1.35}
+.cap p{font-size:15px}
+.cap>*{animation:capin .6s both}
+@keyframes capin{from{opacity:0;translate:0 10px}}
+.flow3{display:flex;flex-direction:column;gap:6px;margin-top:16px}
+.flow3 div{border:2px solid var(--bg);padding:8px 12px;font-size:14px}
+.flow3 .dk{background:var(--bg);color:var(--ink);font-weight:700}
+.ratio{display:flex;height:40px;margin-top:16px;border:2px solid var(--bg)}
+.ratio i{display:flex;align-items:center;justify-content:center;font:700 13px Inter,'Noto Sans JP',sans-serif;font-style:normal}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+.ctrl button{width:44px;height:44px;border:2px solid var(--bg);background:transparent;color:var(--bg);font:700 15px Inter,sans-serif;cursor:pointer}
+.ctrl button:hover{background:var(--lime);color:#111;border-color:var(--lime)}
+.dots{display:flex;gap:6px}
+.dots button{width:14px;height:14px;padding:0;border:2px solid var(--bg);border-radius:0;min-width:0}
+.dots button[aria-current=true]{background:var(--lime);border-color:var(--lime)}
+.pbar{flex:1 1 160px;height:4px;background:color-mix(in srgb,var(--bg) 25%,transparent)}
+.pbar i{display:block;height:100%;width:0;background:var(--lime)}
+@media(max-width:900px){.proc-body{grid-template-columns:1fr}.gantt{overflow-x:auto}.gq,.gm,.lane{min-width:620px}}
+</style>
+<section class="sec biz" id="business">
+<div class="d lime grow" data-r style="right:0;top:0;width:12%;height:38%"></div>
+<div class="d check px hide-m" data-s=".18" style="left:0;top:0;width:28%;height:110px;opacity:.5"></div>
+<div class="in-w">
+<div class="rule" data-r><span class="en coord" data-c="FOR BUSINESS — 3 / 6 / 12 MONTHS">FOR BUSINESS — 3 / 6 / 12 MONTHS</span><span class="bar"></span></div>
+<div class="head">
+<div class="no" data-r>06</div>
+<div>
+<h2 data-r>社外CBOとして社内に入り、<br>3段階で伴走します。</h2>
+<p class="body" data-r>対象は、年商3〜10億円・従業員10〜30名ほどの会社の代表と役員の方。「30人の壁」を越える組織づくりを、ブランドから支えます。各段階でハンズオンで社内に入り、AI化まで伴走します。</p>
+<figure class="cbo" data-r id="cbofig" aria-label="社外CBOの関わり方の図。社外にいるCBOが会社の中に入り、CEOのビジョンをMVVや判断の基準という言葉にし、幹部・現場とAIの仕組みに落とし込み、最後は社内の次世代CBOに手渡す">
+<div class="cbo-in">
+<svg viewBox="0 0 1000 520" aria-hidden="true">
+<path class="ln" id="p1" d="M390 165 V270"/>
+<path class="ln" id="p2" d="M480 100 H560"/>
+<path class="ln" id="p3" d="M480 340 H560"/>
+<path class="ln" id="p4" d="M740 100 H800 V200"/>
+<path class="ln" id="p5" d="M740 340 H800 V280"/>
+<path class="ln dash" id="p6" d="M390 411 V442 H560"/>
+<circle r="7" class="dot"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
+<circle r="7" class="dot"><animateMotion dur="2.6s" begin=".9s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle>
+<circle r="7" class="dot"><animateMotion dur="3.2s" begin=".4s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></circle>
+<circle r="7" class="dot"><animateMotion dur="3.2s" begin="1.6s" repeatCount="indefinite"><mpath href="#p5"/></animateMotion></circle>
+<circle r="7" class="dot"><animateMotion dur="4s" begin="2s" repeatCount="indefinite"><mpath href="#p6"/></animateMotion></circle>
+</svg>
+<span class="zone out en">OUTSIDE 社外</span>
+<div class="frame"><span class="en">INSIDE 社内（クライアント企業）</span></div>
+<div class="bx" style="left:30%;top:13%;width:18%;height:19%"><span class="en">CEO</span><b>代表・役員</b><small>頭の中のビジョン</small></div>
+<div class="bx cboX" style="left:30%;top:52%;width:18%;height:27%"><span class="en">EXTERNAL CBO</span><b>社外CBO</b><small>ハンズオンで社内に入る</small></div>
+<div class="bx" style="left:56%;top:10%;width:18%;height:19%"><span class="en">WORDS</span><b>MVV・判断の基準</b><small>言葉にして共有する</small></div>
+<div class="bx" style="left:56%;top:56%;width:18%;height:19%"><span class="en">TEAM</span><b>幹部・現場</b><small>同じ言葉で動く</small></div>
+<div class="bx ai" style="left:76%;top:38%;width:20%;height:16%"><span class="en">AI</span><b>AIの仕組み</b></div>
+<div class="bx next" style="left:56%;top:79%;width:18%;height:12%"><b>次世代CBO（社内）</b></div>
+</div>
+<figcaption>社外から入り、CEOの頭の中を言葉にして、現場とAIの仕組みに落とし込む。最後は社内の次世代CBOに手渡します。</figcaption>
+</figure>
+<div class="stairs" data-r id="stairs">
+<div style="--h:40%"><p class="en">STEP 1 — 3 MONTHS</p><h3>グランドデザイン</h3><p>CEOの頭の中を整理し、見える形にする</p></div>
+<div style="--h:68%"><p class="en">STEP 2 — 6 MONTHS</p><h3>MVVをつくる</h3><p>会社の存在理由と、判断の基準を言葉にする</p></div>
+<div style="--h:100%" class="top3"><p class="en">STEP 3 — 12 MONTHS</p><h3>ブランドを根づかせる</h3><p>インナー／アウターブランディングで、事業そのものをブランドにする</p></div>
+</div>
+<div class="proc" id="proc" aria-label="CIコーポレートの進め方を9ヶ月の流れで再生する図">
+<div class="proc-hd"><p class="en" style="color:var(--lime)">PROCESS — CI コーポレート｜9ヶ月の進め方</p><span class="en" id="pstep">STEP 0 / 8</span></div>
+<div class="proc-body">
+<div class="gantt" id="gantt">
+<div class="gq"><span style="grid-column:2/5">1Q　1–3月</span><span style="grid-column:5/8">2Q　4–6月</span><span style="grid-column:8/11">3Q　7–9月</span></div>
+<div class="gm"><span></span><span>1ヶ月</span><span>2ヶ月</span><span>3ヶ月</span><span>4ヶ月</span><span>5ヶ月</span><span>6ヶ月</span><span>7ヶ月</span><span>8ヶ月</span><span>9ヶ月</span></div>
+<div class="lanes" id="lanes"></div>
+<i class="phd" id="phead"></i>
+</div>
+<div class="cap" aria-live="polite"><h4 id="ptitle"></h4><p id="ptext"></p><div id="pextra"></div></div>
+</div>
+<div class="ctrl">
+<button id="pprev" aria-label="前の場面">←</button>
+<button id="pplay" aria-label="一時停止">❚❚</button>
+<button id="pnext" aria-label="次の場面">→</button>
+<div class="dots" id="pdots"></div>
+<div class="pbar"><i id="pfill"></i></div>
+</div>
+</div>
+<dl class="data" data-r>
+<dt>01 入口</dt><dd>無料体験会</dd>
+<dt>02 体験</dt><dd>CBO育成講座・通年コース</dd>
+<dt>03 定着</dt><dd>企業向けCBO伴走・AI導入・組織への展開</dd>
+</dl>
+<div class="case" data-r id="case">
+<p class="en" style="color:var(--lime)">CASE 01 — 株式会社うるる</p>
+<h3>約1年半のリブランディングで、<br>企業ビジョンを刷新。</h3>
+<p class="case-lead">2022年4月、株式会社うるるは「労働力不足解決のリーディングカンパニー」を掲げる新しいビジョンを発表しました。チカイケは、ストーリーを整理する壁打ち相手として伴走しています。</p>
+<ol class="case-tl">
+<li><b>2020.10</b>経営戦略の進化をきっかけに、リブランディングを開始</li>
+<li><b>約1年半</b>経営企画チームを早くから巻き込み、ブランドと経営を一体で進める</li>
+<li><b>合宿</b>経営ボードメンバー全員で議論し、ビジョンを自分事にする</li>
+<li><b>2022.04</b>新ビジョンを発表。カルチャーブックや社内イベントで社員に浸透</li>
+</ol>
+<a class="case-link" href="https://note.com/seeensk8/n/neb93d4343985">取締役 小林さんのnote「リブランディングのプロセスから学んだ７つのこと」を読む →</a>
+</div>
+<a class="cta" href="#contact" data-r>法人向けの相談をする</a>
+</div>
+</div>
+</div>
+</section>
+<style>
+.biz{background:var(--ink);color:var(--bg)}
+.biz .no{color:light-dark(#3A3A37,#C9C9C4)}
+.biz .rule .bar,.biz .rule .bar::before{background:var(--bg)}
+.biz .cta{background:var(--lime);color:#111}
+.stairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;height:400px;margin-top:40px}
+.stairs>div{height:var(--h);border:2px solid var(--bg);border-right:0;padding:18px;display:flex;flex-direction:column;gap:6px;transform-origin:bottom;transform:scaleY(0);transition:transform .9s cubic-bezier(.2,.7,.2,1);overflow:hidden;background:var(--ink)}
+.stairs>div:last-child{border-right:2px solid var(--bg)}
+.stairs .top3{background:var(--lime);color:#111;border-color:var(--lime)}
+.stairs.in>div{transform:none}
+.stairs.in>div:nth-child(2){transition-delay:.15s}.stairs.in>div:nth-child(3){transition-delay:.3s}
+.stairs h3{font-size:20px}
+.stairs p:not(.en){font-size:14px}
+@media(max-width:700px){.stairs{grid-template-columns:1fr;height:auto}.stairs>div{height:auto;border-right:2px solid var(--bg)}}
+</style>
+
+<section class="sec" id="session">
+<div class="d gridp hide-m" style="right:0;top:20%;width:26%;height:180px"></div>
+<div class="d lime growx" data-r style="left:0;top:0;width:100%;height:10px"></div>
+<div class="in-w">
+<div class="rule" data-r><span class="en coord" data-c="ZOOM / FREE / 90 MIN">ZOOM / FREE / 90 MIN</span><span class="bar"></span></div>
+<div class="head">
+<div class="no" data-r>07</div>
+<div>
+<h2 data-r>迷ったら、まずは説明会へ。</h2>
+<div class="dates" id="dates" data-r></div>
+<div data-r style="display:flex;flex-wrap:wrap;gap:16px;align-items:center"><a class="cta l" href="https://peatix.com/event/5320202">Peatixで申し込む</a><span style="font-size:14px;color:var(--sub);margin-top:32px">6ヶ月コース（0期）の申込締切は2027年3月26日です</span></div>
+<p data-r style="margin-top:24px;font-size:15px">ご自身だけでなく、「この人に合いそう」という方がいれば、ぜひご紹介ください。</p>
+</div>
+</div>
+</div>
+</section>
+<style>
+.dates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:32px;border-top:6px solid var(--ink)}
+.dates a{display:block;padding:20px 16px 24px 0;text-decoration:none;position:relative}
+.dates a::before{content:"";position:absolute;inset:0 16px 0 -16px;background:var(--lime);z-index:-1;transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.dates a:hover::before{transform:none}.dates a:hover{color:#111}
+.dates b{display:block;font:700 clamp(40px,6vw,72px)/1 Inter,sans-serif}
+@media(max-width:640px){.dates{grid-template-columns:1fr}}
+</style>
+
+<section class="sec" id="contact">
+<div class="d stripe hide-m" style="left:0;bottom:0;width:240px;height:140px"></div>
+<div class="d lime grow" data-r style="right:6%;top:0;width:clamp(40px,5vw,80px);height:35%"></div>
+<div class="in-w">
+<div class="rule" data-r><span class="en coord" data-c="CONTACT — JOIN US">CONTACT — JOIN US</span><span class="bar"></span></div>
+<div class="head">
+<div class="no" data-r>08</div>
+<div class="ct">
+<div>
+<h2 data-r>お問い合わせ</h2>
+<p class="body" data-r>講座のこと、法人向けのご相談、取材や講演のご依頼など、お気軽にご連絡ください。</p>
+<div class="lime" data-r style="padding:22px;margin-top:28px"><p class="en">JOIN US</p><h3 style="font-size:20px;margin:6px 0">出資・協業・仲間を募集しています</h3><p style="font-size:15px">出資者、講座を担うファシリテーター、事務局・営業、企業研修やAI導入・教育機関での協業など、一緒に取り組んでくださる方を探しています。</p></div>
+</div>
+<form id="f" novalidate data-r>
+<label>お名前<input id="nm" autocomplete="name"></label>
+<label>メールアドレス<input id="em" type="email" autocomplete="email"></label>
+<label>ご用件<select id="kind"><option>講座について（個人）</option><option>法人向けのご相談</option><option>出資・協業・仲間について</option><option>取材・講演のご依頼</option><option>その他</option></select></label>
+<label>内容<textarea id="msg" rows="4"></textarea></label>
+<button class="cta" type="submit" style="border:0;cursor:pointer;margin-top:8px">送信する</button>
+<p id="ok" role="status" style="font-size:15px"></p>
+</form>
+</div>
+</div>
+</div>
+</section>
+<style>
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+form{display:grid;gap:14px}
+label{display:grid;gap:4px;font-size:13px;font-weight:700}
+input,select,textarea{font:16px 'Noto Sans JP',sans-serif;padding:10px 12px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:var(--ink);min-height:46px}
+input:focus,textarea:focus,select:focus{background:color-mix(in srgb,var(--lime) 35%,transparent)}
+.ft{background:var(--ink);color:var(--bg);padding:48px clamp(16px,3vw,40px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;font-size:14px}
+.ft img{filter:invert(1)}:root[data-theme=dark] .ft img{filter:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ft img{filter:none}}
+@media(max-width:760px){.ct{grid-template-columns:1fr}}
+</style>
+<footer class="ft">
+<div style="display:flex;gap:14px;align-items:center"><img src="logo.png" alt="東京ブランディング大学校のロゴ" width="52" height="52"><div><p class="en" style="font-size:16px">TOKYO BRANDING.大学校</p><p>「なぜ」からブランディングし続ける。</p></div></div>
+<div><p>経営：パーソナルベンチャーキャピタル合同会社<br>企画運営：東京ブランディング大学校</p><p style="opacity:.6;font-size:12px;margin-top:8px">このページはデザイン版のプロトタイプです</p></div>
+</footer>
+
+<style>
+/* micro motion: small, continuous */
+.d.gridp,#gp{overflow:hidden}
+.sec .gridp::after,#gp::after{content:"";position:absolute;left:0;top:0;width:12px;height:12px;background:var(--lime);animation:hop 6s steps(1,end) infinite}
+.sec .gridp:nth-of-type(2n)::after{animation-delay:-2.3s;animation-duration:7.5s}
+@keyframes hop{0%{translate:24px 24px}12%{translate:60px 12px}25%{translate:108px 48px}37%{translate:36px 84px}50%{translate:156px 72px}62%{translate:84px 108px}75%{translate:192px 24px}87%{translate:132px 60px}}
+.check{animation:cdrift 5s linear infinite}
+@keyframes cdrift{to{background-position:20px 0}}
+.d.blk{animation:nudge 4.5s ease-in-out infinite}
+@keyframes nudge{50%{translate:8px 0}}
+.grow.in{animation:breath 5s ease-in-out 1.2s infinite}
+@keyframes breath{50%{scale:1 .96}}
+.growx.in{animation:breathx 6s ease-in-out 1.2s infinite}
+@keyframes breathx{50%{scale:.97 1}}
+.plus{animation:wob 3.2s ease-in-out infinite}
+@keyframes wob{50%{rotate:12deg}}
+.rule .bar::before{animation:mark 4s ease-in-out infinite}
+@keyframes mark{50%{translate:14px 0}}
+.tl.in div.r::before{animation:pulse 2.4s ease-in-out infinite}
+.tl.in div.r:nth-child(4)::before{animation-delay:.8s}.tl.in div.r:nth-child(6)::before{animation-delay:1.6s}
+@keyframes pulse{50%{box-shadow:0 0 0 6px var(--lime)}}
+.no{transition:color .3s}
+.no.tick{color:var(--lime)}
+#cur{animation:blink 1.6s steps(1,end) infinite}
+@keyframes blink{50%{opacity:.5}}
+</style>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+$('#layers').innerHTML=[['PI','個人・CEO','自分の「なぜ」と原体験を知る',100],['CI','法人','会社の存在理由をMVVにする',75],['BI','ブランド','選ばれる理由を言葉と形にする',50],['SI','サービス','体験として、お客さまに届ける',25]].map(l=>`<div style="--w:${l[3]}"><b>${l[0]}</b><strong>${l[1]}</strong><br><span style="font-size:14px">${l[2]}</span></div>`).join('');
+$('#tl').innerHTML=[['4/17','個人のWHY',1],['5/15','法人格',0],['6/19','ブランド',0],['7/17','中間発表',1],['8/21','体験',0],['9/18','修了発表・続くSNS',1]].map(s=>`<div class="${s[2]?'r':''}"><b>${s[0]}</b>${s[1]}<br><span style="color:var(--sub);font-size:12px">${s[2]?'リアル':'オンライン'}</span></div>`).join('');
+$('#dates').innerHTML=[['1/23','土曜日 10:00–11:30'],['2/18','木曜日 20:00–21:30'],['3/20','土曜日 10:00–11:30']].map(d=>`<a href="https://peatix.com/event/5320202"><span class="en">2027</span><b>${d[0]}</b><span style="font-size:14px">${d[1]}</span></a>`).join('');
+
+/* menu */
+const hb=$('#hb');
+const setMenu=o=>{document.body.classList.toggle('open',o);hb.setAttribute('aria-expanded',o);hb.setAttribute('aria-label',o?'メニューを閉じる':'メニューを開く')};
+hb.addEventListener('click',()=>setMenu(!document.body.classList.contains('open')));
+$('#menu').addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+
+/* count up + coordinate scramble */
+const count=el=>{const t=+el.dataset.count;if(still){el.textContent=t.toLocaleString('ja-JP');return}const t0=performance.now();const step=n=>{const p=Math.min((n-t0)/1400,1),v=Math.round(t*(1-(1-p)**3));el.textContent=v.toLocaleString('ja-JP');if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+const scramble=el=>{const f=el.dataset.c;if(still)return;let i=0;const iv=setInterval(()=>{el.textContent=f.split('').map((c,k)=>k<i||!/[0-9A-Z]/.test(c)?c:(/[0-9]/.test(c)?Math.floor(Math.random()*10):String.fromCharCode(65+Math.floor(Math.random()*26)))).join('');i+=1;if(i>f.length){clearInterval(iv);el.textContent=f}},28)};
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');t.querySelectorAll?.('[data-count]').forEach(count);t.querySelectorAll?.('.coord').forEach(scramble);io.unobserve(t)}),{threshold:.2});
+$$('[data-r]').forEach((el,i)=>{el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)});
+$$('.hero .coord').forEach(scramble);
+
+/* parallax + rotating plus */
+const px=$$('.px'),pl=$$('.plus');
+let tick=false;
+const onScroll=()=>{tick=false;const y=scrollY;px.forEach(el=>{const r=el.parentElement.getBoundingClientRect();el.style.transform=`translateY(${(r.top)*-(+el.dataset.s)}px)`});pl.forEach(p=>p.style.transform=`rotate(${y*.25}deg)`)};
+if(!still)addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
+
+/* hero: pointer square + grid spotlight */
+const hero=$('#top'),cur=$('#cur'),gp=$('#gp');
+if(!still&&matchMedia('(pointer:fine)').matches){hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();const x=e.clientX-r.left,y=e.clientY-r.top;cur.style.transform=`translate(${Math.round(x/24)*24-14}px,${Math.round(y/24)*24-14}px)`;const g=gp.getBoundingClientRect();gp.style.setProperty('--x',(e.clientX-g.left)+'px');gp.style.setProperty('--y',(e.clientY-g.top)+'px')});hero.addEventListener('pointerleave',()=>cur.style.transform='translate(-100px,-100px)')}
+else{let a=0;const drift=()=>{a+=.01;gp.style.setProperty('--x',50+35*Math.cos(a)+'%');gp.style.setProperty('--y',50+30*Math.sin(a*1.3)+'%');if(!still)requestAnimationFrame(drift)};drift()}
+
+/* values toggle */
+$$('.v').forEach(b=>b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';$$('.v').forEach(x=>x.setAttribute('aria-expanded','false'));b.setAttribute('aria-expanded',o)}));
+
+/* AI ratio slider */
+const r=$('#ratio'),upd=()=>{const v=+r.value;$('#rv').textContent=v;$('#ta').style.width=v+'%';$('#th').style.width=(100-v)+'%';const h=Math.round((100-v)*0.4*10)/10;$('#rm').textContent=`週40時間のうち、人にしかできない仕事に使える時間は約${h}時間。AIに任せるほど、「なぜ」を問う時間が生まれます。`};
+r.addEventListener('input',upd);upd();
+
+
+/* coordinates tick + numbers flash */
+if(!still){
+setInterval(()=>{const cs=$$('.coord').filter(c=>/\d{4}°/.test(c.dataset.c));const c=cs[Math.floor(Math.random()*cs.length)];if(!c)return;const f=c.dataset.c;c.textContent=f.replace(/(\d)(°)/g,(m,d,g)=>((+d+1+Math.floor(Math.random()*3))%10)+g);setTimeout(()=>c.textContent=f,700)},1800);
+setInterval(()=>{const ns=$$('.no').filter(n=>{const r=n.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0});const n=ns[Math.floor(Math.random()*ns.length)];if(!n)return;n.classList.add('tick');setTimeout(()=>n.classList.remove('tick'),450)},2600);
+}
+
+/* CI process player */
+{
+const L=['プロジェクト','MI 思想','VI ビジュアル','インナー','HR・PR','採用・評価','アウター','発表・反映'];
+const B=[[1,0,1,'ヒアリング',1],[1,1,2,'方向性の検討・言語化',2],[1,2,3,'バリュー／制度',3],[2,2,3,'VIの統一',3],[0,2,4,'新CIプロジェクト',3],[3,2,6,'インナーブランディング',4],[4,2,3,'HR 体験と成長の仕組み',4],[4,3,4,'PR 関係者の定義',4],[0,4,6,'新VIプロジェクト',5],[2,3,6,'新CI＞VI構築＞各種制作',5],[6,3,6,'外部向けコミュニケーションの準備',5],[5,2,4.5,'採用ブランディング',6],[5,4.5,6,'評価制度',6],[7,6,6.35,'7/1',7],[7,6.4,9,'制作物差し替え・制度反映',7],[6,6,9,'アウター・ブランディング開始',7]];
+const S=[
+['なぜ進めるのか','入口の期待値と、実際の体験にギャップがある。そのまま外に出ると、ネガティブな印象が広がってしまう。',0,'<div class="flow3"><div>入口　期待値</div><div class="dk">問題　ギャップがある状態</div><div>出口　ネガティブなまま外に出てしまう</div></div>'],
+['1ヶ月目　ヒアリング','CEO・経営陣・現場から、創業者の思いと今の課題を聞きとる。',.5,''],
+['2ヶ月目　方向性の検討と言語化','進む方向を検討し、思想を言葉にする。MI（思想の言語化と統一）の段階。',1.5,''],
+['3ヶ月目　バリューと制度、そしてVIへ','バリューと制度を週ごとに詰め、VI（ビジュアルの統一）へ進む。新CIプロジェクトが動き出す。',2.5,''],
+['並行してインナーブランディング','HR（体験と成長の仕組み）と、PR（すべての関係者の定義）を整え、社内に浸透させていく。',3,''],
+['4〜6ヶ月目　新VIプロジェクト','新しいCIからVIを構築し、各種制作物をつくる。ビジョン・ミッションの変更で変わる点を確認し、外部向けコミュニケーションを準備する。',4.5,''],
+['採用ブランディングと評価制度','目指す人物像と「らしさ」を定義し、カルチャーに合う人が集まる仕組みにする。',4.5,'<div class="ratio"><i class="lime" style="width:80%">文化に合う人 80%</i><i style="width:20%">10%｜10%</i></div>'],
+['7月1日　全体発表','制作物を差し替え、制度に反映し、アウター・ブランディングを始める。',6.2,''],
+['ゴール　経営からサービスまでの一貫性','サービス・事業戦略・経営が一本につながり、認知と体験が一致した状態で外に出ていく。',9,'<div class="flow3"><div>サービス</div><div>事業戦略</div><div class="dk">経営　一貫性</div></div>']
+];
+const lanes=$('#lanes');
+lanes.innerHTML=L.map((n,i)=>`<div class="lane" data-l="${i}"><b>${n}</b></div>`).join('');
+B.forEach((b,i)=>{const el=document.createElement('span');el.className='bar'+(b[3]==='7/1'?' mk':'');el.style.setProperty('--s',b[1]);el.style.setProperty('--e',b[2]);el.textContent=b[3];el.title=b[3];el.dataset.sc=b[4];lanes.children[b[0]].appendChild(el)});
+const bars=$$('#lanes .bar');
+$('#pdots').innerHTML=S.map((x,i)=>`<button aria-label="場面${i}：${x[0]}"></button>`).join('');
+const dots=$$('#pdots button');
+let cur=0,playing=!still,timer=null,vis=false,t0=0;const DUR=4800;
+const show=n=>{cur=(n+S.length)%S.length;const sc=S[cur];
+ bars.forEach(b=>{const k=+b.dataset.sc;b.classList.toggle('on',k<=cur||cur===S.length-1);b.classList.toggle('now',k===cur&&b.textContent!=='7/1')});
+ $('#gantt').style.setProperty('--p',sc[2]);$('#phead').style.setProperty('--p',sc[2]);
+ const cap=document.querySelector('.cap');cap.innerHTML=`<h4>${sc[0]}</h4><p>${sc[1]}</p><div>${sc[3]}</div>`;
+ $('#pstep').textContent=`STEP ${cur} / ${S.length-1}`;dots.forEach((d,i)=>d.setAttribute('aria-current',i===cur));t0=performance.now()};
+const loop=n=>{if(playing&&vis){const p=(n-t0)/DUR;$('#pfill').style.width=Math.min(p,1)*100+'%';if(p>=1)show(cur+1)}else t0=n-(parseFloat($('#pfill').style.width)||0)/100*DUR;requestAnimationFrame(loop)};
+const setPlay=v=>{playing=v;$('#pplay').textContent=v?'❚❚':'▶';$('#pplay').setAttribute('aria-label',v?'一時停止':'再生')};
+$('#pplay').addEventListener('click',()=>setPlay(!playing));
+$('#pnext').addEventListener('click',()=>{show(cur+1);$('#pfill').style.width='0%'});
+$('#pprev').addEventListener('click',()=>{show(cur-1);$('#pfill').style.width='0%'});
+dots.forEach((d,i)=>d.addEventListener('click',()=>{show(i);$('#pfill').style.width='0%'}));
+new IntersectionObserver(es=>{vis=es[0].isIntersecting},{threshold:.35}).observe($('#proc'));
+setPlay(playing);show(still?S.length-1:0);requestAnimationFrame(loop);
+}
+/* form */
+const f=$('#f'),ok=$('#ok');
+f.addEventListener('submit',e=>{e.preventDefault();const nm=$('#nm').value.trim(),em=$('#em').value.trim();if(!nm||!/.+@.+\..+/.test(em)){ok.textContent='お名前とメールアドレスを入力してください。';return}ok.textContent=`${nm.replace(/[<>&]/g,'')}さん、ありがとうございます。このページはプロトタイプのため、内容は送信されていません。`;f.reset()});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
