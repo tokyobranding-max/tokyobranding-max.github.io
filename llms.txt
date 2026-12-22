@@ -3,6 +3,7 @@
 > 東京ブランディング大学校／パーソナルベンチャーキャピタル合同会社（代表 チカイケ秀夫）のサイト。ブランディング、原体験ドリブン、AI導入支援に関するページを公開しています。
 
 ## ページ
+- [東京ブランディング大学校](https://tokyobranding.org/tbu/): 「なぜ」からブランディングし続ける学校。講座・法人向け社外CBO伴走・説明会（詳細: https://tokyobranding.org/tbu/llms.txt）
 - [原体験ドリブン](https://tokyobranding.org/): 記憶の深海で、宝物を探す旅
 - [ゆとりAI](https://tokyobranding.org/yutori-ai/): 部署単位のAI導入・内製化支援（詳細: https://tokyobranding.org/yutori-ai/llms.txt）
 - [全国 本屋めぐりMAP](https://tokyobranding.org/bookshop-map/)
