@@ -91,7 +91,49 @@ h1{margin:0;font-size:24px;line-height:1.2}
 const GOOGLE_MAPS_API_KEY = "AIzaSyDJuAwNA94_zJH1U_EizMH942un3Lc_tjM";
 
 // 一度取得した座標をここに貼り付けると、以後は検索せずに表示します（「座標データをコピー」で得た内容）。
-const SAVED_COORDS = {};
+// approx:1 は町域までの位置（番地は未特定）。出典：国土地理院 住所検索
+const SAVED_COORDS = {
+  55:{"lat":34.687782,"lng":135.184341},
+  103:{"lat":39.718861,"lng":140.115036},
+  104:{"lat":39.688835,"lng":140.110611,"approx":1},
+  105:{"lat":36.656071,"lng":140.084854,"approx":1},
+  106:{"lat":35.974659,"lng":139.283981,"approx":1},
+  107:{"lat":35.913284,"lng":139.629379,"approx":1},
+  108:{"lat":36.061012,"lng":136.219894},
+  109:{"lat":36.065933,"lng":136.212769},
+  111:{"lat":34.065464,"lng":134.551559,"approx":1},
+  112:{"lat":34.081371,"lng":134.557343,"approx":1},
+  114:{"lat":33.833942,"lng":132.764633},
+  115:{"lat":33.845909,"lng":132.756271},
+  116:{"lat":33.380585,"lng":130.488571},
+  117:{"lat":33.263851,"lng":130.296631},
+  118:{"lat":31.910097,"lng":131.425247},
+  119:{"lat":43.019112,"lng":141.396362},
+  120:{"lat":39.554695,"lng":141.168137},
+  121:{"lat":38.686924,"lng":141.095215,"approx":1},
+  122:{"lat":38.193615,"lng":140.839661},
+  123:{"lat":35.190098,"lng":139.659042},
+  126:{"lat":35.511032,"lng":139.631729},
+  127:{"lat":35.61536,"lng":139.152176},
+  128:{"lat":35.706409,"lng":139.792694},
+  129:{"lat":35.644249,"lng":139.65303},
+  130:{"lat":35.634529,"lng":139.610489},
+  131:{"lat":35.660816,"lng":139.672806},
+  132:{"lat":35.659737,"lng":139.6604},
+  138:{"lat":35.315189,"lng":136.74469},
+  139:{"lat":35.166557,"lng":136.950714},
+  141:{"lat":35.00972,"lng":135.846924},
+  142:{"lat":35.023418,"lng":135.789261},
+  143:{"lat":35.03194,"lng":135.769531,"approx":1},
+  144:{"lat":35.018482,"lng":135.758652},
+  145:{"lat":34.783726,"lng":135.666992},
+  146:{"lat":34.679836,"lng":135.558411},
+  147:{"lat":34.693581,"lng":135.776901},
+  148:{"lat":34.159786,"lng":135.205811},
+  149:{"lat":34.953335,"lng":135.265182},
+  150:{"lat":33.574745,"lng":130.377808},
+  151:{"lat":33.596256,"lng":130.413361}
+};
 
 // ===== 店データ（No, 店名, 地方, 都道府県, エリア, 業態, 特徴, 住所（任意・位置検索用）） =====
 const SHOPS = [
@@ -324,9 +366,9 @@ function pinIcon(done){
 
 function infoHtml(s){
   const c = coords[s[0]] || {};
-  const q = encodeURIComponent(`${s[1]} ${s[3]} ${s[4]}`);
+  const q = encodeURIComponent(s[7] ? `${s[1]} ${s[7]}` : `${s[1]} ${s[3]} ${s[4]}`);
   const open = c.uri ? c.uri : `https://www.google.com/maps/search/?api=1&query=${q}`;
-  const dest = c.lat ? `${c.lat},${c.lng}` : q;
+  const dest = c.lat && !c.approx ? `${c.lat},${c.lng}` : q;
   return `<div class="iw"><div class="ar">${esc(s[3])} ${esc(s[4])}</div>
     <div class="nm">${esc(s[1])}</div><span class="tp">${esc(s[5])}</span>
     <div class="ft">${esc(s[6])}</div>
@@ -334,6 +376,7 @@ function infoHtml(s){
     <div class="row"><a class="go" href="https://www.google.com/maps/dir/?api=1&destination=${esc(dest)}" target="_blank" rel="noopener">ルートを見る</a>
     <a class="sub" href="${esc(open)}" target="_blank" rel="noopener">Googleマップで開く</a></div>
     <label><input type="checkbox" data-visit="${s[0]}" ${visited[s[0]]?"checked":""}> 訪問済</label>
+    ${c.approx?`<div class="ar">ピンはおおよその位置です</div>`:""}
     <div class="ar">営業日・時間は訪問前に各店のSNS等でご確認ください</div></div>`;
 }
 
