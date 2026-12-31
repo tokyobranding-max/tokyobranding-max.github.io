@@ -6,5 +6,6 @@
 - [原体験ドリブン](https://tokyobranding.org/): 記憶の深海で、宝物を探す旅
 - [ゆとりAI](https://tokyobranding.org/yutori-ai/): 部署単位のAI導入・内製化支援（詳細: https://tokyobranding.org/yutori-ai/llms.txt）
 - [全国 本屋めぐりMAP](https://tokyobranding.org/bookshop-map/)
+- [パブリッシング編集部](https://tokyobranding.org/publishing/): noteを原稿として、どう編集して社会に出すかを試せるツール
 - [窯変ラボ](https://tokyobranding.org/yohen-lab/)
 - [墨煙 Sumi Kemuri](https://tokyobranding.org/sumi-kemuri/)
