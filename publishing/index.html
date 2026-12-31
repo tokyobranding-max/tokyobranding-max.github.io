@@ -6,7 +6,7 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="パブリッシング編集部"><meta property="og:title" content="パブリッシング編集部｜あなたは編集者です。">
 <meta property="og:description" content="noteを原稿として、どのように編集して、人や社会に出していくかを試せる場所です。日刊・週刊・月刊・縦書きの本・本棚など、自分らしい出し方を選べます。"><meta property="og:url" content="https://tokyobranding.org/publishing/"><meta property="og:image" content="https://tokyobranding.org/publishing/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="noteの記事を原稿として読み込み、どう出版するかを決める編集部。しるし・余白・カード・縦書き本・本棚・流れる帯・連載の本・日刊・週刊・月刊という10の新しいレイアウトに組み替えて見比べるツール。記事の構造から合う見せ方を提案し、提案文をコピーできる。白黒に青緑の差し色のシンプルな見た目で、最初に全案を一枚に並べた企画ボードが開く。原稿から出版企画書の下書きも作れる。noteとpageの語源の解説つき。note layout prototype, reading UI, Cornell notes.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Shippori+Mincho:wght@500;700&family=Klee+One:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Anton&family=Shippori+Mincho:wght@500;700&family=Shippori+Mincho+B1:wght@500;800&family=Klee+One:wght@600&display=swap">
 <style>
 :root{color-scheme:only light;--ac:#6bc7b5;--act:#111;--bg:#fff;--on:#111;--paper:#fff;--ink:#111;--soft:#595959;--rule:#d2d2d2;--mk:#c4e9e1;--y:#111;--red:#111;--g:#efefef}
 *{box-sizing:border-box;min-width:0}
@@ -35,12 +35,12 @@ nav{display:flex;gap:4px;overflow-x:auto}
 nav button{flex:none;padding:8px 14px;font-weight:700;border-radius:0}
 nav button[aria-pressed=true]{background:var(--ac);color:var(--act)}
 nav{flex:1}.tb{display:flex;gap:10px;align-items:center}.tb>.btn{flex:none;margin-bottom:4px}
-.btn.sb{background:var(--ac);color:var(--act)}.btn.sb:hover{background:var(--ink);color:var(--paper)}.sb{display:flex;align-items:center;justify-content:center;gap:8px}.bg{width:100%;margin-top:22px;min-height:54px;font-size:17px}.z .sb{width:100%}
+.btn.sb{background:var(--ac);color:var(--act)}.sb{display:flex;align-items:center;justify-content:center;gap:8px}.bg{width:100%;margin-top:22px;min-height:54px;font-size:17px}.z .sb{width:100%}
 .shot{width:100%;max-height:34vh;object-fit:contain;display:block;background:var(--g);border:1.5px solid var(--ink);margin-bottom:10px;min-height:180px}.shs a,.shb .btn{min-height:48px}
 dialog{border:2px solid var(--ink);background:var(--paper);color:var(--ink);padding:22px;width:min(620px,calc(100vw - 24px));max-height:94vh}dialog::backdrop{background:#0006}
 dialog h2{font-size:22px;margin-bottom:12px}dialog p+p{margin-top:10px}dialog textarea{width:100%;height:112px;font-size:16px;line-height:1.55;padding:10px;border:1.5px solid var(--ink);background:none}
-.shu{border:1.5px solid var(--rule);max-height:190px;overflow:auto;margin:6px 0}.shu label{display:flex;gap:10px;align-items:center;min-height:46px;padding:6px 10px;border-bottom:1px solid var(--rule);line-height:1.35;cursor:pointer}.shu input{width:20px;height:20px;flex:none;accent-color:#6bc7b5}.shu span{font-size:15px;overflow-wrap:anywhere}.shu small{display:block;font-size:13px;color:var(--soft)}
-.shs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.shs a{display:grid;place-content:center;min-height:46px;border:1.5px solid var(--ink);color:inherit;text-decoration:none;font-weight:700}.shs a:hover{background:var(--ink);color:var(--paper)}.shb{display:flex;flex-wrap:wrap;gap:8px}
+.shu{border:1.5px solid var(--rule);max-height:190px;overflow:auto;margin:6px 0}.shu label{display:flex;gap:10px;align-items:center;min-height:46px;padding:6px 10px;border-bottom:1px solid var(--rule);line-height:1.35;cursor:pointer}.shu input{width:20px;height:20px;flex:none}.shu span{font-size:15px;overflow-wrap:anywhere}.shu small{display:block;font-size:13px;color:var(--soft)}
+.shs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.shs a{display:grid;place-content:center;min-height:46px;border:1.5px solid var(--ink);color:inherit;text-decoration:none;font-weight:700}.shb{display:flex;flex-wrap:wrap;gap:8px}
 .zb{display:flex;justify-content:space-between}
 nav small{display:inline-block;border:1px solid var(--ac);background:var(--paper);font-size:13px;line-height:1.5;padding:0 6px;margin-left:6px;border-radius:3px}
 </style>
@@ -61,6 +61,14 @@ nav small{display:inline-block;border:1px solid var(--ac);background:var(--paper
 </div>
 </header>
 <div class="main">
+<!--mp--><section id="mp" class="w" aria-label="マイページ"><div class="mpg">
+<label class="mph" id="mph"><input type="file" accept="image/*" id="mpi" class="fi"><span>写真を<br>入れる</span></label>
+<div class="mpn"><small>マイページ</small><div><input type="text" id="mpname" maxlength="12" placeholder="お名前" aria-label="お名前"><b>の編集部</b></div></div>
+<dl id="mps"></dl>
+<div class="mpc"><small>色をえらぶ</small><div id="cols"></div></div>
+<a class="mpd" href="#dv" id="mpd">データはこのブラウザの中だけ。<u>保存について</u></a>
+</div></section>
+<!--/mp-->
 <div class="w tb"><nav id="tabs" aria-label="レイアウト"></nav></div>
 <div class="w wtw"><div id="wait" role="status" hidden></div></div>
 <style>
@@ -171,7 +179,7 @@ nav small{display:inline-block;border:1px solid var(--ac);background:var(--paper
 header.w{text-align:center}#uf{justify-content:center;max-width:1000px;width:100%;margin-inline:auto}#io,#wait{text-align:start}#bg>h2,#ety>h2{text-align:center}#bg .ld{margin-inline:auto;text-align:center;text-wrap:balance}#ety .th{margin-inline:auto}#ety .th+.th{margin-top:14px}#bg li,#ety .g>div{text-align:center}#bg li p,#ety .g p{text-wrap:pretty}#why h2,#whyin{text-align:center}#why .btn{justify-self:center;grid-column:1/-1}nav button:first-child{margin-inline-start:auto}nav button:last-child{margin-inline-end:auto}
 .fr{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1.5px solid var(--ink);padding-bottom:14px;margin-bottom:22px}.fr b{font-size:18px;line-height:1.5}.fr b small{display:block;font-size:14px;font-weight:400;color:var(--soft)}.fr .btn{flex:none}.z>header{min-height:27px;align-items:center!important}.ds{font-size:14px;line-height:1.5;color:var(--soft);min-height:3em;margin-top:-6px}.z.w2 .ds{min-height:0}.bdst .fr{margin:0;padding:12px 14px;border-bottom-width:1.5px}
 .rip{position:absolute;width:20px;height:20px;border-radius:50%;background:currentColor;pointer-events:none}.btn,.dec button,.shs a,.pro .seg button{position:relative;overflow:hidden}
-.btn{transition:background-color .2s,color .2s,box-shadow .2s}.btn:hover:not(:disabled){box-shadow:0 3px 10px #0003}.ov span{transition:background-color .2s,color .2s}.ov{transition:box-shadow .2s;overflow:hidden}.mini .in{transition:scale .5s cubic-bezier(.22,1,.36,1);transform-origin:50% 0}.mini:hover .in{scale:1.03}
+.btn{transition:background-color .2s,color .2s,box-shadow .2s}.ov span{transition:background-color .2s,color .2s}.ov{transition:box-shadow .2s;overflow:hidden}.mini .in{transition:scale .5s cubic-bezier(.22,1,.36,1);transform-origin:50% 0}.mini:hover .in{scale:1.03}
 .pro #tabs,.pro .seg{position:relative}.hlb{position:absolute;top:0;bottom:0;background:var(--ac);z-index:0;pointer-events:none}.pro .hl>button{z-index:1;position:relative}.pro .hl>button[aria-pressed=true]{background:none}
 .grip{display:none}.pro .card .grip,.pro .nt>.grip{display:grid;place-items:center;width:40px;min-height:40px;cursor:grab;touch-action:none;color:var(--soft);border-radius:4px}.grip:hover{background:var(--mk);color:var(--ink)}.grip:active{cursor:grabbing}.mini .grip{display:none!important}
 .pro .card h3{display:flex;justify-content:space-between;gap:6px;align-items:flex-start}.card h3 .grip{flex:none;margin:-8px -8px 0 0}.nt{position:relative}.nt>.grip{position:absolute;top:2px;right:2px}.pro .nt textarea{padding-right:42px}
@@ -182,7 +190,7 @@ header.w{text-align:center}#uf{justify-content:center;max-width:1000px;width:100
 .pgw{display:flex;gap:10px;align-items:center}.gau{position:relative;width:52px;height:52px;font-size:14px;font-weight:700}.gau svg{width:100%;height:100%}.gau span{position:absolute;inset:0;margin:auto;width:fit-content;height:fit-content;line-height:1}
 .sp a{transform-origin:50% 100%}
 @media(max-width:520px){.dock b{min-width:5.4em;font-size:14px}.dock button{width:44px}}
-nav button{border-radius:999px}#tabs{padding:4px;gap:2px}.tb{padding-bottom:10px}#tabs .hlb{top:4px;bottom:4px;border-radius:999px}#tabs button{transition:background-color .25s}#tabs button:hover:not([aria-pressed=true]){background:var(--g)}
+nav button{border-radius:999px}#tabs{padding:4px;gap:2px}.tb{padding-bottom:10px}#tabs .hlb{top:4px;bottom:4px;border-radius:999px}
 .seg{border-radius:999px;padding:3px}.seg button{border-radius:999px}.seg .hlb{top:3px;bottom:3px;border-radius:999px}.mo .seg button+button{border-left:0}
 @media(min-width:960px){body{--sb:300px}.lay{display:grid;grid-template-columns:var(--sb) minmax(0,1fr);align-items:start}
 .lay>header.w{position:sticky;top:0;height:100vh;overflow-y:auto;text-align:start;border-inline-end:1.5px solid var(--ink);padding:34px 24px 40px;margin:0;align-content:start;gap:18px}
@@ -209,6 +217,14 @@ dialog{padding-top:0}.dhd{position:sticky;top:0;z-index:5;background:var(--paper
 #bg ol{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1.5px solid var(--ink)}#bg li{padding:clamp(16px,2.4vw,28px)}#bg li+li{border-left:1.5px solid var(--ink)}#bg h3{font-size:20px;line-height:1.45;margin-bottom:8px}#bg small{font-size:14px;color:var(--soft);display:block}
 @media(max-width:700px){#bg ol{grid-template-columns:minmax(0,1fr)}#bg li+li{border-left:0;border-top:1.5px solid var(--ink)}}
 </style>
+<section id="dv" class="w" aria-labelledby="dvh"><div class="dvg">
+<div class="dvl"><h2 id="dvh">あなたのデータは、あなたのブラウザの中だけに。</h2><p>名前、貼った原稿、写真、付箋、メモ、企画書は、データベースに送りません。いま使っているブラウザの保存領域に、人ごと・端末ごとに別々にたまります。つくった側も、ほかの人も見られません。</p>
+<div class="dvb"><button type="button" class="btn" id="dvx">データを書き出す</button><label class="btn l"><input type="file" accept="application/json,.json" id="dvi" class="fi">書き出したデータを読み込む</label><button type="button" class="btn l" id="dvd">すべて消す</button></div><p id="dvm" role="status"></p></div>
+<dl><div><dt>引き継ぎ</dt><dd>別のブラウザや端末には移りません。移すときは「データを書き出す」を使ってください。</dd></div>
+<div><dt>消えるとき</dt><dd>ブラウザのキャッシュやサイトデータを消すと、ここも消えます。シークレットウインドウでは、閉じると残りません。大事なものは書き出しておいてください。</dd></div>
+<div><dt>共用のパソコン</dt><dd>同じブラウザを使う人には見えます。使い終わったら「すべて消す」を押してください。</dd></div>
+<div><dt>外に出るもの</dt><dd>シェアした画像・文・リンクは相手に届きます。「オリジナル」のリンクには、その見せ方につけた名前が入ります。ページと文字の表示には公開先のサーバーとGoogle Fontsを使うため、通常のアクセス情報はそれぞれに届きます。</dd></div></dl>
+</div></section>
 <section id="bg" class="w">
 <h2>企画背景</h2>
 <p class="ld">noteは大きく進化してきました。その一方で、画面の情報量も投稿の数も増え、どの記事も同じ見え方の中に並びます。書く人にとって、内容だけで違いを伝えるのは難しくなっています。</p>
@@ -430,6 +446,104 @@ HÔNが目指しているのは、一人では経験できない世界にふれ�
 海沿いの道を走っていると、134号沿いの看板が目に入る。扉をあけると、色とりどりの絵本の棚。何を買うか決めずに、包まれた一冊を手に取ってみたい。
 
 営業日は変わることがあるので、出かける前に公式Instagramで確かめてほしい。</script>
+<script type="text/plain" id="nb">
+50db0d7cf8a7||冒険家と絵本作家が、ひとつの場所をひらいた/「HÔN」という名前/本を「建てる」人
+9ab67d4a8f01|ここまで、15の国と地域を巡ってきました。小籠包の島、ミルクティーの港、空港に滝のある島、蜂の人形の国、ろうけつ染めの島々。赤い牛の国、練乳コーヒーの国、胡椒の国、ゆっくりの国、錫の国。|5つの戦い方は、アジアにもあった/後から出た会社が、速く世界に届いた理由/速さの裏側「外の力に頼るということ」
+9929d975d59c|今回は、店に立つ人の話です。店主にも、体力がある。1日は、10時間しかない。それをゲームに入れたら、本屋の見え方が変わりました。|店主は、疲れる/だから、頼る/棚を、町の人に貸す
+23e1c433f428|教科書の中のシルクロードは、らくだの隊列が砂漠を進む、白黒の絵のような世界です。けれど、中央アジアのウズベキスタンを訪ねると、その道は今も生きています。|海から、いちばん遠い国/サマルカンドの青「れんがの街を、タイルで包む」
+97d3684bca23|出版業界の仕事を体験できるゲーム『本はめぐる(仮)』をつくっています。はじまりは、AIとの雑談のような一言でした。企画出版から流通、返本まで、在庫も含めて、流通を実際に体験できるゲームを作りたい。|私がつくりたい「ソーシャルゲーム」/つくり方は、5つの手順
+39e0f2e3590a|出版業界をもっと知りたくてつくっているゲーム『本はめぐる(仮)』は、この1日でもずいぶん変わりました。いちばん大きいのは、売れた本の、その先を描くようになったことです。|本屋と一緒に、町も育つ/町の人を、ひとりずつ考えた/売れた本は、どこで読まれているのか
+a7fa9221bfea|紅茶を飲む文化を世界に広めたのはイギリスです。けれど、そのカップの中の茶葉がどこで育ったのかまでは、あまり考えません。インドの南の海に、しずくの形をした島があります。スリランカです。|海の道の、真ん中の島/ディルマ「自分の国の名前で、紅茶を売る」
+61b3f9e7bd9c|Xを見ていると、出版業界の話がよく流れてきます。出版社の人は出版社の立場で、取次の人は取次の立場で、書店の人は書店の立場で話している。読んでみると、どれも「なるほど、そうだよな」と思うことばかりです。|私にとっても、他人事ではなくなった/知るために、ゲームをつくってみた
+61070e22e4a0|GDPが上がれば国は豊かになり、下がれば貧しくなる。私たちは、そう考えることに慣れています。ヒマラヤの東の端にある小さな国ブータンは、50年ほど前、違う物差しを掲げました。「国民総幸福」。|雷龍の国の、ゆっくりした開き方/国民総幸福「心の豊かさを、数える」
+1214766b1a05|「売上を隠す」のではなく、「売上ごと見せる」本屋。都営大江戸線の蔵前駅から歩いて2分ほど。路地に入ったところに、かつて倉庫だった空間をリノベーションした本屋がある。|会計ソフトの会社が、本屋をひらいた/「透明」という名前/本屋は、いろいろな商売の交差点
+961fd7466049|手でつくる物は、数が少なく、時間がかかる。だから、地元で使われて終わる。ふつうはそう考えます。ネパールは、世界でいちばん高い山々のふもとにある国です。|60メートルから、8,848メートルまで/パシュミナ「みんなで一つの名前を守る」
+0872016ca4cc|神奈川県箱根町。温泉と、登山電車と、彫刻の町です。その山の中腹に、赤い屋根の平屋が売りに出ています。森に向かって、円い縁側が浮いています。あなたなら、どう使いますか。|この場所は、どんな「町」なのか/大蛇がつくった「二つ目の平ら」/働く人が「休む」温泉
+37a6d22942c2|この記事は、いま会社が苦しい社長に向けて書いています。資金繰り表を見るのがこわい。夜中に目が覚める。もしそうなら、先に一つだけ。同じ場所から戻ってきた社長がいます。|今夜やること/ベルフェイスに何が起きたのか/ステップ1「数字を出す」
+24f8db51c95b|小さな本屋が、町の顔になる。シーズン1の最後に訪ねる、南の二つの本屋。福岡で25年にわたって「本の町」を育ててきた「ブックスキューブリック」と、那覇の公設市場の向かいで本を売る「市場の古本屋ウララ」を訪ねる。|「2001年宇宙の旅」から名付けた本屋/「福岡を本の街に」/市場の向かいの、小さな古本屋
+5132a4eed2b3|物がふえるほど、暮らしは豊かになる。私たちは、どこかでそう考えています。モンゴルの草原で暮らす遊牧の人々は、反対です。季節ごとに家ごと引っ越すので、持てる物は限られます。|国の大きさは日本の4倍、人は約360万人/ゲル「2時間で建ち、ラクダで運べる家」
+692700600a1a|美容院も、コインランドリーも、パン屋もある。町に必要とされ続ける本屋。約7千人が暮らすこの町に、全国の書店員が視察に訪れる本屋がある。「ウィー東城店」だ。|明治の「よろず屋」から/相談に耳を傾ける/郷土の本を、次の世代へ
+bbbcedbf40a4|値段の高い材料ほど、格の高い品になる。それがふつうの考え方です。ところがマレーシアでは、王室が認めた器の材料は、金でも銀でもありません。錫（すず）です。|錫が、街をつくった/混ざり合って暮らす国
+c73c86eff219|兵庫県たつの市。姫路市の西どなりにある、川と、しょうゆと、そうめんの町です。もし、この家が自分のものになったら。あなたなら、どう使いますか。|この場所は、どんな「町」なのか/地名「人が立ち並んだ野」/川「仕込んで、待つ仕事」
+e15876e4cd46|湖のほとりで、自分の手で建てた本屋。畑を耕しながら、本を売る。海水と淡水が混ざり合う汽水の湖、東郷湖のほとりに、「汽水空港」という本屋がある。|「本屋になろう」と決めた日/儲からなくても続けるために/「世界に幅と揺らぎあれ」
+539e24ef0469|限られた休みで、できるだけ多くの名所を回る。ところがラオスを訪れた人の多くは、「何をしたか、よく覚えていない。けれど、また行きたい」と言います。|海のない国の、ゆっくりした時間/ルアンパバーン「寺の街は、朝がいちばん早い」
+54d4874f25be|「会社でClaudeを使いたいのですが、何から始めればいいですか」この問いに、私は「まだ全員を招待しないでください」と答えます。|なぜ、Teamプランなのか/まず、全体像をつかむ/席は、Standardから始める
+22e5a8dc4587|一万円で、あなたのための本を選ぶ。北海道の小さな町から、全国へ。北海道砂川市に、全国から申し込みが届く本屋がある。「いわた書店」。|両親が始めた町の本屋/「一万円で本を見繕ってよ」/「選書カルテ」で、その人を知る
+c99f53af3163|自分はスタートアップシーンの人間なので、今の出版・書店業界の変化を見ていると、これからの可能性にワクワクしている。|大型書店が、独立する書店員に出資する/出版・書店業界にも、多様な資本の選択肢を
+39c5913d56a6|職人がいなくなり、畑が荒れ、つくり方を知る人が亡くなってしまえば、その物は消えてしまう。カンボジアの南に、かつて世界の料理人に知られた胡椒の産地がありました。|アンコールの王国と、大きな湖/カンポット・ペッパー「13世紀の記録に残る胡椒」
+50820516838e|今、音楽業界に例えるなら、出版業界の「インディーズシーン」がめちゃくちゃ盛り上がっている。|「出版業界は、本当に衰退しているのか？」/「インディーズからメジャーへ。」
+cc3947db788f|答えではなく、問いを手渡す。大阪の二つの小さな本屋。大阪には、5坪ほどの小さな店で、本を「問い」として届けてきた本屋がある。「toi books」。|閉店した本屋から生まれた本屋/「問い」をくれる本/美術書専門店で学んだこと
+f729f73f88cd|黒いコーヒーが、ぽたり、ぽたりと落ちていきます。コップの底には、白くて甘い練乳がたまっています。落ちきったら、かきまぜて、氷の入ったグラスに注ぐ。|北の大河と、南の大河のあいだ/練乳のコーヒー「牛乳がないから、生まれた味」
+2236c94f4435|在庫を持たなくていいのは、個人出版にとって大きな利点です。ただ、町の本屋さんに置いてもらおうとすると話が変わります。|KDPで出した本を、書店にも置きたい/まずは印刷コストを知る/書店に届ける3つの方法
+9119bb868b6b|たくさんの商品の中で、自分のブランドはどこで思い出してもらえばいいのか。|勝負は「頭の中」で決まる
+4ad815943cf2|思いを言葉と絵にできたら、次に問われるのは、それが本当に売上につながり、続いていくのかです。|著者の原体験「常識を、データで疑う」
+e377b56351c4|ひとつの店で育った目利きが、街に新しい本屋をひらく。京都には、独立系書店の先駆けとされる本屋がある。左京区・一乗寺の「恵文社一乗寺店」だ。|英国の街角のような本屋/本にまつわる、あれこれの店/20年をすごした店から、独立へ
+62aece925b87|銀色と青の細長い缶に、向かい合う2頭の赤い牛。多くの人は、ヨーロッパの会社の飲み物だと思っています。けれど、この飲み物の生まれは、タイです。|大河と稲と、祈りの暮らし/レッドブル「オーストリアで、形を変える」
+f0d9a1ea630e|残したい作品が見えてきたら、次は、それをどんな言葉と絵にするかが問われます。|センスとは「最適化する力」
+a82f7f43cc53|そもそも私たちは何のために働いているのか、という問いです。|著者の原体験「国を追われ、居場所を失った」
+466827c4bb5c|棚を借りた人が、それぞれの店主になる。みんなでつくる「シェア型書店」。本棚のひと区画を月ぎめで借りて、自分の選んだ本を売る。|本屋を旅してきた人がつくった本屋/半分は新刊、半分は「ひと箱店主」/作家がはじめた「反撃の本丸」
+375e76d57a8e|インドネシアでは、金曜日になると、役所でも会社でも、多くの人がろうけつ染めのシャツを着て出かけます。結婚式でも、お葬式でも、赤ちゃんを抱くときにも、同じ染めの布が使われます。|1万を超える島と、香辛料の海/バティック「ろうで描き、染めて、また描く」
+3fd63b555f52|声が出るチームになると、次に問われるのは、そこで生まれた知恵をどう残し、どう広げるかです。|著者の原体験「メーカーの現場から、経営学へ」
+c762e05031ea|ひとりが自信を取り戻しても、チームの中で声を上げられなければ、そのアイデアは外に出てきません。|著者の原体験「よいチームほど、ミスが多かった」
+3235fb17e558|並べる本は、一冊だけ。しぼることで、本と人の出会いを深くする。昭和4年に建てられたビルの1階に、わずか5坪の本屋がある。「森岡書店」。|古書店から、「一冊の本を売る書店」へ/きっかけは、茅場町での展示/毎週、新装開店
+73b11fbdf2cc|「売れている本」ではなく、「誰かが面白いと感じた本」に出会う、小さな本屋。小田原駅から歩いて15分ほど、国道1号線沿いに小さな本屋がある。|ひとり出版社から、地元の本屋へ/自分だけの星座をつくる/大切にしている5つのテーマ
+fa8cfbe002e7|ハンバーガーの世界最大手が国に入ってくると、地元の店は客を取られ、やがて消えていく。ところがフィリピンでは、話が逆です。いちばん人気のハンバーガー店は、赤い服を着た蜂の人形が目印の、地元の店です。|7,641の島と、太平洋を渡った船/ジョリビー「アイスクリーム店から始まった」
+58e433950a71|イベントを「特別な日」にしない。毎日ひらくことで、本屋に通う理由をつくる。下北沢駅の近く、商店街「BONUS TRACK」の2階に、「本屋B&B」がある。|「これからの街の本屋」/毎日イベントをひらく理由/下北沢の再開発とともに
+f31b6915c40b|石油も、鉱山も、広い畑もない。飲み水さえ、自分たちだけでは足りない。そんな小さな島が、世界でも指折りの豊かな国になりました。シンガポールです。|持っていないから、組み立てる/シンガポール航空「空の上の体験を、設計する」
+9f840b78bef6||誕生日にひらいた、地元の本屋/ハワイ島の古本屋で出会った絵本/表紙を隠した「ブラインド本」
+78640c5a028d|最近、noteの運用方法を大きく変えて、仮説検証をしています。今までは、その時々のバイブスで、自分が書きたいことを単発の記事として投稿していました。|まずは、1ページを丁寧に書く。/1ページが集まり、一冊の本になる。/一冊の本が並び、本棚になる。
+7bcb65939a81|老舗と聞くと、その土地の文化を混ぜ物なしに守ってきた店を思い浮かべます。ところが、香港の老舗は違います。イギリス風の紅茶に、缶入りの牛乳を入れる。|港として始まった街/スターフェリー「星の名前の船で、海を渡る」
+d19bb2ae3aac|「本を売る」だけでなく、「本を綴る」まちの本屋へ。75年続くまちの本屋と、新しい独立書店が、道をはさんで向かい合っている。|75年続く「本のオアシス」/町の人たちとはじめた「リノベーション」/「綴る」と「綴じる」
+221bda86a189|台北の街を歩くと、朝から晩まで、どこかで何かを食べている人がいます。夜になると、通りに屋台が並び、湯気と油の香りが立ちこめます。小さな皿に、少しずつ。立ったまま、歩きながら。|島には、何度も外から人が来た/夜市「小さく食べる、毎晩の祭り」
+9194de88f7d4|最近、「ウェルビーイング（Well-being）」という言葉が、ある種の正義のように使われていることに違和感がある。|日本には、すでに『幸福追求権』がある。/誰が主語のウェルビーイングなのか。
+a54b3bc6b2c4|「本を売る」のではなく、「本に没頭する時間」に価値をつくる。静かな住宅街の一角に、「本に没頭できるカフェGoodRack」はある。|3人ではじめた読書カフェ/小さな工夫が、没頭をつくる/本と人をつなぐ「育てる本棚」
+8f186fe343a8|写真で見ると、アジアの街はどこも、屋台と人と熱気にあふれていて、似たように見えます。けれど、実際に訪ねてみると、国ごとにまったく違う顔があります。|3つの地域に分けて見る/稲「同じ一粒から、違う暮らしへ」
+80e9e007a481||大型書店の閉店というニュースの裏側で/ちいさな町本屋が、いま増えている/本屋は「思想」が並ぶ場所である
+0bd7b8ba61c4|ブランドの教科書に出てくるのは、パリの革製品や、ミラノの服や、アメリカの大きな会社がほとんどです。|ヨーロッパ編が残した問い/後から出発して、速く届く/小さいのは、国ではなく、知られ方
+8badbfe6612d|道具を持っても、「自分にはセンスがない」と思っている人は、なかなか手を動かせません。|人はみんな、クリエイティブだった
+a4c6154ffe79|世界は、どんどん同じになっています。どの国の街にも、同じ店があり、同じ服が売られ、同じ飲み物が飲まれています。|小さなものが続くと、世界は豊かになる/続けることが、いちばんむずかしい
+edc5964edb48|チームで言葉がそろったら、次に問われるのは、日々の企画や提案の中身をどう良くしていくかです。|著者の原体験「企画を求められる毎日の中で」
+36004857db63||言葉の意味は、使い方で決まる
+4f4324cbdc8e|売上の土台が見えたら、次に問われるのは、競合とどう違いをつくり、その違いを長く保つかです。|戦略は「静止画」ではなく「動画」
+4316d18d6d75|15の国を巡り、たくさんの会社の話を読んできました。おもしろい話だった。けれど、自分には関係ない。|自分の「土地が与えてくれたもの」は何か/一つ選ぶとしたら、何か
+db640230636a|ビジョンを言葉にできたら、次に問われるのは、その言葉とブランドが、きちんと売上につながっているかどうかです。|ブランドのイメージは、原因ではなく結果
+763f289a4a18|存在意義がつかめたら、次に問われるのは、それをどんな言葉にして、仲間や顧客に手渡すかです。|著者の原体験「理系から、言葉の仕事へ」
+2c6615dfeae6|これで9つの棚をひとめぐりし、いちばん抽象的な最初の棚に戻ってきました。|著者の原体験「英語が先、漢字はあとから」
+6a3431c65e49|何百年も続く焼き物の産地。親から子へ伝える手仕事。きびしい自然の中で磨かれた道具。|外から来たものを、つくり直す/引き算と、余白/長く続けること
+9f75326e46f8|チームが育てた知恵は、どこまで言葉やデータにして、残したり受け渡したりできるのでしょうか。|著者の原体験「化学者は、なぜ哲学者になったのか」
+f651de4178af|手順があっても、それを動かすのは人です。|アイデアより、人とチームが先
+833e0459a992||著者の原体験「小学6年で学校を離れた広告人」
+010082561304|ここまで、15の国を巡ってきました。自転車の国、チョコレートの国、黒いビールの国、コルクの国、神殿の国。カフェの国、ガラスの国、磁器の国、建て直した街の国、ネクタイの国。|外から来たものを、つくり直す/一つを選んで、ほかを手放す
+23e0329a1039||著者の原体験「ジョシュアツリーに気づいた日」
+e9df0c4e745c||ブランディングは、差異化である
+74c032f7f6d8|稼ぎ続ける力が見えてきたら、次に問われるのは、競合とどう差をつけ、その差をどう積み上げていくかです。|値引きは、資産を取り崩す
+10627d4c9593|アイスランドは、北大西洋に浮かぶ島国です。北海道より少し大きな島に、約40万人が暮らしています。日本でいえば、一つの中くらいの市ほどの人口です。木はほとんど生えません。|誰も、助けに来ない/羊の毛のセーター：千年、島で生きてきた羊
+fbb1e37cb09a|ノルウェーは、北欧の西の端、大西洋に面した細長い国です。海岸には、氷河がけずった深い入り江がどこまでも続き、内陸には山と氷河が広がります。|外の空気の中で、生きる/ヘリーハンセン：船乗りが、船乗りのためにつくった
+a1e680b230fb|虎ノ門ヒルズの「グラスロック」に、少し変わった本屋があります。|本を探しに行ったのに、問いを持って帰ってきた。/2階は、問いで編集された『知の森』。
+79174a823c31|最近、noteで記事を書き続ける中で、自分が目指したいものが少しずつ見えてきました。|バズることよりも、信頼を積み重ねること。/バズは一瞬の現象。ブランドは時間の蓄積。
+896adaa3957a||経営は、アート・サイエンス・クラフト
+e973d8d0e17e|会社には「なぜ」がある。|リ・デザイン
+1bb324f11280|フィンランドは、北欧の東の端にある国です。国土の7割以上が森で、湖の数は数えきれません。冬は雪に閉ざされ、夏は夜になっても日が沈みません。|黙っていても、気まずくない国/イッタラ：1932年のコップが、今も台所にある/アアルトの丸椅子：曲げた脚が、3本
+693d9300c2a1|スウェーデンは、北欧でいちばん大きな国です。国土の多くを森と湖が占めています。|多すぎず、少なすぎず/ボルボ：車は、人が運転する
+66238fd890cc|今日から「小さなブランド図書館」を開館します。ここは、ブランドづくりのテクニックだけを集めた本棚ではありません。哲学、美学、言葉、経営、組織、テクノロジー。|著者の原体験「情熱を失った成功者」
+b9598838648b|デンマークは、北欧のいちばん南にある国です。人口は約600万人。冬は長く、暗く、寒い国です。|長い冬を、心地よく過ごす/ロイヤル コペンハーゲン：3本の波は、3つの海峡/ジョージ ジェンセン：彫刻家が、銀をたたいた
+165b0d2f473d|ヘラルボニーさんの事業や活動に対して、さまざまな意見がある。|自分が実現できなかった社会/応援することと、すべてを肯定することは違う
+33a862844d18|クロアチアは、アドリア海に面した、三日月のような形の国です。千を超える島があり、海沿いには、赤い屋根と白い石の古い街が並んでいます。|兵士の首の布が、パリを夢中にさせた/島のレース：針一本で、くもの巣を編む
+6e1d4247ed64|ポーランドは、中欧の北に広がる国です。この巻で取り上げる国の中では、いちばん大きな国です。けれど、その歴史はきびしいものでした。|ワルシャワ：絵を見ながら、街を建て直す/本物とは、何だろう
+18b6dca053b8|話されているハンガリー語は、まわりの国のどの言葉とも似ていません。隣の国の人とさえ、言葉が通じない国です。|言葉の島で、育ったもの/ヘレンド：女王が選んだ、蝶の絵柄/働く人が、会社を持つ
+5ea617c6b536|チェコは、ヨーロッパのちょうど真ん中にある国です。この100年あまりのあいだに、帝国の一部から独立し、占領され、社会主義の国になり、また自由な国に戻りました。|森が、ガラスを育てた/モーゼル：王たちのガラス/バタ：靴の街をつくった会社
+c6044aaf574d|オーストリアの都ウィーンには、古いカフェがたくさんあります。大理石のテーブルに、曲げた木の椅子。コーヒーを一杯頼むと、銀色の盆にのって、水の入ったグラスと一緒に出てきます。|帝国は消えても、作法は残った/トーネット：6つの部品で、世界を変えた椅子
+aa0061981519|ぼくは、フレームワークをつくるのが好きだ。好きすぎて、つくりすぎた。|フレームワーク、つくりすぎ問題/用意するもの/やったこと、ぜんぶ
+50441aacf640|ギリシャは、ヨーロッパの南東の端、地中海に突き出た半島と、たくさんの島々からなる国です。この国には、世界的に有名な会社はあまりありません。|美しいとは、つり合っていること/パルテノン神殿：まっすぐに見せるために、曲げる/オリーブ：何千年も、同じ木から
+728499fa7ad2|ポルトガルは、ヨーロッパのいちばん西の端にある国です。人口は約1,000万人。|海の向こうを思う心/タイル：街そのものが、絵本になった/アモリン：木を切らずに、世界一になる
+0f18bd5f4a74|アイルランドは、ヨーロッパの西の端にある島国です。長いあいだ貧しく、多くの人が仕事を求めて海を渡りました。|語ることが、いちばんの財産だった/ギネス：9,000年の約束/ジェムソン：消えかけて、よみがえった
+69454174fa40|最近、出版社の編集者の方々が、SNSで積極的に発信するようになっています。|出版社は、資金と専門性を投資している/双方がリスクを背負っている
+e9ef5015153a|2020年の元旦に発表された、そごう・西武の企業広告「さ、ひっくり返そう。」が、約7年という時間を経て、再びXで話題になっています。|最後に「やっぱり埋まらなかった溝について。」
+f7945570f351|以前から、一部の広告代理店や広告代理店出身者の発信に違和感を覚えることがあります。それは、自分たちが新しいトレンドを生み、時代を動かしているというスタンスです。|広告賞のための広告、映画賞のための映画。/広告は、誰の作品なのか。
+a28c6aa9e04e|ベルギーは、九州より少し小さい国です。フランス、ドイツ、オランダという大きな国に囲まれ、国の中でも北と南で話す言葉が違います。|広場を囲むのは、職人たちの建物/ノイハウス：薬屋が、チョコレートを変えた
+1a1b65020fb0|オランダは、ヨーロッパの中でも豊かな国の一つです。けれど、アムステルダムの街を歩いても、きらびやかな建物や高級車はあまり目立ちません。|土地は、自分たちでつくった/東インド会社：市民が株を持った、商いの国/「ふつうにしていなさい」
+ed363ff5edd8|石づくりの建物、教会、広場、カフェ。写真で見ると、ヨーロッパの街はどこも似て見えます。|3つの地域に分けて見る/海は、道だった/外から来たものを、つくり直す
+</script>
 <script type="text/plain" id="lib">小さな町本屋めぐり
 n80e9e007a481|1214|12|はじめに
 na54b3bc6b2c4|1215|12|GoodRack（高田馬場）
@@ -584,7 +698,7 @@ function rec(){const a=D.secs.length,av=Math.round(D.n/a),num=D.s.filter(x=>/[0-
 const head=(x='')=>`<div class="top"><h2>${E(D.title)}</h2>${x}</div>`;
 const facts=x=>[...new Set(x.ids.flatMap(i=>D.s[i].t.match(/約?[0-9][0-9,.]*(?:万)?(?:年間|年|人|万人|つ|冊|分|歳|％|%|円|字|件|日|回)(?:以上|ほど)?/g)||[]))].slice(0,4);
 const R={
-now:()=>`<div class="now"><h2>${E(D.title)}</h2>${D.secs.map(x=>(x.h?`<h3>${E(x.h)}</h3>`:'')+para(x)).join('')}</div>`,
+now:()=>`<div class="ctl">${imCtl(curKey())}</div><div class="now">${IMG[curKey()]?`<img class="im0" src="${IMG[curKey()]}" alt="">`:''}<h2>${E(D.title)}</h2>${D.secs.map(x=>(x.h?`<h3>${E(x.h)}</h3>`:'')+para(x)).join('')}</div>`,
 mark(){const m=mk(),c=m.reduce((a,i)=>a+(D.s[i]?.t.length||0),0),f=i=>`<span class="s${m.includes(i)?' on':''}" role="button" tabindex="0" aria-pressed="${m.includes(i)}" data-m="${i}">${T(i)}</span>`;
  return head(`<span>${S.only?`しるし ${NF('mk',m.length)}文・${NF('mkc',c)}字`:`全文 ${NF('mkc',D.n)}字・約${mins(D.n)}分`}</span><div class="seg"><button data-only="1" aria-pressed="${S.only}">しるしだけ</button><button data-only="0" aria-pressed="${!S.only}">全文</button></div>`)+
  `<div class="mark ${S.only?'big':''}">${D.secs.map(x=>{const on=x.ids.filter(i=>m.includes(i));if(S.only&&!on.length)return'';return`<section><h3>${sh(x)}</h3><div class="lines">${S.only?on.map(i=>`<div>${f(i)}</div>`).join(''):para(x,f)}</div></section>`}).join('')||'<p>しるしがありません。「全文」で文を押すと付きます。</p>'}</div>`},
@@ -653,7 +767,7 @@ function pic(z){const cl=h=>h.replace(/ id="[^"]*"/g,''),o=open;open=false;let w
  e.querySelectorAll('.in[data-z]').forEach(x=>{const k=x.dataset.z;x.innerHTML=PV[k]?(()=>{S.mg.p=PV[k];const I=issue();return I.x?`<div class="mc" style="background:#fff">${cover(I)}</div>`:''})():cl(R[k]())});
  open=o;e.querySelectorAll('textarea,.ca,.grip,.rip,.hlb,.ctl,.top button,.seg,.sb,.card div,.row>button,p>button').forEach(x=>x.remove());
  e.querySelectorAll('.top').forEach(x=>{if(!x.textContent.trim())x.remove()});
- if(!PV[z]&&z!='board'){const f=document.createElement('div');f.style.cssText='position:absolute;inset:auto 0 0;height:70px;background:#6bc7b5;color:#111;display:flex;align-items:center;justify-content:space-between;padding:0 44px;font-size:22px;font-weight:700';f.innerHTML=`<span>${z=='mine'?E(my().name||'オリジナル'):V[z].n}</span><span>パブリッシング編集部</span>`;e.append(f)}
+ if(!PV[z]&&z!='board'){const f=document.createElement('div');f.style.cssText='position:absolute;inset:auto 0 0;height:70px;background:var(--ac);color:var(--act);display:flex;align-items:center;justify-content:space-between;padding:0 44px;font-size:22px;font-weight:700';f.innerHTML=`<span>${z=='mine'?E(my().name||'オリジナル'):V[z].n}</span><span>パブリッシング編集部</span>`;e.append(f)}
  return{e,w,h}}
 async function shoot(z){const n=++shN;shB=null;const im=$('shimg'),bt=$('cpi');bt.disabled=true;$('svi').disabled=true;$('shm').textContent='画像をつくっています…';window.Pro?.busy(true);im.removeAttribute('src');im.alt=V[z].n+'の画像';
  try{const{e,w,h}=pic(z),css=[...document.querySelectorAll('style')].map(x=>x.textContent).join('\n').replace(/]]>/g,''),k=PV[z]?1.2:1.5;
@@ -731,17 +845,55 @@ const pad=n=>String(n).padStart(2,'0'),MC=['#fff'];
 function issues(){const G={},w=S.mg.p=='w',D1=S.mg.p=='d';for(const[g,a]of shelves())for(const b of a){if(!/^\d{4}-\d\d-\d\d/.test(b.iso))continue;const[y,m,d]=b.iso.split('-').map(Number);let k,n,big,r;if(w){const t=new Date(y,m-1,d);t.setDate(t.getDate()-(t.getDay()+6)%7);const e=new Date(t);e.setDate(e.getDate()+6);k='w'+t.getFullYear()+pad(t.getMonth()+1)+pad(t.getDate());big=(t.getMonth()+1)+'/'+t.getDate();n=`${t.getFullYear()}年${t.getMonth()+1}月${t.getDate()}日号`;r=`${big}〜${e.getMonth()+1}/${e.getDate()}`}else if(D1){k='d'+y+pad(m)+pad(d);big=m+'/'+d;n=`${y}年${m}月${d}日（${'日月火水木金土'[new Date(y,m-1,d).getDay()]}）`;r=big}else{k='m'+y+pad(m);big=m;n=`${y}年${m}月号`;r=n}
  (G[k]=G[k]||{k,n,big,r,a:[]}).a.push({...b,g})}return Object.values(G).sort((a,b)=>a.k<b.k?1:-1)}
 function issue(){const L=issues(),x=L.find(i=>i.k==S.mg.i)||L.find(i=>i.a.some(b=>b.k==curKey()))||L[0];if(!x)return{L};const on=x.a.filter(b=>!S.mg.off[b.k]).sort((a,b)=>b.l-a.l),lead=on.find(b=>b.k==S.mg.lead[x.k])||on[0];return{L,x,on,lead,c:MC[(L.length-1-L.indexOf(x))%MC.length]}}
-const PN={d:'日刊',w:'週刊',m:'月刊'},nm=()=>S.mg.name[S.mg.p]||PN[S.mg.p]+(S.lib?'マイノート':'チカイケ');
+const PN={d:'日刊',w:'週刊',m:'月刊'},nm=()=>S.mg.name[S.mg.p]||PN[S.mg.p]+(S.me||(S.lib?'マイノート':'チカイケ'));
+const hl2=b=>b.g!='単発のnote'&&/^(DAY|番外編)/.test(b.t)?[b.g,b.t]:hl(b);
 const hl=b=>b.g=='単発のnote'?['',b.t]:/^(はじめに|おわりに|DAY|番外編)/.test(b.t)?[b.t,b.g]:[b.g,b.t];
 const intro=b=>{const k=Object.keys(KEYS).find(x=>KEYS[x]==b.k),t=S.arts[b.k]||(k?$(k).textContent:'');return t?parse(t).s.slice(0,9).map(x=>x.t).join('').slice(0,260):''};
 const vh=(b,c,mx,h)=>{const[x,y]=c?hl(b):[b.g=='単発のnote'?'':b.g,b.t];return`<div class="vh ${c||''}">${x?`<small>${E(x)}</small>`:''}<b${c?` style="font-size:${Math.min(mx,2*h/Math.max(4,[...y].length+1)).toFixed(1)}cqw"`:''}>${E(y)}</b></div>`};
-const cover=I=>{const n=nm(),ot=I.on.filter(b=>b!=I.lead);
- if(S.mg.p=='d'){const t=I.lead?intro(I.lead):'';return`<div class="np${t?'':' nt0'}"><div class="mast"><b>${E(n)}</b><span>${I.x.n}</span></div>${I.lead?vh(I.lead,'top',t?9.4:14.5,66):''}${t?`<p>${E(t)}……</p>`:''}</div>${ot.length?`<div class="cols${ot.length<3?' few':''}">${ot.slice(0,5).map(b=>vh(b)).join('')}</div>`:''}`}
- if(S.mg.p=='w')return`<div class="nm" style="--n:${Math.min(20,88/Math.max(3,n.length))}">${E(n)}</div><div class="dt"><span>${I.x.r}</span><span>全${NF('iss',I.on.length)}本</span></div><div class="cols wk">${I.lead?vh(I.lead,'top',10.5,88):''}${ot.slice(0,5).map(b=>vh(b)).join('')}</div>`;
- return`<div class="big" aria-hidden="true">${I.x.big}</div><div class="nm" style="--n:${Math.min(22,88/Math.max(3,[...n].reduce((a,c)=>a+(c.charCodeAt()<256?.62:1),0)))}">${E(n)}</div><div class="dt"><span>${I.x.n}</span><span>全${NF('iss',I.on.length)}本</span></div>${I.lead?`<div class="ls">巻頭　${E(hl(I.lead)[0])}</div><div class="ld">${E(hl(I.lead)[1])}</div>`:''}<ul>${I.on.filter(b=>b!=I.lead).slice(0,4).map(b=>{const[x,y]=b.g==I.lead?.g&&b.g!='単発のnote'?[b.g,b.t]:hl(b);return`<li>${x?`<small>${E(x)}</small>`:''}${E(y)}</li>`}).join('')}</ul>`};
 const groups=I=>{const G=new Map;for(const b of I.x.a)G.set(b.g,[...(G.get(b.g)||[]),b]);return[...G].map(([g,a])=>[g=='単発のnote'?'読みもの':'連載　'+g,a])};
+const NB=Object.fromEntries($('nb').textContent.trim().split('\n').map(l=>{const[k,s,h]=l.split('|');return['n'+k,{s,h:h?h.split('/'):[]}]}));
+/* 記事の要点：本文があれば書き出し、なければ手元の要約 */
+const gist=b=>{const k=Object.keys(KEYS).find(x=>KEYS[x]==b.k),t=S.arts[b.k]||(k?$(k).textContent:''),n=NB[b.k]||{s:'',h:[]};if(!t)return n;const p=parse(t);return{s:p.s.slice(0,12).map(x=>x.t.trim()).join('').slice(0,320),h:n.h.length?n.h:p.secs.map(x=>x.h).filter(Boolean).slice(0,3)}};
+/* 表紙の組版：単位はすべて表紙の幅の1%（cqw） */
+const cw=t=>[...t].reduce((a,c)=>a+(/[\x20-\x7e]/.test(c)?.58:1),0),sent=t=>t.match(/[^。！？]+(?:[。！？]+[」』）]?|$)/g)||[];
+const flowIn=(t,L,W,f,lh)=>Math.ceil(cw(t)/Math.max(1,Math.floor(L/f)-.7))*f*lh<=W;
+/* 本文を枠（行の長さL×行の並ぶ幅W）ちょうどに組む。入らない分は文の切れ目で落とす */
+const txb=(t,L,W,mn,mx,v=1)=>{if(!t||W<mn*1.6)return'';const a=sent(t);while(a.length>1&&!flowIn(a.join(''),L,W,mn,1.62))a.pop();let s=a.join('');if(!flowIn(s,L,W,mn,1.62)){const n=Math.floor(W/(mn*1.62))*(Math.floor(L/mn)-.7)-2;if(n<14)return'';s=[...s].slice(0,Math.floor(n)).join('')+'……'}
+ let f=mx;while(f>mn&&!flowIn(s,L,W,f,1.62))f-=.05;const n=Math.ceil(cw(s)/Math.max(1,Math.floor(L/f)-.7)),lh=Math.min(2.4,Math.max(1.62,W/(n*f)));return`<p class="${v?'v':''}" style="font-size:${f.toFixed(2)}cqw;line-height:${lh.toFixed(2)};${v?'height':'width'}:${L}cqw">${tcy(s)}</p>`};
+/* 見出しを、行数を変えながら一番大きく組む */
+const hdl=(t,L,W,mx,v=1,mn=2.6)=>{const n=cw(t);let b=[0,1];for(let l=1;l<6;l++){const f=Math.min(mx,L/(l>1?n/l+.9:n+.15),W/(l*1.2));if(f>b[0]+.25)b=[f,l]}const f=Math.max(mn,b[0]);return{w:Math.min(W,f*1.2*b[1]),h:`<b class="hd1 ${v?'v':''}" style="font-size:${f.toFixed(2)}cqw;${v?'height':'width'}:${L}cqw">${tcy(t)}</b>`}};
+const kick=(t,v=1,f=2.7)=>t?`<small class="kk ${v?'v':''}" style="font-size:${f}cqw">${tcy(t)}</small>`:'';
+const bxf=(x,y,w,h,c,s='')=>`<div class="bxx" style="left:${x}cqw;top:${y}cqw;width:${w}cqw;height:${h}cqw;${s}">${c}</div>`;
+/* 縦組みの記事ひとつ：右から 見出しラベル→題→本文 */
+const sty=(b,x,y,w,h,mx,mn=2.6,bm=4.4,share=.5,im=0)=>{const[k,t]=hl2(b),g=gist(b),kw=k?5:0,H=hdl(t,h,g.s||im&&IMG[b.k]?Math.max(6,(w-kw)*share):w-kw,mx),r=w-kw-H.w-2.4;const pi=im&&IMG[b.k];if(pi)return bxf(x,y,w,h,kick(k)+H.h+`<div style="flex:1 1 0;display:grid;grid-template-rows:${g.s?h*.56:h}cqw 1fr;gap:2cqw"><i class="im" style="background-image:url(${pi})"></i>${txb(g.s,h*.44-2.2,w-kw-H.w-2.4,mn,bm)}</div>`,'display:flex;flex-direction:row-reverse;gap:1.2cqw');return bxf(x,y,w,h,kick(k)+H.h+txb(g.s,h,r,mn,bm),'display:flex;flex-direction:row-reverse;justify-content:flex-start;gap:1.2cqw')};
+const cover=I=>`<div class="cin">${cov0(I)}</div>`;
+const cov0=I=>{const n=nm(),ot=I.on.filter(b=>b!=I.lead),L=I.lead,m=S.mg.p,r=[];if(!L)return bxf(0,0,100,20,`<b class="hd1" style="font-size:9cqw">${E(n)}</b>`);
+ const ln=(y,w=.5)=>`<i class="ln" style="top:${y}cqw;height:${w}cqw"></i>`,ns=I.on.length;
+ if(m=='d'){const lg=gist(L),k=Math.min(3,ot.length),dm=I.x.big,wd=(I.x.n.match(/（(.)）/)||[])[1]||'';
+  r.push(bxf(81,0,19,61,`<b class="v" style="font-size:${Math.min(12.4,55/cw(n)).toFixed(1)}cqw">${E(n)}</b>`,'background:var(--ink);color:var(--paper);display:grid;place-items:center'));
+  r.push(bxf(81,62.5,19,17,`<b class="num" style="font-size:${dm.length>4?8.6:10}cqw">${dm}</b><span style="font-size:3cqw;font-weight:700">${wd?wd+'曜日　':''}${ns}本</span>`,'display:grid;place-content:center;justify-items:center;border-block:.5cqw solid var(--ink)'));
+  const tall=!k&&!lg.h.length,H0=tall?137:79.5;r.push(sty(L,0,0,78.5,H0,lg.s||IMG[L.k]?15.5:19,3,5.6,IMG[L.k]?.4:.5,1));if(tall)return r.join('');
+  r.push(ln(82.5,.9),ln(84.1,.25));const y=87,h=50.5;
+  if(!k)r.push(...lg.h.slice(0,3).map((t,i,a)=>{const w=(100-(a.length-1)*4)/a.length,x=100-(i+1)*w-i*4;return bxf(x,y,w,h,`<b class="num" style="font-size:9cqw">${i+1}</b>`+hdl(t,h-12,w,Math.min(9,w*.42)).h,'display:flex;flex-direction:column;align-items:flex-end;gap:2cqw')+(i?`<i class="vl" style="left:${x+w+2}cqw;top:${y}cqw;height:${h}cqw"></i>`:'')}));
+  else{const rest=ot.slice(k),h2=rest.length?h-7:h,w=(100-(k-1)*4)/k,wide=k==1&&gist(ot[0]).h.length;ot.slice(0,k).forEach((b,i)=>{const x=100-(i+1)*w-i*4;if(wide){r.push(sty(b,34,y,66,h2,10,2.8,3.9,.44),`<i class="vl" style="left:31.5cqw;top:${y}cqw;height:${h2}cqw"></i>`,bxf(0,y,29,h2,`<small class="kk" style="font-size:2.7cqw">この記事の中身</small>`+gist(b).h.slice(0,3).map(t=>`<b class="li">${tcy(t)}</b>`).join(''),'display:flex;flex-direction:column;justify-content:space-between'))}
+    else r.push(sty(b,x,y,w,h2,k==2?8.6:7,2.6,3.7,.46));if(i)r.push(`<i class="vl" style="left:${x+w+2}cqw;top:${y}cqw;height:${h2}cqw"></i>`)});
+   if(rest.length)r.push(ln(y+h2+1.6,.25),bxf(0,y+h2+3,100,4,`<span class="one">ほか　${rest.map(b=>E(hl2(b)[1])).join('　／　')}</span>`))}
+  return r.join('')}
+ if(m=='w'){const k=Math.min(3,ot.length),rest=ot.slice(k);
+  r.push(`<div class="bxx bnd" style="height:32.6cqw"></div>`,bxf(0,0,100,22,`<b class="nmw" style="font-size:${Math.min(21,100/cw(n)).toFixed(1)}cqw">${E(n)}</b>`,'color:var(--paper);display:grid;align-content:center;justify-content:center'));
+  r.push(bxf(0,26.8,100,6,`<b class="num" style="font-size:5.6cqw">${I.x.r.replace('〜',' – ')}</b><span>${E(I.x.n)}　全${NF('iss',ns)}本</span>`,'display:flex;justify-content:space-between;align-items:center;font-size:3cqw;font-weight:700'),ln(33.6,.5));
+  const has=ot.length,h1=has?51:100;r.push(sty(L,0,37,100,h1,has?14.5:20,3,5.6,IMG[L.k]?.4:.52,1));if(!has)return r.join('');
+  const y=37+h1+4.5,h=138-y-(rest.length?8.5:0),w=(100-(k-1)*4)/k;r.push(ln(y-2.6,.9));ot.slice(0,k).forEach((b,i)=>{const x=100-(i+1)*w-i*4;r.push(sty(b,x,y,w,h,k==3?6.6:8.6,2.6,3.7,.45));if(i)r.push(`<i class="vl" style="left:${x+w+2}cqw;top:${y}cqw;height:${h}cqw"></i>`)});
+  if(rest.length)r.push(bxf(0,y+h+2.4,100,6.4,`<span class="two">${rest.map(b=>E(hl2(b)[1])).join('　／　')}</span>`,'background:var(--ink);color:var(--paper);padding:0 2cqw;display:grid;align-items:center'));
+  return r.join('')}
+ const[lk,lt]=hl(L),lg=gist(L),gs=groups(I).map(([g,a])=>[g.replace(/^連載　/,''),a.filter(b=>!S.mg.off[b.k])]).filter(x=>x[1].length).sort((a,b)=>b[1].length-a[1].length),gn=gs.slice(0,gs.length>4?6:4),rw=Math.ceil(gn.length/2);
+ r.push(bxf(0,0,100,17,`<b class="nmm" style="font-size:${Math.min(17,94/cw(n)).toFixed(1)}cqw">${E(n)}</b>`,'display:grid;align-content:center;justify-content:center'),ln(18.4,.9),bxf(0,20.2,100,5,`<span>${E(I.x.n)}</span><span>全${NF('iss',ns)}本</span>`,'display:flex;justify-content:space-between;align-items:center;font-size:3cqw;font-weight:700'),ln(26,.25));
+ r.push(IMG[L.k]?bxf(0,29,46,50,`<b class="num" style="font-size:17cqw;line-height:1.1;background:var(--ac);color:var(--act);padding:1cqw 2.4cqw">${I.x.big}</b>`,`display:grid;place-items:end start;background:center/cover url(${IMG[L.k]})`):bxf(0,29,46,50,`<b class="num" style="font-size:${I.x.big.length>1?45:56}cqw;line-height:1">${I.x.big}</b>`,'display:grid;place-items:center;background:var(--ac);color:var(--act)'));
+ const TH=hdl(lt,51,27,9.4,0);r.push(bxf(49,29,51,50,`<small class="kk" style="font-size:2.7cqw">巻頭${lk?'　'+E(lk):''}</small>${TH.h}${txb(lg.s,51,50-TH.w-8.6,2.5,3.6,0)}`,'display:flex;flex-direction:column;gap:2cqw;align-items:flex-start'));
+ const y=84,h=(139-y-(rw-1)*1.2)/rw;r.push(ln(81.6,.9));gn.forEach(([g,a],i)=>{const one=gn.length==1,w=one?100:48,x=(i%2)*52,yy=y+Math.floor(i/2)*(h+1.2),f=Math.min(4.2,(w-14)/cw(g)),tt=[...a].sort((p,q)=>q.l-p.l).map(b=>b.t).join('／');let tf=4.2;while(tf>2.5&&Math.ceil(cw(tt)/(w/tf-1.2))*tf*1.6>h-8)tf-=.05;const ls=Math.max(1,Math.floor((h-7.9)/(tf*1.6)));r.push(bxf(x,yy,w,h,`<div class="gh1"><b style="font-size:${Math.max(2.7,f).toFixed(2)}cqw">${E(g)}</b><i class="num">${a.length}</i></div><p class="tt" style="-webkit-line-clamp:${ls};font-size:${tf.toFixed(2)}cqw;line-height:1.6;max-height:${(ls*tf*1.6+.1).toFixed(1)}cqw">${E(tt)}</p>`))});
+ return r.join('')};
 R.day=()=>{S.mg.p='d';return mag()};R.wek=()=>{S.mg.p='w';return mag()};R.mon=()=>{S.mg.p='m';return mag()};
-const mag=()=>{const I=issue();if(!I.x)return'<p>日付のある記事がまだありません。</p>';return`<div class="ctl"><div class="seg">${[['day','d'],['wek','w'],['mon','m']].map(([v,k])=>`<button data-v="${v}" aria-pressed="${S.mg.p==k}">${PN[k]}</button>`).join('')}</div><label>誌名 <input type="text" id="mname" maxlength="16" value="${E(nm())}"></label><button class="btn" id="mcopy">まとめ記事の文をコピー</button></div>
+const mag=()=>{const I=issue();if(!I.x)return'<p>日付のある記事がまだありません。</p>';return`<div class="ctl"><div class="seg">${[['day','d'],['wek','w'],['mon','m']].map(([v,k])=>`<button data-v="${v}" aria-pressed="${S.mg.p==k}">${PN[k]}</button>`).join('')}</div><label>誌名 <input type="text" id="mname" maxlength="16" value="${E(nm())}"></label>${I.lead?imCtl(I.lead.k):''}<button class="btn" id="mcopy">まとめ記事の文をコピー</button></div>
 <div class="rack" aria-label="バックナンバー">${I.L.map((x,i)=>`<button data-iss="${x.k}" id="i${x.k}" aria-pressed="${x==I.x}" style="background:${MC[(I.L.length-1-i)%MC.length]}"><span>${x.n}</span><b>${x.big}</b><span>${x.a.length}本</span></button>`).join('')}</div>
 <div class="issue"><div><div class="mc" id="mcov" style="background:${I.c}">${cover(I)}</div>${big(S.view)}</div><div class="toc">${!S.lib&&/^m202611|^w20261123/.test(I.x.k)?'<p>手元の一覧が11月25日からなので、この号は途中からの分だけです。</p>':''}${groups(I).map(([g,a])=>`<h3>${E(g)}</h3>${a.map(b=>`<div class="ar ${S.mg.off[b.k]?'off':''}"><span>${+b.iso.slice(5,7)}/${+b.iso.slice(8,10)}</span><a href="https://note.com/${b.u}/n/${encodeURIComponent(b.k)}">${E(b.t)}</a><button data-lead="${E(b.k)}" id="l${E(b.k)}" aria-pressed="${b.k==I.lead?.k}">巻頭</button><button data-off="${E(b.k)}" id="o${E(b.k)}">${S.mg.off[b.k]?'戻す':'外す'}</button></div>`).join('')}`).join('')}<h3>編集後記</h3><textarea id="med" aria-label="編集後記" placeholder="この号をふり返って、ひとこと">${E(S.mg.ed[I.x.k]||'')}</textarea></div></div>`};
 function magText(){const I=issue(),u=b=>`${b.t}\nhttps://note.com/${b.u}/n/${b.k}`;return`${nm()} ${I.x.n}\n\n${I.lead?'■ 巻頭\n'+u(I.lead)+'\n\n':''}${groups(I).map(([g,a])=>[g,a.filter(b=>!S.mg.off[b.k]&&b!==I.lead&&b.k!=I.lead?.k)]).filter(x=>x[1].length).map(([g,a])=>'■ '+g+'\n'+a.map(u).join('\n\n')).join('\n\n')}${S.mg.ed[I.x.k]?'\n\n■ 編集後記\n'+S.mg.ed[I.x.k]:''}`}
@@ -777,9 +929,9 @@ function draw(){window.Pro?.before();const f=document.activeElement,fid=f?.id,fm
  {const n=$('tabs'),c=$('t-'+S.view);n.scrollLeft=c.offsetLeft-n.offsetLeft-40}$('stage').classList.toggle('wall',S.view=='flow');$('stage').innerHTML=`<div class="fr"><b>${S.view=='mine'?E(my().name||'オリジナル'):V[S.view].n}<small>${DS[S.view]}</small></b><button class="btn sb" id="sh">${IC}シェアする</button></div>`+R[S.view]()+(/board|day|wek|mon/.test(S.view)?'':big(S.view));$('stage').classList.toggle('desk',S.view=='bind');$('stage').classList.toggle('bdst',S.view=='board');if(S.view=='board')minis();if(/flow|board/.test(S.view))fill();if(S.view=='bind')bind();if(S.view=='prop')gz();const v=V[S.view];
  $('whyin').innerHTML=v.t?`<h2>${v.t}</h2><div><h3>見せ方</h3><p>${v.a}</p></div><div><h3>体験の変化</h3><p>${v.u}</p></div><div><h3>気をつけること</h3><p>${v.c}</p></div>${S.view==r?`<p style="grid-column:1/-1"><b>この記事にすすめる理由：</b>${w}</p>`:''}<button class="btn" id="cp">提案文をコピー</button>`
  :`<h2>この記事には「${V[r].n}」をすすめます</h2><p style="grid-column:1/-1">${w}</p><button class="btn" data-go="${r}">「${V[r].n}」で見る</button>`;
- (fm!=null?document.querySelector(`[data-m="${fm}"]`):fid?$(fid):null)?.focus({preventScroll:true});save();window.Pro?.after(Pub.state())}
+ (fm!=null?document.querySelector(`[data-m="${fm}"]`):fid?$(fid):null)?.focus({preventScroll:true});save();mine0();window.Pro?.after(Pub.state());dispatchEvent(new Event('me:draw'))}
 window.Pub={state(){const K=Object.keys(V).filter(k=>k!='board'&&k!='prop'),i=K.indexOf(S.view),n=K.length,p=K[i<0?n-1:(i-1+n)%n],q=K[i<0?0:(i+1)%n];return{view:S.view,src:S.src,name:S.view=='mine'&&my().name||V[S.view].n,prev:p,next:q,prevName:V[p].n,nextName:V[q].n}},go:v=>{go(v);const t=$('tabs').getBoundingClientRect().top;if(t<0)scrollTo({top:scrollY+t-8,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})},share:()=>share(S.view),
- move(a,b){const o=[...ord()];o.splice(b,0,...o.splice(a,1));S.order[S.src]=o;draw()},note(i,z){if(S.nt[i]&&V[z]){S.nt[i].z=z;draw()}},ready(){if(S.view=='prop')gz()},latest:n=>shelves().flatMap(g=>g[1].map(b=>({...b,g:g[0]}))).sort((a,b)=>a.iso<b.iso?1:-1).slice(0,n),days(n){const q=S.mg.p;S.mg.p='d';const L=issues().slice(0,n);S.mg.p=q;return L},cover(p,k){const q=S.mg.p,i=S.mg.i;S.mg.p=p;S.mg.i=k||'';const h=cover(issue());S.mg.p=q;S.mg.i=i;return h},issue(v,k){S.mg.i=k;go(v)}};
+ move(a,b){const o=[...ord()];o.splice(b,0,...o.splice(a,1));S.order[S.src]=o;draw()},note(i,z){if(S.nt[i]&&V[z]){S.nt[i].z=z;draw()}},ready(){if(S.view=='prop')gz()},latest:n=>shelves().flatMap(g=>g[1].map(b=>({...b,g:g[0]}))).sort((a,b)=>a.iso<b.iso?1:-1).slice(0,n),days(n){const q=S.mg.p;S.mg.p='d';const L=issues().slice(0,n);S.mg.p=q;return L},cover(p,k){const q=S.mg.p,i=S.mg.i;S.mg.p=p;S.mg.i=k||'';const h=cover(issue());S.mg.p=q;S.mg.i=i;return h},issue(v,k){S.mg.i=k;go(v)},img:k=>IMG[k]};
 const gz=()=>{const v=pv(base()),q=PF.filter(([k])=>!/sub|copy/.test(k)),d=q.filter(([k])=>v[k].trim()).length;window.Pro?.gauge(Math.round(d/q.length*100))};
 function go(v){S.view=v;S.hc=null;draw();try{location.hash=v}catch(e){}}
 const copy=(b,t)=>{const o=b.textContent;navigator.clipboard.writeText(t).then(()=>b.textContent='コピーしました',()=>b.textContent='コピーできませんでした').then(()=>setTimeout(()=>b.textContent=o,1600))};
@@ -833,8 +985,65 @@ $('pick').onchange=e=>{S.src=e.target.value;if(/shelf|flow|mon|wek|day/.test(S.v
 $('stage').addEventListener('input',e=>{const x=e.target.dataset;if(x.pl){S.pl[x.pl]=e.target.value;save()}if(x.pp){const b=base();S.pp=S.pp||{};(S.pp[b.id]=S.pp[b.id]||{})[x.pp]=e.target.value;const v=pv(b);$('ppaper').innerHTML=paper(v);$('pleft').textContent=left(PF.filter(([k])=>!v[k].trim()&&!/sub|copy/.test(k)).length);gz();save()}if(x.nt!=null){S.nt[x.nt].t=e.target.value;save()}const k=x.memo;if(k!=null){(S.memo[S.src]=S.memo[S.src]||{})[k]=e.target.value;save()}});
 $('txt').addEventListener('paste',e=>{const o=htmlText(e.clipboardData.getData('text/html'));if(!o)return;e.preventDefault();e.target.setRangeText(o,e.target.selectionStart,e.target.selectionEnd,'end')});
 $('bm').textContent=$('bmc').textContent;
+/* マイページ：名前・色・写真。すべてこのブラウザの中だけに保存する */
+document.head.append(Object.assign(document.createElement('style'),{id:'thm'}));
+const S00=JSON.stringify(S),DEFC='#6bc7b5',TINT=0,COLS=[['赤','#d5141d'],['朱','#e8491d'],['黄','#f5c400'],['緑','#1f7a4d'],['青緑','#6bc7b5'],['青','#1d4ed8'],['紫','#6d3fc0'],['黒','#111111']];
+const rgb=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),lum=c=>{const[r,g,b]=rgb(c).map(v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*r+.7152*g+.0722*b},cr=(a,b)=>{const x=lum(a)+.05,y=lum(b)+.05;return x>y?x/y:y/x},mix=(c,k)=>'#'+rgb(c).map(v=>Math.round(v*k+255*(1-k)).toString(16).padStart(2,'0')).join('');
+function theme(){const c=/^#[0-9a-f]{6}$/i.test(S.col||'')?S.col:DEFC,act=cr(c,'#ffffff')>=4?'#fff':'#111',ink=cr(c,'#ededeb')>=3.6?c:'#111111';$('thm').textContent=c==DEFC?'':`:root{--ac:${c};--act:${act};--mk:${mix(c,.2)}${TINT?`;--on:${ink};--ink:${ink};--y:${ink};--red:${ink};--rule:${mix(ink,.28)}`:''}}`;
+ $('cols').innerHTML=COLS.map(([n,x])=>`<button type="button" data-col="${x}" id="col${x.slice(1)}" aria-pressed="${x==c}" aria-label="${n}" title="${n}" style="background:${x}"></button>`).join('')+`<label title="好きな色" aria-pressed="${!COLS.some(x=>x[1]==c)}"><input type="color" id="colx" value="${c}" aria-label="好きな色をえらぶ"></label>`}
+const IMG={},DBN=KEY+'-img',idb=()=>new Promise((a,b)=>{const q=indexedDB.open(DBN,1);q.onupgradeneeded=()=>q.result.createObjectStore('i');q.onsuccess=()=>a(q.result);q.onerror=b}),ipt=async(k,v)=>{const d=await idb();await new Promise((a,b)=>{const t=d.transaction('i','readwrite'),o=t.objectStore('i');v?o.put(v,k):k?o.delete(k):o.clear();t.oncomplete=a;t.onerror=t.onabort=b});d.close()};
+const iall=async()=>{try{const d=await idb(),o=d.transaction('i').objectStore('i');await new Promise((a,b)=>{const c=o.openCursor();c.onsuccess=()=>{const x=c.result;if(!x)return a();IMG[x.key]=x.value;x.continue()};c.onerror=b});d.close();if(Object.keys(IMG).length)draw()}catch(e){}};
+const shrink=async f=>{const u=URL.createObjectURL(f);try{const i=new Image;i.src=u;await i.decode();const k=Math.min(1,1400/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.84)}finally{URL.revokeObjectURL(u)}};
+async function setImg(k,f){let d;try{d=await shrink(f)}catch(e){return imsg('この画像は読み込めませんでした。JPEGかPNGでお試しください。')}IMG[k]=d;draw();try{await ipt(k,d);imsg('')}catch(e){imsg('写真を表示しましたが、このブラウザには保存できませんでした。ページを閉じると消えます。')}}
+const delImg=k=>{delete IMG[k];ipt(k).catch(()=>{});draw()},imsg=t=>{const e=$('immsg');if(e)e.textContent=t;else $('dvm').textContent=t};
+const imCtl=k=>`<label class="btn l"><input type="file" accept="image/*" class="fi" data-img="${E(k)}">${IMG[k]?'写真を替える':'写真を入れる'}</label>${IMG[k]?`<button type="button" class="btn l" data-imx="${E(k)}">写真を外す</button>`:''}<span id="immsg" role="status"></span>`;
+function mine0(){const e=$('mph'),n=$('mpname');e.classList.toggle('on',!!IMG.me);e.style.backgroundImage=IMG.me?`url(${IMG.me})`:'';e.querySelector('span').innerHTML=IMG.me?'替える':'写真を<br>入れる';if(document.activeElement!=n)n.value=S.me||'';const q=S.mg.p;S.mg.p='d';const d=issues().length;S.mg.p=q;$('mps').innerHTML=[['記事',shelves().reduce((a,x)=>a+x[1].length,0)],['本文入り',Object.keys(S.arts).length+(S.lib?0:Object.keys(KEYS).length)],['日刊の号',d]].map(([t,v])=>`<div><dt>${t}</dt><dd>${v}</dd></div>`).join('');theme()}
+$('mpname').addEventListener('input',e=>{S.me=e.target.value.trim();draw()});
+document.addEventListener('change',e=>{const t=e.target,f=t.files?.[0];if(t.id=='colx'){document.documentElement.style.removeProperty('--ac');S.col=t.value;draw()}else if(!f)return;else if(t.id=='mpi')setImg('me',f);else if(t.dataset.img)setImg(t.dataset.img,f);else if(t.id=='dvi')f.text().then(bring);t.value=t.type=='file'?'':t.value});
+$('mpd').onclick=e=>{e.preventDefault();$('dv').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+$('cols').addEventListener('input',e=>{if(e.target.id=='colx')document.documentElement.style.setProperty('--ac',e.target.value)});
+$('dvx').onclick=async()=>{const b=new Blob([JSON.stringify({app:'publishing',v:1,S,IMG})],{type:'application/json'});try{await dl.save({filename:'publishing-data.json',data:b});$('dvm').textContent='書き出しました。名前や原稿が入ったファイルなので、人に渡さず保管してください。'}catch(e){$('dvm').textContent='書き出しませんでした。'}};
+function bring(t){let o;try{o=JSON.parse(t)}catch(e){}if(o?.app!='publishing'||typeof o.S!='object')return $('dvm').textContent='このファイルは読み込めませんでした。「データを書き出す」でつくったファイルを選んでください。';
+ for(const k in IMG)delete IMG[k];ipt().catch(()=>{}).then(()=>{for(const k in o.IMG||{})if(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(o.IMG[k])){IMG[k]=o.IMG[k];ipt(k,IMG[k]).catch(()=>{})}S=JSON.parse(S00);boot({S:o.S});$('dvm').textContent='読み込みました。'})}
+let armed=0;$('dvd').onclick=e=>{const b=e.currentTarget;if(!armed){armed=1;b.textContent='もう一度押すと、すべて消えます';$('dvm').textContent='名前・原稿・写真・付箋・メモ・企画書が消えます。元に戻せません。';setTimeout(()=>{if(armed){armed=0;b.textContent='すべて消す';$('dvm').textContent=''}},6000);return}
+ armed=0;b.textContent='すべて消す';for(const k in IMG)delete IMG[k];ipt().catch(()=>{});S=JSON.parse(S00);boot({S:{}});try{localStorage.removeItem(KEY)}catch(e){}$('dvm').textContent='すべて消しました。'};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-col],[data-imx]');if(!b)return;if(b.dataset.col){S.col=b.dataset.col;draw()}else delImg(b.dataset.imx)});
 const boot=x=>{let o=x&&x.S;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(o)S={...S,...o};S.st=S.st||{};S.nt=S.nt||[];S.pl=S.pl||{};S.arts=S.arts||{};if(S.own&&!S.arts.own)S.arts.own=S.own;S.own='';if(S.view=='mag')S.view='mon';if(S.st?.mag){S.st.mon=S.st.mag;delete S.st.mag}(S.nt||[]).forEach(n=>{if(n.z=='mag')n.z='mon'});if(!S.f3){S.view='board';S.f3=1}if(!V[S.view])S.view='board';if(!KEYS[S.src]&&!S.arts[S.src])S.src='a1';if(!x?.S)route();if(x?.txt){$('txt').value=x.txt;$('io').hidden=false}draw()};
-const H=window.claude?.hot;H?.snapshot?.(()=>({S,txt:$('txt').value}));H?.ready?H.ready(boot):boot(H?.data);
+const H=window.claude?.hot;H?.snapshot?.(()=>({S,txt:$('txt').value}));H?.ready?H.ready(boot):boot(H?.data);iall();
 }</script>
+<style>
+/* 表紙：明朝の見出し×極太ゴシックの誌名、詰め組み */
+.mc{padding:0;display:block}.mc>*{position:absolute}.mc .bxx{overflow:hidden;}.mc{container-type:normal}.cin{inset:5%;container-type:size}.cin>*{position:absolute}
+.mc .v{writing-mode:vertical-rl}.mc .num{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;font-style:normal;line-height:1.1;letter-spacing:0}
+.mc .hd1{display:block;flex:none;font-family:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;font-weight:800;line-height:1.2;word-break:normal;line-break:strict;font-feature-settings:"palt","vpal"}
+.mc p{flex:none;margin:0;font-family:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;font-weight:500;color:#191414;text-align:justify;line-break:strict}
+.mc .kk{flex:none;align-self:flex-start;display:block;background:var(--ink);color:var(--paper);font-weight:700;line-height:1.35;padding:.5cqw 1.1cqw;max-width:100%;max-height:100%;white-space:nowrap;overflow:hidden}.mc .kk.v{padding:1.1cqw .5cqw}
+.mc .ln,.mc .vl{display:block;background:var(--ink)}.mc .ln{left:0;width:100cqw}.mc .vl{width:.25cqw}
+.mc .bnd{left:-7cqw;top:-8cqw;width:114cqw;background:var(--ink)}.mc .nmw{font-weight:900;line-height:1;white-space:nowrap;letter-spacing:-.05em;font-feature-settings:"palt"}.mc .nmm{font-family:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;font-weight:800;line-height:1;white-space:nowrap;letter-spacing:-.02em}
+.mc .bxx>b.v:not(.hd1){line-height:1;font-weight:900;white-space:nowrap}
+.mc .one{display:block;font-size:2.7cqw;font-weight:700;line-height:4cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mc .two{display:block;font-size:2.7cqw;font-weight:700;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc .li{display:block;font-family:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;font-size:3.6cqw;line-height:1.45;font-weight:800;border-top:.25cqw solid var(--ink);padding-top:1.6cqw}
+.mc .gh1{display:flex;align-items:baseline;justify-content:space-between;gap:2cqw;border-bottom:.25cqw solid var(--ink);line-height:1.3;padding-bottom:.6cqw}.mc .gh1 b{font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mc .gh1 .num{font-size:5.4cqw;line-height:1}
+.mc .tt{font-family:inherit;margin-top:1.2cqw;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;text-align:start}
+/* ぬるっとしたボタン：カーソルの位置からインクが広がる */
+:root{--goo:cubic-bezier(.22,1,.36,1)}
+:is(.btn,.shs a,.dec button,.ar button,.rack button,.card div button,#tabs button,.seg button,.dock button,#dc){position:relative;overflow:hidden;isolation:isolate;-webkit-tap-highlight-color:transparent;transition:color .45s var(--goo),background-color .5s var(--goo),border-color .5s var(--goo),box-shadow .5s var(--goo),padding .5s var(--goo)}
+:is(.btn,.shs a,.dec button,.ar button,.rack button,.card div button,#tabs button,.seg button,.dock button,#dc)::before{content:"";position:absolute;z-index:-1;left:calc(var(--mx,50)*1%);top:calc(var(--my,50)*1%);width:calc(var(--md,300)*1px);height:calc(var(--md,300)*1px);margin:calc(var(--md,300)*-.5px) 0 0 calc(var(--md,300)*-.5px);border-radius:50%;background:var(--hv,var(--mk));scale:0;transition:scale .75s var(--goo);pointer-events:none}
+.btn,.shs a{--hv:var(--ink);--hc:var(--paper)}.btn:not(.l,.sb){--hv:var(--ac);--hc:var(--act)}#tabs button,.seg button{--hv:var(--mk)}#dc{--hv:var(--ink);--hc:var(--paper)}
+@media(hover:hover){:is(.btn,.shs a,.dec button,.ar button,.rack button,.card div button,#dc):hover:not(:disabled)::before,:is(#tabs,.seg) button:hover:not([aria-pressed=true])::before,.dock button:not(.main):hover::before{scale:1}:is(.btn,.shs a,#dc):hover:not(:disabled){color:var(--hc)}.btn:hover:not(:disabled){box-shadow:0 8px 22px -8px #0006}.btn svg{transition:translate .5s var(--goo)}.btn.sb:hover svg{translate:0 -3px}}
+.pic .btn::before,.mini .btn::before{display:none}
+.fi{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}label:has(.fi:focus-visible){outline:3px solid var(--ink);outline-offset:2px}label.btn{display:inline-grid;place-items:center;cursor:pointer}
+.mpg{display:flex;flex-wrap:wrap;border:2px solid var(--ink);background:var(--paper);color:var(--ink);margin:14px 0 6px}.mpg>*{padding:12px 16px;border-right:2px solid var(--ink)}.mpg>:last-child{border-right:0}.mpg small{display:block;font-size:13px;font-weight:700;line-height:1.4}
+.mph{width:92px;padding:0!important;display:grid;place-items:center;text-align:center;font-size:13px;font-weight:700;line-height:1.4;cursor:pointer;background:var(--mk) center/cover;color:#111;min-height:92px;position:relative}.mph.on span{position:absolute;inset:auto 0 0;background:#111c;color:#fff;font-size:12px;opacity:0;transition:opacity .4s}.mph.on:hover span,.mph.on:focus-within span{opacity:1}
+.mpn{flex:1 1 230px}.mpn>div{display:flex;align-items:baseline;gap:6px;margin-top:4px}.mpn b{font-size:22px;font-weight:900;white-space:nowrap}#mpname{width:6.4em;border:0;border-bottom:2px solid var(--ink);background:none;font-size:22px;font-weight:900;padding:2px 0;border-radius:0;field-sizing:content;min-width:4.4em;max-width:12em}
+#mps{display:flex;gap:20px;margin:0;align-items:center}#mps div{display:grid;justify-items:start}#mps dt{font-size:13px;line-height:1.4;order:2}#mps dd{margin:0;font:400 30px/1.1 Anton,Impact,sans-serif}
+#cols{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}#cols button,#cols label{width:32px;height:32px;border-radius:50%;position:relative;display:block;padding:0;cursor:pointer;transition:scale .6s linear(0,.5 12%,1.12 28%,.96 45%,1.02 65%,1)}#cols button:hover,#cols label:hover{scale:1.16}#cols [aria-pressed=true]{box-shadow:0 0 0 2px var(--paper),0 0 0 5px #111}#cols label{background:conic-gradient(#e33,#fc0,#3b5,#0bd,#53e,#e3a,#e33)}#cols input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.mpd{flex:1 1 100%;border-top:2px solid var(--ink);padding-block:8px!important;font-size:14px;color:inherit;text-decoration:none}.mpd u{font-weight:700;margin-left:6px;text-underline-offset:3px}
+#dv{padding-block:34px;scroll-margin-top:10px}.dvg{border:2px solid var(--ink);background:var(--paper);color:#191414;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.dvl{padding:clamp(18px,3vw,36px);display:grid;gap:16px;align-content:start}.dvl h2{color:var(--ink);font-size:clamp(26px,3vw,40px);line-height:1.3;word-break:auto-phrase}.dvb{display:flex;flex-wrap:wrap;gap:8px}#dvm:empty{display:none}#dvm{font-weight:700}.dvg dl{margin:0;border-left:2px solid var(--ink)}.dvg dl>div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:16px 20px;border-bottom:2px solid var(--ink)}.dvg dl>div:last-child{border:0}.dvg dt{font-weight:900;color:var(--ink)}.dvg dd{margin:0;font-size:15px;line-height:1.7}
+.mc .im{display:block;flex:none;background:center/cover}.now .im0{display:block;width:100%;aspect-ratio:1280/670;object-fit:cover;margin-bottom:28px}
+@media(max-width:820px){.dvg{grid-template-columns:minmax(0,1fr)}.dvg dl{border-left:0;border-top:2px solid var(--ink)}.dvg dl>div{grid-template-columns:minmax(0,1fr);gap:4px}.mpg>*{border-right:0;border-bottom:2px solid var(--ink)}.mpn{flex:1 1 0;border-left:2px solid var(--ink)}#mps,.mpc{flex:1 1 100%}.mpd{border:0!important}}
+#cols button,#cols label{min-height:0;min-width:0;flex:none}.mc .hd1{text-wrap:balance}.mc .gh1 .num{flex:none;padding-right:.4cqw}.shu input{accent-color:var(--ac)}
+</style>
+<script>document.addEventListener('pointerover',e=>{const b=e.target.closest?.('button,.btn,.shs a');if(!b||b.contains(e.relatedTarget))return;const r=b.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,s=b.style;s.setProperty('--mx',(x/r.width*100).toFixed(1));s.setProperty('--my',(y/r.height*100).toFixed(1));s.setProperty('--md',Math.ceil(2.1*Math.hypot(Math.max(x,r.width-x),Math.max(y,r.height-y))))});document.addEventListener('pointerout',e=>{const b=e.target.closest?.('button,.btn,.shs a');if(!b||b.contains(e.relatedTarget))return;const r=b.getBoundingClientRect(),c=v=>Math.max(0,Math.min(100,v)).toFixed(1);b.style.setProperty('--mx',c((e.clientX-r.left)/r.width*100));b.style.setProperty('--my',c((e.clientY-r.top)/r.height*100))})</script>
 <script src="pro.js" defer></script>
 </body></html>
