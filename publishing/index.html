@@ -26,7 +26,7 @@ header{padding-block:26px 18px;display:grid;gap:14px}
 .src select{flex:1 1 300px;min-height:44px;background:var(--paper);color:var(--ink);border:1.5px solid var(--ink);border-radius:0;padding:6px 10px;font-size:16px}
 #io{border:1.5px solid var(--ink);padding:18px;border-radius:4px;display:grid;gap:12px}#io[hidden],#wait[hidden]{display:none}
 #url{flex:3 1 340px;min-height:48px;font-size:16px;border:2px solid var(--ink);background:var(--paper);padding:6px 12px;border-radius:0}.src #pick{flex:1 1 220px}
-#wait{border:2px dashed var(--ink);padding:16px 18px;display:grid;gap:10px}#wait ol{margin:0;padding-left:1.4em}#wait a{color:inherit;font-weight:700}#wait b{font-size:18px}
+#pz{width:100%;height:64px;font-size:18px;font-weight:700;padding:16px;text-align:center;border:2px dashed var(--ink);background:var(--paper);color:var(--ink);resize:none}#pz::placeholder{color:var(--ink);opacity:1}#wait{scroll-margin-top:16px;margin-bottom:18px;background:var(--mk);color:#111;border:2px solid var(--ink);padding:16px 18px;display:grid;gap:10px}#wait ol{margin:0;padding-left:1.4em}#wait a{color:inherit;font-weight:700}#wait b{font-size:18px}
 body.bd .w{max-width:1640px}
 #io textarea{width:100%;height:170px;font-size:16px;padding:10px;background:transparent;border:1.5px solid var(--rule);border-radius:4px}
 #io pre{overflow:auto;max-height:110px;margin:8px 0;padding:10px;border:1px solid var(--rule);font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -51,7 +51,6 @@ nav small{display:inline-block;border:1px solid var(--ac);background:var(--paper
 <p>自分らしい編集、パブリッシング、社会に出してみませんか？</p></div>
 <p class="how">noteのURLを入れると、同じ原稿がすべての出し方で一枚に並びます。</p>
 <form class="src" id="uf"><input type="url" id="url" inputmode="url" placeholder="原稿にするnoteのURL" aria-label="noteのURL" autocomplete="off"><button class="btn y">原稿を入れる</button><select id="pick" aria-label="読み込み済みのnote"></select><button type="button" class="btn l" id="open" aria-expanded="false" aria-controls="io">文章を貼る</button></form>
-<div id="wait" role="status" hidden></div>
 <div id="io" hidden>
 <p>noteの記事ページで本文を選んでコピーし、ここに貼ってください。見出しと太字も引き継ぎます。文字だけのときは、1行目に「# タイトル」、見出しに「## 」をつけます。</p>
 <textarea id="txt" aria-label="noteの本文"></textarea>
@@ -63,6 +62,7 @@ nav small{display:inline-block;border:1px solid var(--ac);background:var(--paper
 </header>
 <div class="main">
 <div class="w tb"><nav id="tabs" aria-label="レイアウト"></nav></div>
+<div class="w wtw"><div id="wait" role="status" hidden></div></div>
 <style>
 #stage{background:var(--paper);color:var(--ink);min-height:560px;border:2px solid var(--ink);padding:clamp(18px,3vw,40px)}
 .top{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin-bottom:22px}
@@ -676,15 +676,26 @@ addEventListener('hashchange',()=>{if(location.hash.slice(1)!=S.view&&route())dr
 function go2(u){u=u.trim();const m=u.match(/^(?:https?:\/\/)?note\.com\/([\w-]+)(?:\/(n|m)\/(\w+))?/);if(!m){S.wait={bad:1};return draw()}
  const[,user,kind,key]=m;if(kind=='n'){const k=Object.keys(KEYS).find(x=>KEYS[x]==key)||key;S.user={...S.user,[key]:user};if(KEYS[k]||S.arts[k]){S.src=k;S.wait=null;S.view='board';return draw()}
   const t=shelves().flatMap(g=>g[1]).find(b=>b.k==key)?.t;S.wait={kind,key,user,t,u:`https://note.com/${user}/n/${key}`}}
- else S.wait={kind:kind||'u',key,user,u:`https://note.com/${user}${kind?'/m/'+key:''}`};draw()}
+ else{const u=`https://note.com/${user}${kind?'/m/'+key:''}`;if(user=='chikaike'&&(!kind||Object.values(MAGS).includes(key))){S.lib='';S.btxt='';S.libn='';S.wait={kind:'u',user,u:'https://note.com/chikaike',ok:shelfDefault().reduce((a,x)=>a+x[1].length,0)};S.view=key=='mc628bb136d86'?'bind':'shelf'}else S.wait={kind:kind||'u',key,user,u}}draw()}
 function waitUI(){const w=S.wait,e=$('wait');e.hidden=!w;if(!w)return;const x='<button type="button" class="btn l" id="wx" style="justify-self:start">閉じる</button>',l=t=>`<a href="${E(w.u)}" target="_blank" rel="noopener">${t}</a>`;
- e.innerHTML=(w.msg?`<p><b>${E(w.msg)}</b></p>`:'')+(w.bad?'<b>noteのURLを入れてください</b><p>例：https://note.com/chikaike/n/n50db0d7cf8a7</p>':w.kind=='n'?`<b>${w.t?'「'+E(w.t)+'」を':''}ボードに入れるまで、あと1回のコピー</b><ol><li>${l('noteの記事をひらく')}</li><li>ページ全体を選んでコピー（⌘A、⌘C）</li><li>このボードに戻って貼る（⌘V）。場所はどこでもかまいません</li></ol><p>noteはほかのページからの自動読み込みを受け付けないため、この一手間が必要です。一度入れた記事は、次からURLだけで開きます。</p>`
- :`<b>${w.kind=='m'?'マガジンを丸ごと入れる':'記事の一覧を入れる'}</b><ol><li>取り込み用のブックマークを用意する（<button type="button" id="wbm" style="text-decoration:underline;padding:0">作り方をひらく</button>）</li><li>${l(w.kind=='m'?'マガジンのページをひらく':'クリエイターページをひらく')}、ブックマークを押す</li><li>このボードに戻って貼る（⌘V）</li></ol><p>${w.kind=='m'?'「連載の本」に全話が入ります。':'「本棚」「流れる帯」「雑誌」がその人の記事に変わります。'}</p>`)+x}
+ const st=`<ol><li>${l(w.kind=='n'?'noteの記事をひらく':w.kind=='m'?'noteのマガジンをひらく':'noteのクリエイターページをひらく')}</li><li>${w.kind=='n'?'':'いちばん下まで送ってから、'}ページ全体を選んでコピー（⌘A、⌘C）</li><li>ここに戻って、下の枠に貼る（⌘V）</li></ol><textarea id="pz" aria-label="コピーしたnoteを貼る枠" placeholder="ここを押して貼る（⌘V）"></textarea>`;
+ e.innerHTML=(w.msg?`<p><b>${E(w.msg)}</b></p>`:'')+(w.bad?'<b>noteのURLを入れてください</b><p>例：https://note.com/chikaike/n/n50db0d7cf8a7</p>':w.ok?`<b>${E(w.user)}さんのnote ${w.ok}本を読み込みました</b><p>「本棚」「流れる帯」「日刊」「週刊」「月刊」で見られます。</p><details><summary>これより新しい記事を加える</summary>${st}</details>`
+ :`<b>${w.t?'「'+E(w.t)+'」は、':''}まだ反映されていません。あと1回のコピーで入ります</b>${st}<p>${w.kind=='n'?'noteはほかのページからの自動読み込みを受け付けないため、この一手間が必要です。一度入れた記事は、次からURLだけで開きます。':'題名と日付が入り、「本棚」「流れる帯」「日刊」「週刊」「月刊」が切り替わります。本文まで見せたい記事は、その記事のURLを入れてください。'}</p>`)+x}
 function fail(m){if(S.wait&&!S.wait.bad){S.wait.msg=m;draw()}else $('msg').textContent=m}
-function imp(t,h){t=(t||'').trim();if(h&&!/^[@#]/.test(t))t=htmlText(h)||t;if(!t)return fail('文章がまだ入っていません。');
+/* noteの一覧ページ（クリエイター・マガジン）をコピーしたHTMLから、題名・日付を取り出す */
+function listOf(h,w){const d=new DOMParser().parseFromString(h||'','text/html'),G=new Map;let c=null;
+ for(const e of d.body.querySelectorAll('a[href*="/n/n"],time,h1,h2,h3')){if(e.nodeName=='A'){const m=e.getAttribute('href').match(/note\.com\/([\w-]+)\/n\/(n[0-9a-f]{8,})/);if(!m||m[1]!=w.user){c=null;continue}c=G.get(m[2])||{k:m[2],t:'',d:''};G.set(c.k,c);c.t=c.t||(e.getAttribute('aria-label')||e.title||e.textContent).trim().replace(/\s+/g,' ')}
+  else if(e.nodeName!='TIME'){if(c&&!c.t)c.t=e.textContent.trim().replace(/\s+/g,' ')}
+  else if(c&&!c.d){const x=e.getAttribute('datetime'),y=e.textContent.match(/(\d{4})[年\/.-](\d{1,2})[月\/.-](\d{1,2})/),z=e.textContent.match(/(\d+)\s*(分|時間|日|週間|か月|ヶ月|カ月|年)前/);let q=x&&new Date(x);if(!q||isNaN(q))q=y?new Date(y[1],y[2]-1,y[3]):z?new Date(Date.now()-z[1]*({分:6e4,時間:36e5,日:864e5,週間:6048e5,年:31536e6}[z[2]]||2592e6)):null;if(q)c.d=q.getFullYear()+'-'+pad(q.getMonth()+1)+'-'+pad(q.getDate())}}
+ return{n:d.querySelector('h1')?.textContent.trim().slice(0,40)||'',a:[...G.values()].filter(x=>x.t)}}
+function impList(h){const w=S.wait,{n,a}=listOf(h,w);if(!a.length)return fail('記事の一覧が見つかりませんでした。noteのページで全体を選んで（⌘A）コピーしてから、貼ってください。');
+ if(w.user=='chikaike'&&w.kind=='u'){const old=new Set(shelfDefault().flatMap(g=>g[1].map(b=>b.k))),nw=a.filter(x=>!old.has(x.k)&&x.d);S.add=[...(S.add||[]),...nw];S.lib=''}
+ else{S.lib='@shelf '+w.user+'\n'+a.map(x=>[x.k,x.d,0,x.t].join('|')).join('\n');S.libn=w.kind=='m'?n||'マガジン':''}
+ pos={};stops={};if(!/shelf|flow|mon|wek|day/.test(S.view))S.view='shelf';S.wait={...w,msg:'',ok:shelves().reduce((q,x)=>q+x[1].length,0)};draw()}
+function imp(t,h){if(S.wait&&/[um]/.test(S.wait.kind||'')&&!/^[@]/.test((t||'').trim()))return impList(h);t=(t||'').trim();if(h&&!/^[@#]/.test(t))t=htmlText(h)||t;if(!t)return fail('文章がまだ入っていません。');
  if(t.startsWith('@book')){if(!/\n# /.test(t))return fail('連載の本文が見つかりませんでした。');S.btxt=t;S.bp=0;open=false;S.view='bind'}
- else if(t.startsWith('@shelf')){S.lib=t;pos={};stops={};if(!/flow|mon|wek|day|board/.test(S.view))S.view='shelf'}
- else{if(S.wait&&/[um]/.test(S.wait.kind||''))return fail('一覧の取り込みには、ブックマークで取り出した文字を貼ってください。');const x=/^#/.test(t)?t:'# '+t,q=parse(x);if(q.n<20)return fail('本文が見つかりませんでした。記事のページで全体を選んでコピーしてください。');
+ else if(t.startsWith('@shelf')){S.lib=t;S.libn='';pos={};stops={};if(!/flow|mon|wek|day|board/.test(S.view))S.view='shelf'}
+ else{const x=/^#/.test(t)?t:'# '+t,q=parse(x);if(q.n<20)return fail('本文が見つかりませんでした。記事のページで全体を選んでコピーしてください。');
   const k=S.wait?.key||'own';S.arts[k]=x;const ks=Object.keys(S.arts);if(ks.length>20)delete S.arts[ks[0]];S.src=k;delete S.marks[k];delete S.memo[k];delete S.order[k];if(!/mark|corn|card|book|prop|mine/.test(S.view))S.view='board'}
  S.wait=null;$('txt').value='';$('msg').textContent='';$('io').hidden=true;$('open').setAttribute('aria-expanded',false);draw()}
 function htmlText(h){if(!/<(h[1-3]|p|strong|b)\b/i.test(h))return'';const d=new DOMParser().parseFromString(h,'text/html'),o=[];d.querySelectorAll('script,style,button,nav,header').forEach(x=>x.remove());
@@ -693,8 +704,8 @@ function htmlText(h){if(!/<(h[1-3]|p|strong|b)\b/i.test(h))return'';const d=new 
  for(const n of(b||d.body).querySelectorAll('h2,h3,p,li,blockquote')){if(n.closest('.twitter-tweet,.instagram-media')||n.nodeName=='P'&&n.closest('li')||n.nodeName=='BLOCKQUOTE'&&n.querySelector('p'))continue;if(!b&&h1&&!(h1.compareDocumentPosition(n)&4))continue;const s=m(n).trim();if(!b&&/^(いいなと思ったら応援しよう|この記事が気に入ったら|コメントを投稿するには)/.test(s))break;if(!s||/^(#\S+\s*)+$/.test(s))continue;o.push((/^H/.test(n.nodeName)?'## ':'')+s)}
  return o.join('\n\n')}
 $('stage').addEventListener('submit',e=>e.preventDefault());
-$('uf').onsubmit=e=>{e.preventDefault();go2($('url').value)};
-document.addEventListener('paste',e=>{const t=e.clipboardData.getData('text/plain').trim(),h=e.clipboardData.getData('text/html'),q=e.target,u=/^(https?:\/\/)?note\.com\/\S+$/.test(t);if(q.id!='url'&&q.matches?.('textarea,input'))return;if(u){e.preventDefault();$('url').value=t;return go2(t)}if(t.length>60){e.preventDefault();imp(t,h)}});
+$('uf').onsubmit=e=>{e.preventDefault();go2($('url').value);const t=$('wait').hidden?$('stage'):$('wait'),y=t.getBoundingClientRect().top;if(y<0||y>innerHeight*.6)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+document.addEventListener('paste',e=>{const t=e.clipboardData.getData('text/plain').trim(),h=e.clipboardData.getData('text/html'),q=e.target,u=/^(https?:\/\/)?note\.com\/\S+$/.test(t);if(q.id=='pz'&&!u){e.preventDefault();return imp(t,h)}if(q.id!='url'&&q.id!='pz'&&q.matches?.('textarea,input'))return;if(u){e.preventDefault();$('url').value=t;return go2(t)}if(t.length>60){e.preventDefault();imp(t,h)}});
 /* 連載の本 */
 let B=null,open=false;
 const tcy=t=>E(t).replace(/(^|[^0-9A-Za-z.,#&])([0-9]{2})(?![0-9A-Za-z.,;])/g,'$1<span class="tc">$2</span>');
@@ -749,25 +760,26 @@ addEventListener('pointermove',e=>{if(drag){const d=e.clientY-drag.y;drag.y=e.cl
 st.addEventListener('click',e=>{if(moved>5&&e.target.closest('.win'))e.preventDefault()},true);
 st.addEventListener('focusin',e=>{const w=e.target.closest('.win');if(w&&e.target.matches(':focus-visible')){w.scrollTop=0;pos[w.dataset.k]=w.unit-e.target.offsetTop+10}})}
 const ord=()=>{const o=S.order[S.src];return o&&o.length==D.secs.length?o:D.secs.map((_,i)=>i)};
-const shelfDefault=()=>$('lib').textContent.split(/\n\n+/).map(g=>{const[t,...r]=g.trim().split('\n');return[t,r.map(l=>{const[k,d,n,...x]=l.split('|');return{u:'chikaike',k,iso:'2026-'+d.slice(0,2)+'-'+d.slice(2),d:+d.slice(0,2)+'/'+ +d.slice(2),l:+n,t:x.join('|')}})]});
+const shelfDefault=()=>{const o=$('lib').textContent.split(/\n\n+/).map(g=>{const[t,...r]=g.trim().split('\n');return[t,r.map(l=>{const[k,d,n,...x]=l.split('|');return{u:'chikaike',k,iso:'2026-'+d.slice(0,2)+'-'+d.slice(2),d:+d.slice(0,2)+'/'+ +d.slice(2),l:+n,t:x.join('|')}})]});for(const x of S.add||[]){let g=o.find(g=>x.t.includes(g[0]));if(!g){g=o.find(g=>g[0]=='そのほかのnote');if(!g)o.push(g=['そのほかのnote',[]])}if(!g[1].some(b=>b.k==x.k))g[1].push({u:'chikaike',k:x.k,iso:x.d,d:x.d.slice(5).split('-').map(Number).join('/'),l:0,t:x.t.replace(/^連載「.+?」\s*\d*\s*/,'')})}return o};
 function shelves(){
  if(!S.lib)return shelfDefault();
  const L=S.lib.split('\n'),u=encodeURIComponent(L[0].replace('@shelf','').trim()),G={},one=[],seen=new Set;
  for(const l of L.slice(1)){const[k,d,n,...x]=l.split('|');if(!x.length||seen.has(k))continue;seen.add(k);const t=x.join('|');let m=t.match(/連載「(.+?)」/)||t.match(/【(.+?)】/)||t.match(/[-–―]\s?([^-–―]{5,40}?)\s?[-–―]/)||t.match(/[｜|]\s*(.+?)[\s\d０-９]*$/)||t.match(/^(.+?)\s*第\s*\d+\s*[冊回話]/);
   const s=m?m[1].replace(/^『.+?』/,'').replace(/\s*第?\d+[章冊回話]?$/,'').trim():/^第\s*\d+\s*章/.test(t)?'章立ての連載':'';(G[s]=G[s]||[]).push({u,k,d,iso:d,l:+n||0,t})}
+ if(S.libn)return[[S.libn,Object.values(G).flat()]];
  const out=[];for(const s in G)if(s&&G[s].length>1)out.push([s,G[s]]);else one.push(...G[s]);out.sort((a,b)=>b[1].length-a[1].length);if(one.length)out.push(['単発のnote',one]);
  out.forEach(x=>x[1].sort((a,b)=>a.d<b.d?-1:1));return out}
 function proposal(){const v=V[S.view];return`【出し方の提案】${v.n}\n${v.t}\n\n対象: ${/shelf|flow|bind|mon|wek|day/.test(S.view)?'クリエイターページ':D.title}\n見せ方: ${v.a}\n体験の変化: ${v.u}\n気をつけること: ${v.c}`}
 function draw(){window.Pro?.before();const f=document.activeElement,fid=f?.id,fm=f?.dataset?.m;
  D=parse(raw());const[r,w]=rec();
  $('pick').innerHTML=[...SM,...Object.entries(S.arts).map(([k,t])=>[k,parse(t).title])].map(([v,t])=>`<option value="${v}" ${v==S.src?'selected':''}>${E(t)}</option>`).join('');
- document.body.classList.toggle('bd',S.view=='board');$('why').hidden=S.view=='board';waitUI();$('tabs').innerHTML=Object.entries(V).map(([k,v])=>`<button id="t-${k}" data-v="${k}" aria-pressed="${k==S.view}">${v.n}${k==r?'<small>おすすめ</small>':''}</button>`).join('');
+ document.body.classList.toggle('bd',S.view=='board');$('why').hidden=S.view=='board';waitUI();$('tabs').innerHTML=Object.entries(V).map(([k,v])=>`<button id="t-${k}" data-v="${k}" aria-pressed="${k==S.view}">${window.TABX?window.TABX(k,v.n,DS[k],k==r):v.n+(k==r?'<small>おすすめ</small>':'')}</button>`).join('');
  {const n=$('tabs'),c=$('t-'+S.view);n.scrollLeft=c.offsetLeft-n.offsetLeft-40}$('stage').classList.toggle('wall',S.view=='flow');$('stage').innerHTML=`<div class="fr"><b>${S.view=='mine'?E(my().name||'オリジナル'):V[S.view].n}<small>${DS[S.view]}</small></b><button class="btn sb" id="sh">${IC}シェアする</button></div>`+R[S.view]()+(/board|day|wek|mon/.test(S.view)?'':big(S.view));$('stage').classList.toggle('desk',S.view=='bind');$('stage').classList.toggle('bdst',S.view=='board');if(S.view=='board')minis();if(/flow|board/.test(S.view))fill();if(S.view=='bind')bind();if(S.view=='prop')gz();const v=V[S.view];
  $('whyin').innerHTML=v.t?`<h2>${v.t}</h2><div><h3>見せ方</h3><p>${v.a}</p></div><div><h3>体験の変化</h3><p>${v.u}</p></div><div><h3>気をつけること</h3><p>${v.c}</p></div>${S.view==r?`<p style="grid-column:1/-1"><b>この記事にすすめる理由：</b>${w}</p>`:''}<button class="btn" id="cp">提案文をコピー</button>`
  :`<h2>この記事には「${V[r].n}」をすすめます</h2><p style="grid-column:1/-1">${w}</p><button class="btn" data-go="${r}">「${V[r].n}」で見る</button>`;
  (fm!=null?document.querySelector(`[data-m="${fm}"]`):fid?$(fid):null)?.focus({preventScroll:true});save();window.Pro?.after(Pub.state())}
 window.Pub={state(){const K=Object.keys(V).filter(k=>k!='board'&&k!='prop'),i=K.indexOf(S.view),n=K.length,p=K[i<0?n-1:(i-1+n)%n],q=K[i<0?0:(i+1)%n];return{view:S.view,src:S.src,name:S.view=='mine'&&my().name||V[S.view].n,prev:p,next:q,prevName:V[p].n,nextName:V[q].n}},go:v=>{go(v);const t=$('tabs').getBoundingClientRect().top;if(t<0)scrollTo({top:scrollY+t-8,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})},share:()=>share(S.view),
- move(a,b){const o=[...ord()];o.splice(b,0,...o.splice(a,1));S.order[S.src]=o;draw()},note(i,z){if(S.nt[i]&&V[z]){S.nt[i].z=z;draw()}},ready(){if(S.view=='prop')gz()}};
+ move(a,b){const o=[...ord()];o.splice(b,0,...o.splice(a,1));S.order[S.src]=o;draw()},note(i,z){if(S.nt[i]&&V[z]){S.nt[i].z=z;draw()}},ready(){if(S.view=='prop')gz()},latest:n=>shelves().flatMap(g=>g[1].map(b=>({...b,g:g[0]}))).sort((a,b)=>a.iso<b.iso?1:-1).slice(0,n),days(n){const q=S.mg.p;S.mg.p='d';const L=issues().slice(0,n);S.mg.p=q;return L},cover(p,k){const q=S.mg.p,i=S.mg.i;S.mg.p=p;S.mg.i=k||'';const h=cover(issue());S.mg.p=q;S.mg.i=i;return h},issue(v,k){S.mg.i=k;go(v)}};
 const gz=()=>{const v=pv(base()),q=PF.filter(([k])=>!/sub|copy/.test(k)),d=q.filter(([k])=>v[k].trim()).length;window.Pro?.gauge(Math.round(d/q.length*100))};
 function go(v){S.view=v;S.hc=null;draw();try{location.hash=v}catch(e){}}
 const copy=(b,t)=>{const o=b.textContent;navigator.clipboard.writeText(t).then(()=>b.textContent='コピーしました',()=>b.textContent='コピーできませんでした').then(()=>setTimeout(()=>b.textContent=o,1600))};
@@ -811,7 +823,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,.s');if(!
  else if(b.id=='open'){$('io').hidden=!$('io').hidden;b.setAttribute('aria-expanded',!$('io').hidden)}
  else if(b.id=='load')imp($('txt').value,'');
  else if(b.id=='wx'){S.wait=null;draw()}
- else if(b.id=='wbm'){$('io').hidden=false;$('io').querySelector('details').open=true;$('open').setAttribute('aria-expanded',true)}
  else if(d.dec){const[z,v]=d.dec.split(',');S.st[z]=S.st[z]==v?'':v;draw()}
  else if(d.add){S.nt.push({z:d.add,t:'',c:0});draw();$('nt'+(S.nt.length-1)).focus()}
  else if(d.nc!=null){const n=S.nt[d.nc];n.c=(n.c+1)%3;draw()}
