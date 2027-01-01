@@ -1,0 +1,13 @@
+/* シェア本棚。棚を12の箱に分けて、町の人に貸す。棚主は、自分で選んだ本を並べ、友だちを連れてくる。
+   記録は G.sy.shb = { b: [{ k: 人, d: 借りた日, s: 売れた冊数 }], ad: 募集の残り日数, y: これまでの収入, m: 今月の収入 } */
+const SHN = 12, SHR = 3000, SHF = .1, SHA = 3000;
+/* k 人、n 棚の名前、g 分野、t ひとこと */
+const SHO = [['ohno', 'ミシンと暮らし', 1, '型紙の本は、いま探してもないのよ。'], ['maho', 'おやすみ前の10分', 3, '寝る前に読んで、よく眠れた絵本だけ。'], ['ryo', '受験の味方', 2, 'おれが本当に使った参考書です。'], ['hatano', '波と灯り', 0, '海の話なら、まかせてくれ。'], ['takagi', '教室の本棚', 0, '授業では話しきれなかった本を。'], ['murase', '豆腐屋の昼休み', 1, '早起きの人に、読んでほしいね。'],
+  ['nguyen', 'ふたつの言葉', 3, '日本語とベトナム語、両方で読めます。'], ['yu', '通勤2駅ぶん', 2, '2駅で1章。ちょうどいい長さです。'], ['nishida', '図書室の外', 3, '図書室に入りきらない、好きな本です。'], ['hori', 'ZINE置き場', 0, 'つくった人から、直接預かっています。'], ['uno', '町の昔', 0, '古い地図も、はさんであります。'], ['hina', '陽菜の推し棚', 0, 'ぜんぶ、泣きました！'],
+  ['miyake', 'ことばの引き出し', 0, '訳した人の名前も、見てください。'], ['ogawa', '週末の工具箱', 1, '子どもとつくれる工作の本、多めです。'], ['mikami', '旅のかばん', 0, '旅先で買って、読み終えた本。'], ['fujii', '司書の休日', 0, '仕事では、すすめない本ばかりです。'], ['sano', '夜勤あけ', 0, '疲れていても、読める本だけ。'], ['minato', 'みなと文庫', 3, 'きょうりゅうの本が、いちばんだよ！'],
+  ['mizushima', '回路と小説', 2, '理系の人に読んでほしい小説、あります。'], ['hashimoto', '教壇をおりて', 0, '教え子に、もらった本もあるんです。'], ['hasegawa', '始発まで', 0, '静かな朝に、合う本を。'], ['sakaki', '祭りと民話', 0, 'この町の話も、のっていますよ。'], ['arimura', 'となりの県から', 1, '月に1度、入れかえに来ます。'], ['oki', '観覧車1周ぶん', 3, '15分で読める短い話です。']].map(([k, n, g, t]) => ({ k, n, g, t }));
+const shoOf = k => SHO.find(o => o.k == k), shOf = G => G?.sy ? G.sy.shb || (G.sy.shb = { b: [], ad: 0, y: 0, m: 0 }) : null, shMx = G => G?.sy?.lay ? Lay.cnt(G.sy.lay, 'sh') * SHN : 0, shBx = G => shMx(G) ? shOf(G).b.slice(0, shMx(G)) : [], shUp = G => 1 + .007 * shBx(G).length;
+/* 1日ぶん。v は来た人数。常連さんが多いほど、棚主が見つかりやすい */
+function shDay(G, v, o) { const m = shMx(G); if (!m) return; const q = shOf(G), R = () => lxR(lxOf(G)); if (q.ad > 0) q.ad--; q.dy = (q.dy || 0) + 1; if (q.dy % 30 == 1) { q.lm = q.m; q.m = 0 }
+  if (q.b.length < m && R() < Math.min(.85, (.16 + Math.min(.2, (G.sy.sn?.rp || 0) / 300)) * (q.ad > 0 ? 2.6 : 1) * (q.b.length < 3 ? 1.8 : 1))) { const met = G.sy.rl?.met || [], l = SHO.filter(p => !q.b.some(b => b.k == p.k)).sort((a, b) => met.includes(b.k) - met.includes(a.k)), p = l[Math.floor(R() * Math.min(3, l.length))]; if (p) { q.b.push({ k: p.k, d: q.dy, s: 0 }); kkAdd(G, 'vol', 1); if (G.sy.sn) { G.sy.sn.aw += 4; G.sy.sn.rp = Math.min(200, G.sy.sn.rp + .3) } o.push({ k: 'sh', p }) } }
+  const l = shBx(G); let y = 0; for (const b of l) { const p = shoOf(b.k); if (R() < Math.min(.6, v * .006 * (typeof tfG == 'function' ? tfG(G, p.g) : 1))) { b.s++; y += [900, 800, 1000, 700][p.g] * SHF } } y += l.length * SHR / 30; if (y > 0) { y = Math.round(y); q.m += y; q.y += y; lvPay(G, y) } }
