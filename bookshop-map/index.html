@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>全国 本屋めぐりMAP</title>
+<meta name="description" content="全国の独立系書店（ちいさな町本屋）をめぐる地図。連載「小さな町本屋めぐり」で紹介したお店も載っています。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="全国 本屋めぐりMAP">
+<meta property="og:description" content="全国の独立系書店（ちいさな町本屋）をめぐる地図。連載「小さな町本屋めぐり」で紹介したお店も載っています。">
+<meta property="og:url" content="https://tokyobranding.org/bookshop-map/">
+<meta property="og:image" content="https://tokyobranding.org/bookshop-map/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap">
 <style>
@@ -575,6 +584,8 @@ window.initBookshopMap = function(){
   });
   info = new google.maps.InfoWindow({ maxWidth: 260 });
   for (const s of SHOPS) addMarker(s);
+  const sid = +new URLSearchParams(location.search).get("shop");
+  if (sid && markers[sid]){ openShop(sid); map.setZoom(16); }
   geocodeAll();
 };
 
