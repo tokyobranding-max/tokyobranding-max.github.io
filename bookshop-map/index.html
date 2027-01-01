@@ -575,10 +575,11 @@ const SHOPS = [
 // ===== note連載「小さな町本屋めぐり」の記事（店No → [回, 記事キー]） =====
 const NOTE_URL = "https://note.com/chikaike/n/";
 const NOTES = {
-  101:[1,"na54b3bc6b2c4"], 16:[2,"nd19bb2ae3aac"], 17:[2,"nd19bb2ae3aac"], 102:[3,"n9f840b78bef6"],
-  20:[4,"n58e433950a71"], 30:[5,"n3235fb17e558"], 32:[6,"n466827c4bb5c"], 33:[6,"n466827c4bb5c"],
-  40:[7,"ne377b56351c4"], 41:[7,"ne377b56351c4"], 46:[8,"ncc3947db788f"], 47:[8,"ncc3947db788f"],
-  2:[9,"n22e5a8dc4587"], 75:[10,"ne15876e4cd46"], 80:[11,"n692700600a1a"], 88:[12,"n24f8db51c95b"], 96:[12,"n24f8db51c95b"]
+  101:[2,"na54b3bc6b2c4"], 16:[3,"nd19bb2ae3aac"], 17:[3,"nd19bb2ae3aac"], 102:[4,"n9f840b78bef6"],
+  20:[5,"n58e433950a71"], 30:[6,"n3235fb17e558"], 124:[7,"n73b11fbdf2cc"], 32:[8,"n466827c4bb5c"], 33:[8,"n466827c4bb5c"],
+  40:[9,"ne377b56351c4"], 41:[9,"ne377b56351c4"], 46:[10,"ncc3947db788f"], 47:[10,"ncc3947db788f"],
+  2:[11,"n22e5a8dc4587"], 75:[12,"ne15876e4cd46"], 80:[13,"n692700600a1a"], 88:[14,"n24f8db51c95b"], 96:[14,"n24f8db51c95b"],
+  128:[15,"n1214766b1a05"], 227:[16,"n50db0d7cf8a7"], 164:[17,"nfd1cd60f9a85"]
 };
 
 const REGIONS = ["すべて","北海道","東北","関東","東京","中部","関西","中国","四国","九州・沖縄"];
@@ -635,7 +636,7 @@ function renderList(){
   const done = SHOPS.filter(s => visited[s[0]]).length;
   $("count").textContent = `表示 ${shown.length}店 ／ 全${SHOPS.length}店 ・ 訪問済 ${done}店`;
   $("list").innerHTML = shown.map(s => `<li class="item${visited[s[0]]?" done":""}" tabindex="0" data-id="${s[0]}">
-    <span class="no">${s[0]}</span><span><span class="nm">${esc(s[1])}</span>${NOTES[s[0]]?`<span class="nb">note 第${NOTES[s[0]][0]}回</span>`:""}<br><span class="ar">${esc(s[3])} ${esc(s[4])}・${esc(s[5])}</span></span></li>`).join("");
+    <span class="no">${s[0]}</span><span><span class="nm">${esc(s[1])}</span>${NOTES[s[0]]?`<span class="nb">連載 ${String(NOTES[s[0]][0]).padStart(2,"0")}</span>`:""}<br><span class="ar">${esc(s[3])} ${esc(s[4])}・${esc(s[5])}</span></span></li>`).join("");
   for (const s of SHOPS){ const m = markers[s[0]]; if (m) m.setVisible(matches(s)); }
 }
 
@@ -653,7 +654,7 @@ function infoHtml(s){
   return `<div class="iw"><div class="ar">${esc(s[3])} ${esc(s[4])}</div>
     <div class="nm">${esc(s[1])}</div><span class="tp">${esc(s[5])}</span>
     <div class="ft">${esc(s[6])}</div>
-    ${NOTES[s[0]]?`<a class="nt" href="${NOTE_URL}${NOTES[s[0]][1]}" target="_blank" rel="noopener">noteで読む（小さな町本屋めぐり 第${NOTES[s[0]][0]}回）</a>`:""}
+    ${NOTES[s[0]]?`<a class="nt" href="${NOTE_URL}${NOTES[s[0]][1]}" target="_blank" rel="noopener">noteで読む（小さな町本屋めぐり ${String(NOTES[s[0]][0]).padStart(2,"0")}）</a>`:""}
     <div class="row"><a class="go" href="https://www.google.com/maps/dir/?api=1&destination=${esc(dest)}" target="_blank" rel="noopener">ルートを見る</a>
     <a class="sub" href="${esc(open)}" target="_blank" rel="noopener">Googleマップで開く</a></div>
     <label><input type="checkbox" data-visit="${s[0]}" ${visited[s[0]]?"checked":""}> 訪問済</label>
