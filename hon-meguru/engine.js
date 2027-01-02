@@ -170,10 +170,12 @@ const FAIRX = [1, 1.8, 1.6, 1.7, 1.7];
 const supply = b => b.wh;
 function autoPlace(G, s = 0) { if (!s && G.sy?.lay) return Dsp.place(G); const l = G.books.filter(b => b.st[s].n > 0 || age(G, b) == 0).sort((a, b) => est(G, b, s) * b.pop - est(G, a, s) * a.pop); const o = {}; l.forEach((b, i) => o[b.id] = i < PCAP[0] ? 0 : i < PCAP[0] + PCAP[1] ? 1 : i < PCAP[0] + PCAP[1] + PCAP[2] ? 2 : 3); return o }
 function aiShop(G) {
-  const order = {}, back = {}, pl = G.sy?.pol, pm = b => !pl ? 1 : [.6, 1, 1.5][pl.n] * (pl.g < 0 ? 1 : pl.g == b.g ? 1.4 : .8), kx = G.sy?.lay ? Dsp.mult(G) : {};
-  for (const b of G.books) { const s = b.st[0], e = est(G, b, 0) * (kx[b.id] || 1), a = age(G, b);
+  /* 自動で補充する店は、減った本を早めに、次の月に売れる分まで頼む。発注の担当がいると、売れ残りをふやさずに、少し多く入れられる */
+  const ra = typeof rsOn == 'function' && rsOn(G), ro = ra && rsW(G), rq = ro ? 1 + .05 * ro.q : 1;
+  const order = {}, back = {}, pl = G.sy?.pol, pm = b => rq * pm0(b), pm0 = b => !pl ? 1 : [.6, 1, 1.5][pl.n] * (pl.g < 0 ? 1 : pl.g == b.g ? 1.4 : .8), kx = G.sy?.lay ? Dsp.mult(G) : {};
+  for (const b of G.books) { const s = b.st[0], e = est(G, b, 0) * (kx[b.id] || 1) * (ra && age(G, b) == 1 ? 1.7 : 1), a = age(G, b);
     if (b.rl) { const w = Math.max(12, Math.round(e * 1.8 * pm(b))); if (s.n < w) order[b.id] = w - s.n; continue }
-    if (a == 0) order[b.id] = Math.round(e * 2.3 * pm(b)); else if (a < 3 && s.n < e * .8 * pm(b)) order[b.id] = Math.round(e * 1.1 * pm(b) - s.n);
+    if (a == 0) order[b.id] = Math.round(e * 2.3 * pm(b)); else if (a < 3 && s.n < e * (ra ? 1 : .8) * pm(b)) order[b.id] = Math.round(e * 1.1 * pm(b) - s.n);
     if (a >= 3 || a == 2 && s.last < 70) { if (s.n) back[b.id] = s.n } else if (a && s.n > e * 1.6) back[b.id] = Math.round(s.n - e * 1.6) }
   // ストーリーでは、手持ちと来月までの売上で払える分に収める
   if (G.sy) { const c = sum(Object.entries(order).map(([i, q]) => q * BK(G, i).price * (1 - K.shop))), l = G.hist[G.hist.length - 1], mx = Math.max(500000, G.cash.shop - (G.shopDue[G.m] || 0) + (l?.fin ? l.fin.shop[0] * 1.6 : 4e5) + sum(Object.entries(back).map(([i, q]) => q * BK(G, i).price * (1 - K.shop)))); if (c > mx) for (const i in order) order[i] = Math.floor(order[i] * mx / c) }

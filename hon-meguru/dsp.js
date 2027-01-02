@@ -2,6 +2,19 @@
    i.c は、題名・''（空き。自動で入る）・'-'（わざと空ける）・'#n'（飾り）。i.v は表紙と背の切り替え、i.q は企画の札、i.h は自分で並べたしるし */
 const KK = [...MOOD.map((t, i) => ({ n: ['泣ける本', '笑える本', '静かな夜の本', 'すぐ役に立つ本'][i], d: t + '本', q: b => b.mood == i })), ...GEN.map((t, i) => ({ n: ['物語のとびら', '暮らしを整える', '働く人の味方', '親子で読む'][i], d: t, q: b => b.g == i }))];
 const DCO = [['花', 'flower'], ['ランプ', 'lamp'], ['灯台', 'light'], ['ねこ', 'cat'], ['貝がら', 'shell'], ['手書きPOP', 'popc']];
+/* 棚出しの担当がいると、本が見つけやすくなる */
+const shQ = G => { if (typeof crPd != 'function' || !G.fac?.op) return 1; const p = crPd(G, 'shelf'), v = crVo(G, 'shelf'); return 1 + .02 * (p ? p.q : 0) + (v ? .01 : 0) };
+/* 自動の注文。売り切れそうな本を、1日に数点、少しずつ買い足す。発注の担当がいると、点数がふえ、新しい本も入る。
+   序章は、その場で払う。そのあとは、翌月の末にまとめて払う。家賃と月給の分は残し、ひと月の注文は、先月の売上の1割ほどまで */
+let RSN = null, RSS = null;
+const rsOn = G => !!(G?.sy?.lay && G.fac?.op && !G.sy.dsp?.na), rsW = G => typeof crWho == 'function' ? crWho(G, 'order') : null, rsS = b => Math.max(b.s30 || 0, b.st[0].last || 0, (b.xs || []).reduce((a, x) => a + x[1], 0));
+const rsB = G => { const rent = Math.round(K.shopFix * rentK(G)), pay = typeof hrSt == 'function' ? Object.keys(hrSt(G)).reduce((a, k) => a + STFF[k].m, 0) : 0; if (pro(G)) return G.cash.shop - snDue(G) - pay; const y = (G.hist[G.hist.length - 1]?.sold?.[0] || 0) * 1800, q = G.sy.rsm?.m === G.m ? G.sy.rsm.y : 0; return Math.min(G.cash.shop - rent - pay - (G.shopDue[G.m] || 0) + y * .45, y * (rsW(G) ? .16 : .12) - q) };
+function rsDay(G, o) { if (!rsOn(G)) return; const w = rsW(G), nn = b => RSN?.(G, b) ?? b.st[0].n, off = new Set(G.sy.dsp?.s || []), A = G.books.filter(b => b.wh > 0 && !b.rl && !off.has(b.title) && (pro(G) || age(G, b) < 2 || age(G, b) == 2 && b.st[0].last >= 70)); let bg = rsB(G), mx = w ? 3 + 2 * w.q : 3; const L = [], T0 = bg;
+  const go = (b, q) => { const c = b.price * (1 - K.shop); q = Math.min(q, b.wh, Math.floor(bg / c)); if (q < 1) return 0; const y = Math.round(q * c); b.wh -= q; b.st[0].n += q; bg -= y; if (pro(G)) G.cash.shop -= y; else { G.shopDue[G.m + 1] = (G.shopDue[G.m + 1] || 0) + y; const q = G.sy.rsm; G.sy.rsm = { m: G.m, y: (q?.m === G.m ? q.y : 0) + y } } L.push([b.id, q]); RSS?.(G, b.id, q); return 1 };
+  const on = new Set(G.sy.lay.it.flatMap(i => i.c || []));
+  const lo = A.map(b => [b, nn(b), rsS(b)]).filter(([b, n, s]) => (on.has(b.title) || s > 2) && n < (pro(G) ? Math.max(4, s / (w ? 3 : 4.5)) : w ? 6 : 3)).sort((a, b) => b[2] - a[2]); for (const [b, , s] of lo) { if (L.length >= mx) break; go(b, pro(G) ? Math.max(6, Math.min(40, Math.ceil(s / 2))) : 8) }
+  if (w) { const st = G.books.reduce((a, b) => a + Math.max(0, nn(b)), 0), cap = Lay.books(G.sy.lay) * (.5 + .1 * w.q); if (st < cap) for (const b of A.filter(b => nn(b) < 1 && !L.some(x => x[0] == b.id)).sort((a, b) => est(G, b, 0) - est(G, a, 0) || b.m - a.m).slice(0, w.q)) go(b, 8) }
+  if (L.length) o.push({ k: 'rst', l: L, n: L.reduce((a, x) => a + x[1], 0), w: w?.n }); else if (lo.length && T0 < 8000) o.push({ k: 'rsx', n: lo.length, c: G.cash.shop < 15e4 ? 1 : 0 }) }
 const Dsp = (() => {
   const KS = ['hei', 'rack', 'wall', 'fairt'], N = ['平台', '面出しラック', '壁の本棚', '企画台'], UP = [1.2, 1.2, 1.2, 1.35], PW = [1.5, 1, .65, 1], ZN = [0, 1, 2, 1], CP = [1, 1, 2, 2], LIM = [3, 4, 3, 2], FILL = [0, 1, 3, 2];
   /* 1つの什器の形。[横のマス, 縦のマス, 左, 上, 幅, 高さ, 横の間, 縦の間] */
@@ -16,7 +29,11 @@ const Dsp = (() => {
   const calc = (G, has) => { const l = G.sy.lay, d = G.sy.dsp || {}, U = units(l), B = G.books.filter(b => b.rl || (has ? has(b) : b.st[0].n > 0 || age(G, b) == 0)), T = new Map(B.map(b => [b.title, b])), off = new Set(d.s || []), out = new Set(); let R = null; const rk = () => R || (R = rank(G, B).filter(t => !off.has(t)));
     U.forEach(u => { const c = u.it.c; if (c && (u.it.h || G.sy.pro && c.some(isT))) { u.c = [...Array(u.N)].map((_, i) => { const t = c[i] || ''; return isT(t) && !T.has(t) ? '' : t }); u.c.forEach(t => isT(t) && out.add(t)) } });
     const nw = U.filter(u => !u.c); if (nw.length) { const L = rk().filter(t => !out.has(t)); nw.forEach(u => { u.own = L.splice(0, CP[u.r]) }); nw.forEach((u, i) => { const n = u.N - SH[u.r], k = Math.min(n, Math.ceil(L.length / Math.max(1, nw.length - i))), ex = L.splice(0, k); if (!u.own.length && !ex.length) ex.push(...rk().slice(0, 3)); u.c = auto(u, u.own, ex); u.c.forEach(t => out.add(t)) }) }
-    if (!d.na) { const E = U.flatMap(u => u.c.map((t, i) => t === '' ? [u, i] : null).filter(Boolean)); if (E.length) { const L = rk().filter(t => !out.has(t)); E.forEach(([u, i]) => { let t = L.shift(); if (!t && !u.it.h) t = u.c.find(isT); if (t) { u.c[i] = t; out.add(t) } }) } }
+    /* 自動の補充。まだ並んでいない本を先に入れ、足りなければ、在庫が多く残っている本の面をふやす。自分で空けたマス（i.e）と、余白を見せる並び（i.h が 2）は、そのまま */
+    if (!d.na) { const E = U.flatMap(u => u.it.h == 2 ? [] : u.c.map((t, i) => (t === '' || t == '-') && !u.it.e?.[i] ? [u, i] : null).filter(Boolean)); if (E.length) { const L = rk().filter(t => !out.has(t)), P = B.filter(b => !off.has(b.title)), Dn = Math.max(2, P.reduce((a, b) => a + b.st[0].n, 0) / U.reduce((a, u) => a + u.N, 0)), cp = u => Math.max(1, Math.min(Dn, Lay.bk(l, u.it) / u.N)), rm = new Map(P.map(b => [b.title, b.st[0].n])), nx = new Map(); U.forEach(u => u.c.forEach(t => rm.has(t) && rm.set(t, rm.get(t) - cp(u))));
+      /* どの什器にも行きわたるように、1マスずつ順に配る。同じ什器の中では、同じ本を隣りあわせにする */
+      const V = new Map(); E.forEach(([u, i]) => V.set(u, [...(V.get(u) || []), i])); for (let k = 0, go = 1; go; k++) { go = 0; V.forEach((v, u) => { if (k >= v.length) return; let t = L.shift(); if (!t) { let m = .5; rm.forEach((n, x) => { if (n > m) { m = n; t = x } }) } if (!t && !u.it.h) t = u.c.find(isT); if (!t) return; go = 1; out.add(t); if (rm.has(t)) rm.set(t, rm.get(t) - cp(u)); nx.set(u, [...(nx.get(u) || []), t]) }) }
+      nx.forEach((a, u) => { const o = uniq(a); a.sort((x, y) => o.indexOf(x) - o.indexOf(y)).forEach((t, k) => u.c[V.get(u)[k]] = t) }) } }
     /* 目立ち方。面を多く取った本ほど目に入り、1つの什器に詰めこむほど、1点ずつは弱くなる */
     const W = new Map(), Z = new Map(), KM = new Map(); U.forEach(u => { const f = new Map(), fz = new Map(); let n = 0; u.c.forEach((t, i) => { if (isT(t)) { f.set(t, (f.get(t) || 0) + 1); fz.set(t, (fz.get(t) || 0) + FF(u, i)); n++ } }); u.f = f; const kk = KK[u.it.q ?? -1]; f.forEach((m, t) => { const w = u.p * Math.min(1, CP[u.r] * m / n * BETA) * fz.get(t) / m, b = T.get(t); W.set(t, Math.min(1.5, (W.get(t) || 0) + w)); if (!Z.has(t) || PLACE[ZN[u.r]] > PLACE[Z.get(t)]) Z.set(t, ZN[u.r]); if (kk?.q(b)) KM.set(t, Math.max(KM.get(t) || 1, UP[u.r])) }) });
     return { U, T, W, Z, KM, st: B.filter(b => !W.has(b.title)), c: caps(l) } };
@@ -27,25 +44,27 @@ const Dsp = (() => {
   /* 什器の冊数を、マスへ割りふる。入りきらない分は在庫に残る。棚の本が売れると、在庫から補充される */
   const alloc = (l, q, n) => { const M = q.M = new Map(), at = new Map(); q.U.forEach(u => { const c0 = Lay.bk(l, u.it); u.cc = u.c.map((_, i) => { const k = Math.floor(c0 / u.N) + (i < c0 % u.N ? 1 : 0), f = isF(u, i); return u.r == 2 && f ? Math.max(1, Math.round(k * .4)) : u.r == 1 && !f ? Math.round(k * 2.5) : k }); u.cap = u.cc.reduce((a, b) => a + b, 0); u.a = u.c.map(() => 0); u.c.forEach((t, i) => { if (isT(t)) at.has(t) ? at.get(t).push([u, i]) : at.set(t, [[u, i]]) }) });
     q.T.forEach((b, t) => { const all = Math.max(0, n(b)), C = (at.get(t) || []).sort((a, b) => b[0].p - a[0].p); let s = Math.min(all, C.reduce((a, [u, i]) => a + u.cc[i], 0)), k = s; const fill = L => { while (k > 0) { let go = 0; for (const [u, i] of L) if (k > 0 && u.a[i] < u.cc[i]) { u.a[i]++; k--; go = 1 } if (!go) break } };
-      /* まず全部のマスに1冊ずつ。残りは、目立つ什器から順に積む */
-      for (const [u, i] of C) if (k > 0) { u.a[i]++; k-- } new Set(C.map(x => x[0])).forEach(u => fill(C.filter(x => x[0] == u))); M.set(t, { s, b: all - s, n: all, f: C.reduce((a, [u, i]) => a + u.cc[i], 0) }) });
+      /* まず全部のマスに、3冊まで順に置く。残りは、目立つ什器から順に積む */
+      for (let z = 0; z < 3; z++) for (const [u, i] of C) if (k > 0 && u.a[i] < u.cc[i]) { u.a[i]++; k-- } new Set(C.map(x => x[0])).forEach(u => fill(C.filter(x => x[0] == u))); M.set(t, { s, b: all - s, n: all, f: C.reduce((a, [u, i]) => a + u.cc[i], 0) }) });
     q.U.forEach(u => u.s = u.a.reduce((a, b) => a + b, 0)); return q };
   /* 売り場の番号（0 平台、1 面出し、2 棚差し、3 在庫）に直す。什器ごとの主役を、店内の絵に使う */
   const zones = (G, has) => { const q = calc(G, has), o = [[], [], []], seen = new Set(); [0, 1, 3, 2].forEach(r => q.U.filter(u => u.r == r).forEach(u => { [...u.f].sort((a, b) => b[1] - a[1]).map(x => x[0]).filter(t => !seen.has(t)).slice(0, CP[r]).forEach(t => { if (o[ZN[r]].length < [3, 8, 6][ZN[r]]) { seen.add(t); o[ZN[r]].push(q.T.get(t)) } }) })); return [...o, q.st] };
   const place = G => { const q = calc(G), p = {}; q.T.forEach((b, t) => p[b.id] = q.Z.get(t) ?? 3); return p };
   /* 売り場の決まった倍率を、実際の目立ち方に直す。企画の札に合う本は、さらに売れる */
-  const mult = G => { const m = {}; if (!G.sy?.lay) return m; const q = calc(G); q.W.forEach((w, t) => m[q.T.get(t).id] = Math.max(.12, w) / PLACE[q.Z.get(t)] * (q.KM.get(t) || 1)); return m };
+  const mult = G => { const m = {}; if (!G.sy?.lay) return m; /* 少しだけ買い足した本は、ほかの本の目立ち方を薄めない */ const q = calc(G, rsOn(G) ? b => b.st[0].n > 12 : null); q.W.forEach((w, t) => m[q.T.get(t).id] = Math.max(.12, w) / PLACE[q.Z.get(t)] * (q.KM.get(t) || 1) * shQ(G)); return m };
   const make = G => { const d = G.sy.dsp = G.sy.dsp || {}; if (d.v != 2) { const U = units(G.sy.lay); if (d.k) d.k.forEach((k, r) => { const u = U.find(u => u.r == r); if (k >= 0 && u) u.it.q = k }); G.sy.dsp = { v: 2, s: (d.h && d.s) || [], na: 0 }; if (d.h && d.o) U.forEach(u => { const t = (d.o[u.r] || []).slice((u.no - 1) * CP[u.r], u.no * CP[u.r]).filter(Boolean); if (t.length) u.it.c = auto(u, t, []) }); return G.sy.dsp } return d };
   const init = G => { if (G.sy?.lay && G.sy.pro) { make(G); const q = calc(G, b => b.st[0].n > 0); q.U.forEach(u => u.it.c = u.c) } };
   const save = q => q.U.forEach(u => u.it.c = u.c.slice()), offs = (G, q) => { const on = new Set(q.U.flatMap(u => u.c)); const d = make(G); d.s = uniq([...d.s, ...(q.gone || [])]).filter(t => !on.has(t)) };
+  /* 自分で空けたマスのしるし。自動の補充は、ここには入れない */
+  const hold = (u, i, v) => { const e = { ...u.it.e }; if (v) e[i] = 1; else delete e[i]; if (Object.keys(e).length) u.it.e = e; else delete u.it.e };
   /* マス i に置く。t が '-' なら空ける */
-  const put = (G, q, u, i, t) => { const was = u.c[i]; if (was == t) return 0; u.c[i] = t; if (isT(was) && !q.U.some(v => v.c.includes(was))) q.gone = [...(q.gone || []), was]; u.it.h = 1; save(q); offs(G, q); return 1 };
-  const swap = (G, q, u, a, b) => { [u.c[a], u.c[b]] = [u.c[b] || '-', u.c[a]]; const v = u.it.v || (u.it.v = {}), x = v[a]; v[a] = v[b]; v[b] = x; u.it.h = 1; save(q); return 1 };
+  const put = (G, q, u, i, t) => { const was = u.c[i]; if (was == t) return 0; u.c[i] = t; if (isT(was) && !q.U.some(v => v.c.includes(was))) q.gone = [...(q.gone || []), was]; u.it.h = 1; hold(u, i, t == '-'); save(q); offs(G, q); return 1 };
+  const swap = (G, q, u, a, b) => { [u.c[a], u.c[b]] = [u.c[b] || '-', u.c[a]]; const v = u.it.v || (u.it.v = {}), x = v[a]; v[a] = v[b]; v[b] = x; u.it.h = 1; hold(u, a, 0); hold(u, b, 0); save(q); return 1 };
   const strip = (G, q, t) => { q.U.forEach(u => u.c.forEach((x, i) => { if (x == t) { u.c[i] = '-'; u.it.h = 1 } })); q.gone = [t]; save(q); offs(G, q) };
   /* 売り場を名前で選んだとき。その什器のいちばん余裕のある所へ、半分ほどの面で置く */
   const toZone = (G, q, t, z) => { strip(G, q, t); if (z == 3) return 1; const l = q.U.filter(u => ZN[u.r] == z).sort((a, b) => a.f.size / CP[a.r] - b.f.size / CP[b.r]); const u = l[0]; if (!u) return 0; const n = Math.max(2, Math.ceil(u.N / (CP[u.r] + 1))), e = u.c.map((x, i) => [isT(x) ? 1 : 0, i]).sort((a, b) => a[0] - b[0] || b[1] - a[1]); e.slice(0, n).forEach(([, i]) => { const w = u.c[i]; u.c[i] = t; if (isT(w) && !q.U.some(v => v.c.includes(w))) q.gone.push(w) }); u.it.h = 1; save(q); offs(G, q); return u };
   const setK = (G, u, k) => { units(G.sy.lay).forEach(v => { if (v.it.q == k) delete v.it.q }); if (u) u.it.q = k };
-  const reset = (G, u) => { make(G); const l = u ? [u] : units(G.sy.lay); l.forEach(v => { delete v.it.c; delete v.it.h; delete v.it.v }); G.sy.dsp.s = []; const q = calc(G, G.sy.pro ? b => b.st[0].n > 0 : null); save(q) };
+  const reset = (G, u) => { make(G); const l = u ? [u] : units(G.sy.lay); l.forEach(v => { delete v.it.c; delete v.it.h; delete v.it.v; delete v.it.e }); G.sy.dsp.s = []; const q = calc(G, G.sy.pro ? b => b.st[0].n > 0 : null); save(q) };
   /* テーマで並べる。L はテーマに合う順の本、us は並べる什器、n は冊数。数字 sd で並べ方が変わる */
   const DCT = { k0: 0, k1: 5, k2: 1, k3: 5, k4: 0, k5: 0, k6: 1, k7: 3, best: 5, real: 5, fresh: 0, calm: 4 };
   const theme = (G, q, us, L, M, n, th, sd) => { alloc(G.sy.lay, q, n); let s = sd * 7919 + 13; const R1 = k => (s = (s * 16807 + 11) % 2147483647) % k, left = new Map(L.map(b => [b.title, n(b)])), calm = th == 'calm', used = new Set(); let p = 0; const was = new Set(q.U.flatMap(u => u.c.filter(isT)));
@@ -55,12 +74,12 @@ const Dsp = (() => {
       l.forEach((b, k) => { const cap = u.cc[0] || 1, mx = Math.max(1, Math.ceil(n(b) / Math.max(1, u.r == 2 ? cap * .5 : cap * .6))); for (let j = 0; j < Math.min(share[k], mx) && i < room.length; j++) { const x = room[i++]; c[x] = b.title; if (u.r == 2 && k < 2 && j == 0) v[x] = 1; } used.add(b.title); left.set(b.title, left.get(b.title) - cap * share[k]) });
       /* 残りは、置ける本でうめる。飾りは角に */
       for (let k = 0; !calm && i < room.length && l.length && k < 40; k++) { const b = l[k % l.length]; if (c.filter(t => t == b.title).length < n(b)) c[room[i++]] = b.title } const rest = cells.filter(x => c[x] == '-'), D0 = DCT[th] ?? 0; for (let k = 0; k < Math.min(rest.length, calm ? 1 + (u.r == 2 ? 1 : 0) : dc); k++) c[rest[rest.length - 1 - k]] = '#' + (k ? (D0 + 1 + R1(5)) % 6 : D0);
-      u.c = c; u.it.v = v; u.it.h = 1 });
+      u.c = c; u.it.v = v; u.it.h = calm ? 2 : 1; delete u.it.e });
     save(q); const on = new Set(q.U.flatMap(u => u.c)); q.gone = [...was].filter(t => !on.has(t)); offs(G, q); return used };
-  const clear = (G, q, u) => { q.gone = uniq(u.c.filter(isT)); u.c = u.c.map(() => '-'); q.gone = q.gone.filter(t => !q.U.some(v => v.c.includes(t))); u.it.h = 1; save(q); offs(G, q) };
+  const clear = (G, q, u) => { delete u.it.e; q.gone = uniq(u.c.filter(isT)); u.c = u.c.map(() => '-'); q.gone = q.gone.filter(t => !q.U.some(v => v.c.includes(t))); u.it.h = 1; save(q); offs(G, q) };
   /* 序章で、どの本が手に取られるか。よい場所と、企画に合う本ほど選ばれやすい */
   const pick = (G, l, u) => { const q = calc(G, b => b.st[0].n > 0), W = l.map(b => (q.W.get(b.title) || .1) * (q.KM.get(b.title) || 1) * (typeof tfG == 'function' ? tfG(G, b.g) * ekUp(G, b) : 1)); let s = u * W.reduce((a, b) => a + b, 0); for (let i = 0; i < l.length; i++) if ((s -= W[i]) <= 0) return l[i]; return l[l.length - 1] };
-  const buy = G => { if (!units(G.sy?.lay).some(u => u.it.q >= 0)) return 1; const q = calc(G, b => b.st[0].n > 0); let n = 0, m = 0; q.W.forEach((w, t) => { n += w; m += w * ((q.KM.get(t) || 1) - 1) }); return n ? 1 + m / n : 1 };
+  const buy = G => { if (!units(G.sy?.lay).some(u => u.it.q >= 0)) return shQ(G); const q = calc(G, b => b.st[0].n > 0); let n = 0, m = 0; q.W.forEach((w, t) => { n += w; m += w * ((q.KM.get(t) || 1) - 1) }); return (n ? 1 + m / n : 1) * shQ(G) };
   const kks = G => units(G.sy?.lay).map(u => u.it.q).filter(k => k >= 0);
 
   /* ---- 什器を1つ、正面から描く。横640、縦700 ---- */
